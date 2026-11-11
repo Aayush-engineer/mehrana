@@ -1,0 +1,42 @@
+// Starts the server on a test port and checks the important routes. Run: npm run check
+const { spawn } = require('child_process'), fs = require('fs'), path = require('path');
+const root = path.resolve(__dirname, '..'), PORT = 3999, base = 'http://127.0.0.1:' + PORT;
+const srv = spawn(process.execPath, ['server.js'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'],
+  env: { ...process.env, PORT: String(PORT), NODE_ENV: 'development', ADMIN_KEY: process.env.ADMIN_KEY || 'check-only-key' } });
+let log = ''; srv.stdout.on('data', d => log += d); srv.stderr.on('data', d => log += d);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let fails = 0;
+const ok = (c, m) => { console.log((c ? 'ok    ' : 'FAIL  ') + m); if (!c) fails++; };
+const warn = (c, m) => console.log((c ? 'ok    ' : 'note  ') + m);
+
+(async () => {
+  try {
+    let up = false;
+    for (let i = 0; i < 40 && !up; i++) { try { up = (await fetch(base + '/healthz')).ok; } catch { await sleep(250); } }
+    ok(up, 'server starts and answers /healthz');
+    if (!up) { console.log(log.split('\n').slice(-12).join('\n')); return; }
+    const get = async p => { try { return await fetch(base + p); } catch { return { ok: false, status: 0, headers: new Headers(), text: async () => '' }; } };
+
+    for (const page of ['/', '/policies.html', '/admin.html']) { const r = await get(page); ok(r.ok, 'page ' + page); }
+    const html = await (await get('/')).text(), pol = await (await get('/policies.html')).text();
+    const assets = [...new Set([...html.matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g), ...pol.matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g)].map(m => m[1]))];
+    ok(assets.length > 0, 'pages load built assets (' + assets.length + ' files)');
+    for (const a of assets) { const r = await get(a); const b = r.ok ? await r.text() : ''; ok(r.ok && b.length > 20, 'asset ' + a); }
+    if (assets.length) {
+      const r = await get(assets[0]);
+      warn(/immutable/.test(r.headers.get('cache-control') || ''), 'long cache on built assets');
+      warn(!!r.headers.get('content-encoding'), 'compression on built assets');
+    }
+    const pr = await get('/api/products'), list = pr.ok ? await pr.json() : [];
+    ok(Array.isArray(list) && list.length > 0 && list.every(p => p.id && p.name && p.price >= 0), 'products API (' + list.length + ' products)');
+    ok((await get('/api/auth/me')).ok, 'sign-in status route');
+    ok((await get('/api/delivery/342001?category=furniture')).ok, 'delivery estimate route');
+    const o = await fetch(base + '/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    ok(o.status === 401, 'ordering needs sign-in (got ' + o.status + ')');
+    const a = await fetch(base + '/api/admin/orders'); ok(a.status === 401, 'admin routes are locked (got ' + a.status + ')');
+    const s = await fetch(base + '/api/staff/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    ok(s.status >= 400 && s.status < 500, 'admin sign-up rejects empty requests');
+  } finally { srv.kill(); }
+  console.log(fails ? '\n' + fails + ' check(s) failed.' : '\nAll checks passed.');
+  process.exit(fails ? 1 : 0);
+})();

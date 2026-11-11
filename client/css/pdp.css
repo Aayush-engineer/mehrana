@@ -1,0 +1,52 @@
+/* Product page */
+.pdp{position:fixed;inset:0;z-index:18;overflow:auto;background:var(--sand)}
+.pdp[hidden]{display:none}
+.pdp-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:.8rem var(--pad);background:#FBF8F1;border-bottom:1px solid var(--line)}
+.pdp-bar button{background:none;border:0;font:500 .8rem 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--night);cursor:pointer;min-height:40px}
+.pdp-bar .logo{font-size:1.5rem;margin:0}
+.pdp-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem;padding:2.5rem var(--pad)}
+.pz{aspect-ratio:4/5;background:var(--sand2) center/cover no-repeat;display:grid;place-items:center;color:#8F8670;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;cursor:zoom-in}
+.pz.zoom{background-size:220%}
+.pth{display:flex;gap:.6rem;margin-top:.7rem}
+.pth button{width:64px;aspect-ratio:4/5;padding:0;border:2px solid transparent;background:var(--sand2) center/cover;cursor:pointer}
+.pth button.on{border-color:var(--gold)}
+.pi h1{font-size:clamp(2rem,3.4vw,2.9rem);color:var(--night);margin:.2rem 0 .3rem}
+.pi .pp{font:600 1.9rem var(--serif);color:var(--lac);margin:.8rem 0 .2rem}
+.pav{font-size:.9rem;color:#2E6B45;font-weight:500}.pav.no{color:#B3261E}
+.spec{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem}
+.spec th{text-align:left;font-weight:500;color:var(--mute);padding:.5rem 1rem .5rem 0;width:36%;vertical-align:top}
+.spec td{padding:.5rem 0}.spec tr{border-bottom:1px solid var(--line)}
+.pbtns{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0}
+.pbtns .btn{flex:1;min-width:150px;text-align:center}
+.pi details{border-top:1px solid var(--line);padding:.9rem 0}.pi details:last-of-type{border-bottom:1px solid var(--line)}
+.pi summary{cursor:pointer;font:600 1.2rem var(--serif);color:var(--night)}
+.pi details p{margin-top:.5rem;color:var(--mute);font-size:.95rem}
+.pdel{display:flex;gap:.5rem;margin:1rem 0 .3rem}
+.pdel input{flex:1;min-width:0;padding:.75rem;border:1px solid var(--line);border-radius:2px;font:inherit;font-size:16px;background:#FFFDF8}
+.pdp-rel{padding:1rem var(--pad) 4rem}.pdp-rel h2{font-size:1.9rem;margin:2rem 0 1rem;color:var(--night)}
+.rl{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.rl button{background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:var(--night)}
+.rl .ri{display:block;aspect-ratio:4/5;background:var(--sand2) center/cover}
+.rl b{display:block;font:600 1.15rem var(--serif);margin:.6rem 0 .1rem}.rl span.pr{color:var(--lac);font-weight:600}
+@media(max-width:900px){.pdp-main{grid-template-columns:1fr;gap:1.6rem;padding-top:1.4rem}.rl{grid-template-columns:repeat(2,1fr)}.pz{cursor:default}}
+
+/* Hero: second button and gentle entrance */
+.lnk{display:inline-block;margin-left:1.4rem;color:var(--night);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:3px;text-decoration:none}
+@media(max-width:600px){.lnk{display:block;margin:1.2rem 0 0;width:max-content}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-text>*{animation:fup .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero-text>:nth-child(2){animation-delay:.1s}.hero-text>:nth-child(3){animation-delay:.2s}.hero-text>:nth-child(4){animation-delay:.3s}
+  .hero-collage .hc{animation:fup .9s .35s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes fup{from{opacity:0;transform:translateY(14px)}}
+
+/* The Art of Marwar */
+.art{background:var(--sand)}
+.art-lead{max-width:62ch;font-size:1.1rem;margin:-.6rem 0 2.2rem;color:var(--mute)}
+.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.art-ph{aspect-ratio:4/5;background:var(--sand2) center/cover no-repeat;display:grid;place-items:center}
+.art-ph:not(.has-img)::before{content:"Photograph coming soon";font:500 .74rem 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8F8670}
+.art figure{margin:0}.art h3{margin:1rem 0 .3rem;color:var(--night)}.art figcaption p{color:var(--mute);font-size:.95rem}
+@media(max-width:800px){.art-grid{grid-template-columns:1fr}}
+
+.cart-note{font-size:.82rem;color:var(--mute);line-height:1.5}.cart-note a{color:var(--lac)}

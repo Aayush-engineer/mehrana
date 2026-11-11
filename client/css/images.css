@@ -1,0 +1,20 @@
+/* Photos */
+.arch.has-img{justify-content:flex-end}
+.arch.has-img b,.arch.has-img small{text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.qv-art{position:relative}
+.qv-art.has-img{place-items:unset}
+.qv-thumbs{position:absolute;left:0;right:0;bottom:14px;display:flex;gap:8px;justify-content:center}
+.qv-thumbs button{width:44px;height:44px;padding:0;border-radius:6px;border:2px solid rgba(255,255,255,.65);background-size:cover;background-position:center;cursor:pointer}
+.qv-thumbs button.on{border-color:var(--gold)}
+
+/* Order tracking */
+.trk{display:flex;flex-direction:column;gap:.6rem;margin-bottom:.8rem}
+.trk input{padding:.85rem;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:16px;background:#fff}
+.trk input:focus{border-color:var(--gold);outline:none}
+.steps{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.9rem}
+.steps li{position:relative;padding-left:2rem;color:#66708a}
+.steps li::before{content:"";position:absolute;left:0;top:.25rem;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.steps li.done{color:var(--night)}
+.steps li.done::before{background:var(--gold);border-color:var(--gold)}
+.steps li.now{color:var(--night);font-weight:700}
+.steps li.now::before{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,162,78,.3)}

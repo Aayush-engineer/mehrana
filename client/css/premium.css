@@ -1,0 +1,55 @@
+/* Announcement bar */
+.announce{display:flex;justify-content:center;gap:.4rem 2rem;flex-wrap:wrap;padding:.5rem 5vw;font-size:.85rem;font-weight:500;color:#0B1530;
+  background:linear-gradient(90deg,#9C7B33,#E6CD8F 50%,#9C7B33)}
+
+/* Hero: lamp glow in each arch, stronger headline */
+.hero h1{text-wrap:balance;font-size:clamp(2.8rem,6vw,5.4rem)}
+.arch{position:relative;overflow:hidden}
+.arch::before{content:"";position:absolute;top:-10%;left:50%;width:150%;height:65%;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(230,205,143,.38),transparent)}
+
+/* Shop toolbar */
+.tools{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem}
+.tools input,.tools select{padding:.8rem 1rem;border:1px solid var(--line);border-radius:999px;font:inherit;font-size:16px;background:#FFFDF9;color:var(--ink)}
+.tools input{flex:1;min-width:200px}
+.tools input:focus,.tools select:focus{border-color:var(--gold);outline:none}
+.card[hidden]{display:none}
+.empty{grid-column:1/-1;padding:2rem 0}
+
+/* Product image shine */
+.thumb{overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;transform:translateX(-110%);transition:transform .8s;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%)}
+.card:hover .thumb::after{transform:translateX(110%)}
+
+/* Craft promise band */
+.craft{display:grid;grid-template-columns:repeat(3,1fr);padding:5rem 5vw;background:var(--night);color:#C9D0E2;border-top:1px solid rgba(200,162,78,.3)}
+.craft div{padding:0 2.2rem;border-left:1px solid rgba(200,162,78,.35)}
+.craft div:first-child{border-left:0;padding-left:0}
+.craft h3{color:var(--gold-soft);font-size:1.5rem;margin-bottom:.6rem}
+
+/* Cart free-delivery bar */
+.ship{padding:.2rem 0 .8rem}
+.ship p{font-size:.9rem;color:var(--night);margin-bottom:.4rem}
+.ship i{display:block;height:6px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}
+.ship i::after{content:"";position:absolute;inset:0;width:var(--p);background:linear-gradient(90deg,#C8A24E,#E6CD8F);transition:width .4s}
+
+/* WhatsApp button */
+.wa{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:12;display:flex;gap:.5rem;align-items:center;
+  background:#1FA855;color:#fff;padding:.8rem 1.2rem;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+
+/* Footer */
+footer{text-align:left;padding:4rem 5vw 2rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+.foot h4{color:var(--gold-soft);font:400 1.1rem 'Gloock',serif;margin-bottom:.7rem}
+.foot a{display:block;color:#AEB8D2;text-decoration:none;margin-bottom:.35rem}
+.foot a:hover{color:var(--gold-soft)}
+.copy{border-top:1px solid rgba(200,162,78,.25);padding-top:1.2rem;font-size:.85rem;text-align:center}
+
+@media(max-width:800px){
+  .craft{grid-template-columns:1fr;padding:3rem 5vw}
+  .craft div{border-left:0;border-top:1px solid rgba(200,162,78,.35);padding:1.4rem 0}
+  .craft div:first-child{border-top:0}
+  .foot{grid-template-columns:1fr;gap:1.6rem}
+}
+@media(max-width:600px){.wt{display:none}.wa{padding:.9rem}.announce{font-size:.78rem;text-align:center}}

@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Mehrana admin</title>
+<style>
+:root{--night:#111D38;--gold:#C5A052;--gold-soft:#E0CC9A;--sand:#F6F0E5;--line:#E1D6BF;--ink:#1B2236;--mute:#5E6275}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--sand);color:var(--ink)}
+[hidden]{display:none!important}
+input,select,button{font:inherit;padding:.65rem .8rem;border:1px solid var(--line);border-radius:4px;max-width:100%;background:#fff}
+input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:#C5A052}input[type=file]{border:0;padding:.3rem 0}
+button{cursor:pointer;background:var(--gold);border:0;font-weight:700;color:var(--night)}
+button.ghost{background:#fff;border:1px solid var(--night);font-weight:500}button.danger{background:#fff;border:1px solid #B3261E;color:#B3261E;font-weight:500}
+.auth{min-height:100vh;display:grid;place-items:center;padding:1rem;background:var(--night)}
+.box{background:#FFFDF8;width:min(400px,100%);padding:1.8rem;border-top:4px solid var(--gold);border-radius:0 0 8px 8px}
+.box h1{margin:0 0 .8rem;font-size:1.5rem}
+.tabs{display:flex;gap:1.4rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.tabs button{background:none;border-bottom:2px solid transparent;border-radius:0;padding:.6rem 0;font-weight:500;color:var(--mute)}
+.tabs button.on{color:var(--night);border-bottom-color:var(--gold)}
+#af{display:grid;gap:.7rem}#af [data-up]{display:none}#af.up [data-up]{display:block}
+.note{font-size:.85rem;color:var(--mute);margin:0}
+header{background:var(--night);color:var(--gold-soft);padding:.8rem 5vw;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:1.25rem;margin-right:auto}header small{color:#B9C0D3}
+nav.t{display:flex;gap:.4rem;flex-wrap:wrap}nav.t button{background:transparent;color:var(--gold-soft);border:1px solid rgba(197,160,82,.5);font-weight:500}
+nav.t button.on{background:var(--gold);color:var(--night)}
+main{padding:1.5rem 5vw;max-width:1100px;margin:0 auto}
+.stats{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}.stat{background:#fff;padding:1rem 1.4rem;border-radius:6px}.stat b{display:block;font-size:1.5rem}
+.o,.p,.m{background:#fff;border-radius:6px;padding:1rem;margin-bottom:.8rem}.o{display:grid;gap:.35rem}
+.tag{padding:.1rem .6rem;border-radius:99px;background:#eee;font-size:.8rem}.tag.g{background:#E3F1E8;color:#1F5C38}.tag.r{background:#FBE4E2;color:#8F1E17}
+.panel{background:#fff;border-top:4px solid var(--gold);border-radius:0 0 8px 8px;padding:1.2rem;display:grid;gap:.7rem;margin-bottom:1.2rem}.panel h2{margin:0;font-size:1.2rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:.5rem;align-items:center}
+#prev{width:110px;height:138px;object-fit:cover;border-radius:55px 55px 6px 6px;border:2px solid var(--gold)}
+.p{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap}
+.thumb{width:56px;height:70px;border-radius:28px 28px 4px 4px;overflow:hidden;background:var(--night);color:#fff;display:grid;place-items:center;font-size:1.5rem;flex:none}.thumb img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:170px}.info small{color:var(--mute)}.info s{color:var(--mute)}
+.code{font:700 1.4rem ui-monospace,monospace;letter-spacing:.08em;background:#FFF6DD;border:1px dashed var(--gold);padding:.8rem;text-align:center;border-radius:6px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+</style></head><body>
+
+<div class="auth" id="auth" hidden><div class="box">
+  <h1>Mehrana admin</h1>
+  <div class="tabs" id="authTabs"><button type="button" class="on" data-m="in">Sign in</button><button type="button" data-m="up">Create account</button></div>
+  <form id="af">
+    <input id="aname" placeholder="Your name" autocomplete="name" data-up>
+    <input id="aemail" type="email" placeholder="Email" autocomplete="email" required>
+    <input id="apw" type="password" placeholder="Password" autocomplete="current-password" required>
+    <input id="acode" placeholder="Setup code or invite code" autocomplete="off" data-up>
+    <p class="note" data-up>Use at least 10 characters. The first admin uses the setup code the server was started with. Other admins need an invite code from the owner.</p>
+    <button id="abtn" type="submit">Sign in</button><p class="note" id="am" role="alert"></p>
+  </form>
+</div></div>
+
+<div id="app" hidden>
+  <header><h1>Mehrana admin</h1><small id="who"></small>
+    <nav class="t" id="tabs"><button class="on" data-t="orders">Orders</button><button data-t="products">Products</button><button data-t="team" id="tTeam" hidden>Team</button></nav>
+    <button class="ghost" id="out">Sign out</button></header>
+  <main>
+    <section id="s-orders"><div class="stats" id="stats"></div><div id="olist"></div></section>
+    <section id="s-products" hidden>
+      <div class="panel"><h2>Quick discount</h2>
+        <div class="row"><select id="qdScope"><option value="all">All products</option><option value="wall-clocks">Wall Clocks</option><option value="table-clocks">Table Clocks</option><option value="furniture">Furniture</option><option value="handicrafts">Handicrafts</option><option value="home-decor">Home Décor</option><option value="bajots">Traditional Bajots</option></select>
+          <input id="qdPct" type="number" min="0" max="90" step="1" placeholder="% off" style="width:110px"><button id="qdGo" type="button">Apply</button></div>
+        <p class="note">Set 0 to remove the discount. Customers see the original price crossed out.</p></div>
+      <form class="panel" id="pf"><h2 id="ptitle">Add a product</h2><input type="hidden" id="pid">
+        <input id="pname" placeholder="Product name" required maxlength="80">
+        <div class="two"><select id="pcat" aria-label="Category"><option value="wall-clocks">Wall Clocks</option><option value="table-clocks">Table Clocks</option><option value="furniture">Furniture</option><option value="handicrafts">Handicrafts</option><option value="home-decor">Home Décor</option><option value="bajots">Traditional Bajots</option></select>
+          <input id="pprice" type="number" min="1" step="1" placeholder="Price in ₹ (before discount)" required inputmode="numeric"></div>
+        <div class="two"><input id="pdisc" type="number" min="0" max="90" step="1" placeholder="Discount % (0 to 90)" inputmode="numeric"><p class="note" id="pfinal" style="align-self:center"></p></div>
+        <input id="ptag" placeholder="One-line detail, like Hand-carved sheesham wood" maxlength="80">
+        <label class="chk"><input type="checkbox" id="psold"> Sold out</label>
+        <label class="chk"><input type="checkbox" id="pmto"> Made to order (customers enquire instead of buying)</label>
+        <label>Photo (JPG or PNG, portrait works best)<input id="photo" type="file" accept="image/*"></label><img id="prev" alt="Photo preview" hidden>
+        <div class="row"><button type="submit" id="psave">Add product</button><button type="button" class="ghost" id="pcancel" hidden>Cancel edit</button></div><p class="note" id="pm" role="status"></p></form>
+      <div id="plist"></div>
+    </section>
+    <section id="s-team" hidden>
+      <div class="panel"><h2>Invite another admin</h2><p class="note">Each invite code works once and expires in 48 hours. Share it privately.</p>
+        <div class="row"><button id="invBtn" type="button">Create invite code</button></div><div class="code" id="invCode" hidden></div></div>
+      <div id="tlist"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST=['pending_payment','paid','confirmed_cod','packed','shipped','delivered','cancelled'];
+let me=null,prods=[],imgData=null,up=false;
+const fin=p=>{const d=+p.discount||0;return d>0?Math.round(p.price*(1-d/100)):p.price};
+async function api(p,o={}){const r=await fetch(p,{...o,headers:{'Content-Type':'application/json'}});const d=await r.json().catch(()=>({}));
+  if(r.status===401&&me){me=null;showAuth()}if(!r.ok)throw new Error(d.error||'Something went wrong.');return d}
+const send=(m,b)=>({method:m,body:JSON.stringify(b||{})});
+
+/* Sign in and sign up */
+function showAuth(){$('#app').hidden=true;$('#auth').hidden=false}
+function showApp(){$('#auth').hidden=true;$('#app').hidden=false;$('#who').textContent=me.name+' · '+me.role;$('#tTeam').hidden=me.role!=='owner';loadOrders();loadProducts()}
+api('/api/staff/me').then(d=>{if(d.admin){me=d.admin;showApp()}else showAuth()}).catch(showAuth);
+$('#authTabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;up=m==='up';
+  document.querySelectorAll('#authTabs button').forEach(b=>b.classList.toggle('on',b===e.target));
+  $('#af').classList.toggle('up',up);$('#aname').required=up;$('#acode').required=up;$('#apw').autocomplete=up?'new-password':'current-password';
+  $('#abtn').textContent=up?'Create admin account':'Sign in';$('#am').textContent=''};
+$('#af').onsubmit=async e=>{e.preventDefault();$('#am').textContent='Please wait…';
+  try{const d=await api(up?'/api/staff/signup':'/api/staff/login',send('POST',{name:$('#aname').value,email:$('#aemail').value,password:$('#apw').value,code:$('#acode').value}));
+    me=d.admin;$('#apw').value='';$('#acode').value='';$('#am').textContent='';showApp()}catch(err){$('#am').textContent=err.message}};
+$('#out').onclick=async()=>{try{await api('/api/auth/logout',send('POST'))}catch{}me=null;showAuth()};
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b===e.target));
+  ['orders','products','team'].forEach(x=>$('#s-'+x).hidden=x!==t);if(t==='team')loadTeam()};
+
+/* Orders */
+async function loadOrders(){try{const o=await api('/api/admin/orders'),paid=o.filter(x=>['paid','packed','shipped','delivered'].includes(x.status));
+  $('#stats').innerHTML=`<div class="stat">Orders<b>${o.length}</b></div><div class="stat">Paid revenue<b>${inr(paid.reduce((a,x)=>a+x.total,0))}</b></div><div class="stat">To ship<b>${o.filter(x=>['paid','confirmed_cod','packed'].includes(x.status)).length}</b></div>`;
+  $('#olist').innerHTML=o.length?o.map(x=>`<div class="o"><div><b>${esc(x.id)}</b> <span class="tag">${esc(x.status)}</span> ${inr(x.total)}</div><div>${esc(x.name)}, ${esc(x.phone)}</div><div>${esc(x.address)}</div><div>${x.items.map(i=>esc(i.name)+' ×'+i.qty+' @ '+inr(i.price)).join(', ')}</div><select data-id="${esc(x.id)}">${ST.map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'<p>No orders yet.</p>'
+  }catch(e){$('#olist').textContent=e.message}}
+$('#olist').onchange=async e=>{const id=e.target.dataset.id;if(!id)return;try{await api('/api/admin/orders/'+encodeURIComponent(id),send('PATCH',{status:e.target.value}));loadOrders()}catch(err){alert(err.message)}};
+
+/* Products */
+async function loadProducts(){try{prods=await api('/api/admin/products');
+  $('#plist').innerHTML=prods.length?prods.slice().sort((a,b)=>a.id-b.id).map(p=>{const d=+p.discount||0;return `<div class="p">
+    <div class="thumb"><img src="/img/p${p.id}.jpg" alt="" onerror="this.style.display='none'"><span>${esc(p.icon)}</span></div>
+    <div class="info"><b>${esc(p.name)}</b> ${p.soldOut?'<span class="tag r">Sold out</span>':''} ${p.madeToOrder?'<span class="tag">Made to order</span>':''}<br>
+      <small>${esc(p.category)} · ${d>0?`<s>${inr(p.price)}</s> <b>${inr(fin(p))}</b> <span class="tag g">${d}% off</span>`:inr(p.price)}</small></div>
+    <button class="ghost" data-edit="${p.id}">Edit</button><button class="danger" data-del="${p.id}">Delete</button></div>`}).join(''):'<p>No products yet.</p>'
+  }catch(e){$('#plist').textContent=e.message}}
+const preview=()=>{const p=+$('#pprice').value,d=+$('#pdisc').value||0;$('#pfinal').textContent=p>0&&d>0&&d<=90?'Customers pay '+inr(Math.round(p*(1-d/100))):''};
+$('#pprice').oninput=$('#pdisc').oninput=preview;
+function shrink(file){return new Promise((ok,no)=>{const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1250/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.82))};
+  im.onerror=()=>{URL.revokeObjectURL(url);no()};im.src=url})}
+$('#photo').onchange=async e=>{const f=e.target.files[0];imgData=null;if(!f)return;
+  try{imgData=await shrink(f);$('#prev').src=imgData;$('#prev').hidden=false}catch{$('#pm').textContent='Could not read that image. Try a JPG or PNG.'}};
+function resetForm(){$('#pf').reset();$('#pid').value='';imgData=null;$('#prev').hidden=true;$('#ptitle').textContent='Add a product';$('#psave').textContent='Add product';$('#pcancel').hidden=true;preview()}
+$('#pcancel').onclick=()=>{resetForm();$('#pm').textContent=''};
+$('#pf').onsubmit=async e=>{e.preventDefault();const id=$('#pid').value;
+  const body={name:$('#pname').value,category:$('#pcat').value,price:$('#pprice').value,discount:$('#pdisc').value||0,tag:$('#ptag').value,soldOut:$('#psold').checked,madeToOrder:$('#pmto').checked};
+  if(imgData)body.image=imgData;$('#psave').disabled=true;$('#pm').textContent='Saving…';
+  try{await api(id?'/api/admin/products/'+id:'/api/admin/products',send(id?'PUT':'POST',body));resetForm();$('#pm').textContent='Saved. It is live on the shop now.';loadProducts()}
+  catch(err){$('#pm').textContent=err.message}finally{$('#psave').disabled=false}};
+$('#plist').onclick=async e=>{const ed=e.target.dataset.edit,del=e.target.dataset.del;
+  if(ed){const p=prods.find(x=>x.id===+ed);if(!p)return;
+    $('#pid').value=p.id;$('#pname').value=p.name;$('#pcat').value=p.category;$('#pprice').value=p.price;$('#pdisc').value=p.discount||'';$('#ptag').value=p.tag||'';
+    $('#psold').checked=!!p.soldOut;$('#pmto').checked=!!p.madeToOrder;imgData=null;$('#prev').src='/img/p'+p.id+'.jpg';$('#prev').hidden=false;$('#prev').onerror=()=>{$('#prev').hidden=true};
+    $('#ptitle').textContent='Edit product';$('#psave').textContent='Save changes';$('#pcancel').hidden=false;preview();
+    $('#pm').textContent='Choose a new photo only if you want to replace the current one.';$('#pf').scrollIntoView({behavior:'smooth'})}
+  if(del){const p=prods.find(x=>x.id===+del);if(!p||!confirm('Delete "'+p.name+'"? This also removes its photos.'))return;
+    try{await api('/api/admin/products/'+del,send('DELETE'));loadProducts()}catch(err){alert(err.message)}}};
+$('#qdGo').onclick=async()=>{const pct=$('#qdPct').value,sc=$('#qdScope'),name=sc.options[sc.selectedIndex].text;
+  if(pct===''||+pct<0||+pct>90){alert('Enter a discount between 0 and 90.');return}
+  if(!confirm((+pct?'Apply '+pct+'% off to ':'Remove the discount from ')+name+'?'))return;
+  try{const d=await api('/api/admin/discount',send('POST',{scope:sc.value,percent:+pct}));alert(d.updated+' product(s) updated.');loadProducts()}catch(err){alert(err.message)}};
+
+/* Team (owner only) */
+async function loadTeam(){try{const d=await api('/api/staff/team');
+  $('#tlist').innerHTML=d.admins.map(a=>`<div class="m"><b>${esc(a.name)}</b> <span class="tag">${esc(a.role)}</span><br><small>${esc(a.email)}</small>${a.role==='owner'?'':` <button class="danger" data-rm="${esc(a.id)}" style="float:right">Remove</button>`}</div>`).join('')+`<p class="note">${d.pending} unused invite code(s).</p>`
+  }catch(e){$('#tlist').textContent=e.message}}
+$('#invBtn').onclick=async()=>{try{const d=await api('/api/staff/invites',send('POST'));const c=$('#invCode');c.hidden=false;c.textContent=d.code}catch(err){alert(err.message)}};
+$('#tlist').onclick=async e=>{const id=e.target.dataset.rm;if(!id||!confirm('Remove this admin? They will be signed out.'))return;
+  try{await api('/api/staff/team/'+id,send('DELETE'));loadTeam()}catch(err){alert(err.message)}};
+</script></body></html>

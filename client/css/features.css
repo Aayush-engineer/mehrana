@@ -1,0 +1,56 @@
+/* Wishlist */
+.card{position:relative}
+.card h3,.thumb{cursor:pointer}
+.card h3:hover{color:var(--lac)}
+.heart{position:absolute;top:204px;right:24px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(11,21,48,.6);
+  color:#fff;font-size:1.3rem;cursor:pointer;transition:transform .2s}
+.heart:hover{transform:scale(1.12)}
+.heart.on{color:#C4263E;background:rgba(255,255,255,.92)}
+.saved-btn{background:transparent;border:0;color:#E9E4D8;font:500 .92rem 'DM Sans';cursor:pointer;padding:.5rem .6rem;min-height:40px}
+.saved-btn:hover{color:var(--gold-soft)}
+.saved-btn span{background:rgba(200,162,78,.25);color:var(--gold-soft);border-radius:999px;padding:0 .5rem;margin-left:.2rem}
+
+/* Modal (quick view and saved list) */
+.fx-modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:1rem;background:rgba(11,21,48,.75);backdrop-filter:blur(4px)}
+.fx-modal[hidden]{display:none}
+.fx-box{position:relative;width:min(760px,100%);max-height:92vh;overflow:auto;background:#FFFDF9;border-top:4px solid var(--gold);
+  border-radius:0 0 10px 10px;padding:1.6rem;animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
+.fx-x{position:absolute;top:.6rem;right:.8rem;z-index:2;background:none;border:0;font-size:1.3rem;cursor:pointer;min-width:40px;min-height:40px}
+#fxBody{display:grid;grid-template-columns:260px 1fr;gap:1.6rem}
+.qv-art{height:340px;border-radius:999px 999px 8px 8px;display:grid;place-items:center;font-size:6rem;color:#fff;
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.12),inset 0 0 0 7px rgba(200,162,78,.7)}
+.qv-info h3{font-size:1.7rem;color:var(--night);padding-right:2rem}
+.qv-info h4{font:400 1.05rem 'Gloock',serif;color:var(--night);margin:1rem 0 .3rem}
+.qv-price{font:400 1.6rem 'Gloock',serif;color:var(--lac);margin:.4rem 0}
+.pin{display:flex;gap:.5rem}
+.pin input,.coupon input{flex:1;min-width:0;padding:.75rem;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:16px;background:#fff}
+.pin input:focus,.coupon input:focus{border-color:var(--gold);outline:none}
+.pin .btn{padding:.7rem 1.1rem}
+.qv-actions{display:flex;gap:.6rem;margin:1.1rem 0 .7rem;flex-wrap:wrap}
+.ghost{background:transparent;border:1px solid var(--night);color:var(--night);padding:.8rem 1.1rem;border-radius:2px;font:500 .92rem 'DM Sans';cursor:pointer;min-height:40px}
+.ghost:hover{background:rgba(11,21,48,.08)}
+.wa-link{color:#157A3C;font-weight:700;font-size:.92rem}
+.sv{grid-column:1/-1}
+.sv h3{font-size:1.6rem;color:var(--night);margin-bottom:1rem}
+.sv-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.sv-ic{width:48px;height:48px;border-radius:999px 999px 4px 4px;display:grid;place-items:center;font-size:1.5rem;flex:none}
+.sv-name{flex:1;min-width:140px}
+.sv-row .btn{padding:.6rem .9rem;font-size:.85rem}
+
+/* Made to your size */
+.custom{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding:6rem 5vw;background:#FFFDF9;border-top:1px solid var(--line)}
+.custom h2{font-size:clamp(2rem,3.5vw,3rem);color:var(--night);margin-bottom:1rem}
+.custom-text p{max-width:44ch;font-size:1.1rem}
+#enquiry{display:flex;flex-direction:column;gap:.7rem}
+#enquiry input,#enquiry select,#enquiry textarea{padding:.85rem;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:16px;background:#fff}
+#enquiry input:focus,#enquiry select:focus,#enquiry textarea:focus{border-color:var(--gold);outline:none}
+
+/* Coupon */
+.coupon{display:flex;gap:.5rem}
+
+@media(max-width:800px){
+  .custom{grid-template-columns:1fr;gap:1.6rem;padding:3.5rem 5vw}
+  #fxBody{grid-template-columns:1fr}
+  .qv-art{height:170px;font-size:4rem}
+}
+@media(max-width:600px){.heart{top:108px;right:14px;width:34px;height:34px;font-size:1.1rem}}

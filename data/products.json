@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "name": "Sheesham Jharokha Cabinet",
+    "category": "furniture",
+    "price": 38500,
+    "tag": "Hand-carved sheesham wood",
+    "icon": "🚪",
+    "hue": "#1F3A6B"
+  },
+  {
+    "id": 2,
+    "name": "Blue Pottery Brass Console",
+    "category": "furniture",
+    "price": 27900,
+    "tag": "Brass inlay, Jodhpur finish",
+    "icon": "🪑",
+    "hue": "#2A5C8A"
+  },
+  {
+    "id": 3,
+    "name": "Marwar Carved Bed",
+    "category": "furniture",
+    "price": 64000,
+    "tag": "Solid wood, king size",
+    "icon": "🛏️",
+    "hue": "#7A1F2B"
+  },
+  {
+    "id": 4,
+    "name": "Meenakari Wall Clock",
+    "category": "wall-clocks",
+    "price": 4200,
+    "tag": "Enamel-painted brass, 18 inch",
+    "icon": "🕰️",
+    "hue": "#C98A0B"
+  },
+  {
+    "id": 5,
+    "name": "Peacock Jaali Wall Clock",
+    "category": "wall-clocks",
+    "price": 3600,
+    "tag": "Laser-cut wood, hand-gilded",
+    "icon": "🕰️",
+    "hue": "#1D6B5E"
+  },
+  {
+    "id": 6,
+    "name": "Pichwai Painted Clock",
+    "category": "wall-clocks",
+    "price": 5800,
+    "tag": "Hand-painted on wood",
+    "icon": "🕰️",
+    "hue": "#7A1F2B"
+  },
+  {
+    "id": 7,
+    "name": "Block-Print Camel Leather Lamp",
+    "category": "handicrafts",
+    "price": 2400,
+    "tag": "Usta-art camel leather",
+    "icon": "🪔",
+    "hue": "#C98A0B"
+  },
+  {
+    "id": 8,
+    "name": "Kundan Mirror Frame",
+    "category": "handicrafts",
+    "price": 3100,
+    "tag": "Mirror work, 24 inch",
+    "icon": "🪞",
+    "hue": "#1F3A6B"
+  },
+  {
+    "id": 9,
+    "name": "Brass Elephant Pair",
+    "category": "handicrafts",
+    "price": 1900,
+    "tag": "Cast brass, set of two",
+    "icon": "🐘",
+    "hue": "#2A5C8A"
+  }
+]

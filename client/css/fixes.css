@@ -1,0 +1,31 @@
+/* 1. The page must never scroll sideways */
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{max-width:100%;overflow-x:clip}
+img,svg,video,iframe,input,select,textarea,button{max-width:100%}
+
+/* 2. Let grid and flex children shrink instead of stretching the page */
+.hero>*,.bulk>*,.custom>*,.craft>*,.foot>*,.grid>*,.arches>*,.est-row>*,.pin>*,.coupon>*,.two>*,#fxBody>*{min-width:0}
+h1,h2,h3,p,a,.price,.est-out{overflow-wrap:break-word}
+
+/* 3. A closed cart drawer must not count as page width */
+.drawer:not(.open){visibility:hidden}
+.drawer{transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+.drawer.open{visibility:visible;transition-delay:0s}
+
+/* 4. Menu wraps on tablets and small laptops */
+@media(max-width:1000px){
+  .nav{flex-wrap:wrap;gap:.6rem 1rem}
+  .nav nav{order:3;width:100%;justify-content:center;gap:.5rem 1.2rem;flex-wrap:wrap}
+}
+
+/* 5. Phones */
+@media(max-width:600px){
+  .hero h1{font-size:clamp(2rem,9.5vw,2.8rem);hyphens:auto}
+  .filters{margin-inline:-5vw;padding-inline:5vw}
+  .tools input{min-width:0}
+}
+@media(max-width:380px){
+  .arch b{font-size:.9rem}
+  .logo{font-size:1.4rem}
+  .saved-btn,.cart-btn{padding-inline:.7rem}
+}

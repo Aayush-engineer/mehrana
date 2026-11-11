@@ -1,0 +1,1 @@
+(function(){const f=window.fetch.bind(window);let p=null,t=0;window.fetch=function(u,o){const url=typeof u=="string"?u:u&&u.url||"";return(!o||!o.method||String(o.method).toUpperCase()==="GET")&&url==="/api/products"?((!p||Date.now()-t>3e4)&&(t=Date.now(),p=f(u,o).then(r=>(r.ok||(p=null),r),e=>{throw p=null,e})),p.then(r=>r.clone())):f(u,o)}})();

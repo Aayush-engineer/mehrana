@@ -1,0 +1,22 @@
+.bot-fab{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:12;display:flex;gap:.5rem;align-items:center;
+  background:linear-gradient(135deg,#E6CD8F,#C8A24E);color:#0B1530;border:0;padding:.85rem 1.3rem;border-radius:999px;font:700 .95rem 'DM Sans';cursor:pointer;
+  box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.bot-panel{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(4.8rem,calc(env(safe-area-inset-bottom) + 4.2rem));z-index:13;width:min(360px,calc(100vw - 2rem));
+  max-height:min(560px,72vh);display:flex;flex-direction:column;background:#FFFDF9;border-top:4px solid #C8A24E;border-radius:0 0 12px 12px;
+  box-shadow:0 20px 50px rgba(11,21,48,.35);overflow:hidden}
+.bot-panel[hidden]{display:none}
+.bot-panel header{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;background:#0B1530;color:#E6CD8F}
+.bot-panel header button{background:none;border:0;color:inherit;font-size:1.1rem;cursor:pointer;min-width:40px;min-height:40px}
+.bot-msgs{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;min-height:140px}
+.bm{max-width:85%;padding:.6rem .8rem;border-radius:10px;font-size:.93rem;line-height:1.45}
+.bm.bot{background:#EEE8E1;align-self:flex-start}
+.bm.me{background:#13244A;color:#fff;align-self:flex-end}
+.bm a{color:#157A3C;font-weight:700}
+.bot-quick{display:flex;gap:.4rem;flex-wrap:wrap;padding:.2rem 1rem .6rem}
+.bot-quick button{border:1px solid #13244A;background:transparent;color:#13244A;border-radius:999px;padding:.4rem .8rem;font:500 .85rem 'DM Sans';cursor:pointer;min-height:36px}
+.bot-quick button:hover{background:#13244A;color:#E6CD8F}
+#botForm{display:flex;gap:.5rem;padding:.7rem 1rem;border-top:1px solid #DDD4C8}
+#botForm input{flex:1;min-width:0;padding:.7rem;border:1px solid #DDD4C8;border-radius:999px;font:inherit;font-size:16px}
+#botForm input:focus{border-color:#C8A24E;outline:none}
+#botForm button{background:#0B1530;color:#E6CD8F;border:0;border-radius:999px;padding:0 1rem;font:700 .9rem 'DM Sans';cursor:pointer}
+@media(max-width:600px){.bot-fab .wt{display:none}.bot-fab{padding:.9rem}}

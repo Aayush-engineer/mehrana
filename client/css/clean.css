@@ -1,0 +1,49 @@
+/* Header */
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;background:#FBF8F1;border-bottom:1px solid var(--line);padding:.7rem 5vw;color:var(--ink)}
+.nav-l{display:flex;gap:1.8rem}
+.nav-l a{color:var(--night);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.nav-l a:hover{color:var(--lac)}
+.logo{margin:0;display:flex;flex-direction:column;align-items:center;line-height:1;font-size:2rem;color:var(--night)}
+.logo small{font:500 .58rem 'DM Sans',sans-serif;letter-spacing:.32em;color:var(--gtext);margin-top:.35rem;text-transform:uppercase}
+.nav-r{display:flex;justify-content:flex-end;align-items:center;gap:.3rem}
+.srch{display:flex;align-items:center;gap:.5rem;background:var(--sand2);border-radius:999px;padding:0 1rem;min-width:210px;color:var(--mute)}
+.srch input{border:0;background:none;font:inherit;font-size:.9rem;padding:.6rem 0;width:100%;outline:none;color:var(--ink)}
+.nav-r .saved-btn,.nav-r .si-hbtn,.nav-r .icon-btn{color:var(--night)}
+.nav-r .saved-btn:hover,.nav-r .si-hbtn:hover,.nav-r .icon-btn:hover{color:var(--lac);background:none}
+.nav-r .saved-btn span{color:var(--lac)}
+.mob-only{display:none}
+
+/* Hero: one wide photo, text on a calm ivory area */
+.hero{display:flex;align-items:center;position:relative;overflow:hidden;min-height:clamp(440px,64vh,640px);background:var(--sand2);color:var(--ink)}
+.hero-photo{position:absolute;inset:0;background-size:cover;background-position:right center}
+.hero-photo.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,240,229,.95) 0%,rgba(246,240,229,.82) 34%,rgba(246,240,229,0) 66%)}
+.hero-text{position:relative;z-index:1;max-width:580px;padding:3rem 5vw}
+.hero .kicker{color:var(--gtext)}
+.hero h1{color:var(--night);font-size:clamp(2.4rem,4.6vw,4.2rem)}
+.hero p{color:var(--mute)}
+
+/* Slim trust strip */
+.trust div{padding:1.3rem 1.5rem}
+.trust h3{font-size:1.1rem}
+.trust p{font-size:.85rem}
+
+/* Home: category rows, old busy sections hidden */
+#categories,#bestsellers,.craft,.strip{display:none}
+.row{padding:3.5rem 5vw 1rem}
+.row h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+.row .sec-head{margin-bottom:1.4rem;align-items:center}
+.row .more{text-transform:none;letter-spacing:.02em;font-size:.95rem}
+.bs .tg{display:block;color:var(--mute);font-size:.88rem;min-height:1.3em}
+
+@media(max-width:900px){
+  .nav{grid-template-columns:1fr auto;padding:.6rem 4vw}
+  .nav-l,.srch{display:none}
+  .mob-only{display:inline-flex}
+  .logo{align-items:flex-start;font-size:1.6rem;order:-1}
+  .hero{display:block;min-height:0}
+  .hero-photo{position:relative;aspect-ratio:4/3}
+  .hero-photo.has-img::after{display:none}
+  .hero-text{padding:2rem 5vw 2.4rem;max-width:none}
+  .row{padding:2.5rem 5vw .5rem}
+}
+@media(max-width:480px){.nav-r .saved-btn{display:none}.nav-r .si-hbtn{font-size:.7rem;padding:.3rem}}

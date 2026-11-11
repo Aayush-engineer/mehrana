@@ -1,0 +1,42 @@
+/* Header lockup: emblem + wordmark + tagline, scaled as one unit */
+.nav .logo{display:flex;justify-content:center;align-items:center;justify-self:center;min-width:0;margin:0;line-height:0}
+.lk{display:block;height:auto;aspect-ratio:548.3/100}
+.nav .lk{width:296px;max-width:100%}
+@media(max-width:1279px){.nav .lk{width:262px}}
+@media(max-width:999px){.nav .lk{width:230px}}
+@media(max-width:900px){.nav .lk{width:min(226px,100%)}}
+@media(max-width:360px){.nav .lk{width:min(204px,100%)}}
+.mm-head .lk{width:200px}
+.pdp-bar .lk{width:190px}
+
+/* Footer */
+footer .brand-f{display:block;width:150px;height:auto;margin-bottom:1rem}
+.brand-div{display:block;width:220px;max-width:60%;height:auto;margin:0 auto 1.2rem;opacity:.9}
+
+/* Four-point star from the logo, before small section labels */
+.eyebrow::before,.kicker::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.55em;vertical-align:-.06em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0C10.8 6 14 9.2 20 10C14 10.8 10.8 14 10 20C9.2 14 6 10.8 0 10C6 9.2 9.2 6 10 0Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0C10.8 6 14 9.2 20 10C14 10.8 10.8 14 10 20C9.2 14 6 10.8 0 10C6 9.2 9.2 6 10 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Desktop: logo stays clear of the right-hand controls */
+.nav .lk{width:248px}
+.srch{min-width:170px}
+.nav .si-hbtn{padding:.5rem .9rem}
+@media(max-width:1499px){
+  .srch{display:none!important}
+  .nav-r .mob-only{display:inline-flex!important}
+  .nav .lk{width:232px}
+}
+@media(max-width:1199px){
+  .nav .lk{width:210px}
+  .nav-l{gap:1.2rem}
+  .nav-l>:nth-child(n+3){display:none}
+  .nav-r{gap:0}
+  .nav-r button{padding-inline:.45rem}
+}
+
+/* Mobile and tablet: no maroon bar, keep the header clear of the notch */
+@media(max-width:900px){
+  .announce{display:none!important}
+  .nav{padding-top:calc(.35rem + env(safe-area-inset-top))}
+  .nav .lk{width:min(226px,100%)}
+}

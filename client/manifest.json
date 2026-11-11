@@ -1,0 +1,40 @@
+{
+  "css": [
+    "style.css",
+    "premium.css",
+    "bulk.css",
+    "chatbot.css",
+    "features.css",
+    "fixes.css",
+    "images.css",
+    "luxe.css",
+    "clean.css",
+    "rich.css",
+    "pdp.css",
+    "mobile.css",
+    "refine.css",
+    "phone.css",
+    "brand.css",
+    "roles.css"
+  ],
+  "js": [
+    "core.js",
+    "app.js",
+    "extras.js",
+    "chatbot.js",
+    "features.js",
+    "bulk.js",
+    "images.js",
+    "polish.js",
+    "signin.js",
+    "luxe.js",
+    "clean.js",
+    "rich.js",
+    "pdp.js",
+    "mobile.js",
+    "catalog.js",
+    "phone.js",
+    "brand.js",
+    "roles.js"
+  ]
+}

@@ -1,0 +1,16 @@
+.rs{display:flex;margin:.6rem 0 1rem;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.rs button{flex:1;background:none;border:0;padding:.65rem;font:600 .85rem 'DM Sans',sans-serif;cursor:pointer;color:var(--night);min-height:44px}
+.rs button.on{background:var(--night);color:var(--gold-soft)}
+.stf{display:none}
+.as-admin .stf{display:block}
+.as-admin #siPF,.as-admin #siCF,.as-admin #siMsg,.as-admin>p.si-muted{display:none!important}
+.rs2{display:flex;gap:1.4rem;border-bottom:1px solid var(--line);margin-bottom:.9rem}
+.rs2 button{background:none;border:0;border-bottom:2px solid transparent;padding:.6rem 0;font:500 .9rem 'DM Sans',sans-serif;cursor:pointer;color:var(--mute);min-height:44px}
+.rs2 button.on{color:var(--night);border-bottom-color:var(--gold)}
+.stf-f{display:flex;flex-direction:column;gap:.6rem}
+.stf-f input{padding:.8rem;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:16px;background:#fff}
+.stf-f input:focus{border-color:var(--gold);outline:none}
+.stf-f [data-up]{display:none}
+.stf-f.up [data-up]{display:block}
+s.mrp{color:var(--mute);font:400 .78em 'DM Sans',sans-serif;margin-left:.45rem}
+b.off{color:#2E6B45;font:700 .7rem 'DM Sans',sans-serif;letter-spacing:.04em;margin-left:.4rem;white-space:nowrap}

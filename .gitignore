@@ -1,0 +1,8 @@
+node_modules/
+_archive/
+*.tar.gz
+.env
+data/*
+!data/products.json
+!data/coupons.json
+!data/bulk-tiers.json

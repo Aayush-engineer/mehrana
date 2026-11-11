@@ -1,0 +1,53 @@
+:root{--pad:max(5vw,calc((100vw - 1340px)/2))}
+
+/* Header: readable links, nothing cut off */
+.nav{padding-inline:var(--pad);grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.nav .nav-l a{color:var(--night);font-weight:500}
+.nav .nav-l a:hover{color:var(--lac)}
+@media(max-width:1280px){.srch{display:none}.mob-only{display:inline-flex}}
+
+/* Hero: ivory, your headline, your own product photos */
+.hero{background:var(--sand);color:var(--ink);min-height:0;padding-inline:var(--pad);overflow:hidden}
+.hero-photo:not(.has-img){display:none}
+.hero:has(.hero-photo.has-img){min-height:clamp(440px,64vh,640px)}
+.hero .btn2{display:none}
+.hero-text{max-width:none;padding:4.5rem 0}
+.hero h1{font-size:clamp(2.6rem,4.4vw,4.4rem);font-weight:500;color:var(--night)}
+.hero p{max-width:46ch;color:var(--mute)}
+.hero .kicker{color:var(--gtext)}
+@media(min-width:901px){.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:3rem}}
+.hero-collage{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:1rem;align-items:center;padding:3rem 0}
+.hero-collage:empty{display:none}
+.hc{display:block;width:100%;aspect-ratio:4/5;border:0;padding:0;cursor:pointer;background:var(--sand2) center/cover no-repeat;box-shadow:0 18px 40px rgba(17,29,56,.14)}
+.hc:nth-child(2){aspect-ratio:3/4}
+@media(max-width:900px){
+  .hero-text{padding:2rem 0 1.4rem}
+  .hero-collage{padding:0 0 2.4rem;gap:.6rem}
+  .hero-photo{margin-inline:calc(var(--pad)*-1)}
+}
+
+/* Trust strip: navy with gold headings */
+.trust{background:var(--night);border:0;padding-inline:var(--pad)}
+.trust div{border-left:1px solid rgba(197,160,82,.3);padding:1.7rem 1.6rem}
+.trust div:first-child{padding-left:0}
+.trust h3{color:var(--gold);font-size:1.2rem}
+.trust p{color:#C4CBDC}
+@media(max-width:600px){.trust div,.trust div:first-child{padding:1.1rem 0;border-left:0;border-top:1px solid rgba(197,160,82,.3)}.trust div:first-child{border-top:0}}
+
+/* Sections: centred width, calm rhythm */
+.sec,.shop,.row{padding-inline:var(--pad)}
+.row{padding-top:4rem;padding-bottom:4rem}
+#clocks-row,#handicrafts-row{background:var(--sand)}
+#furniture-row{background:var(--sand2)}
+.sec-head{border-bottom:1px solid var(--line);padding-bottom:1rem}
+.bs-grid{grid-template-columns:repeat(var(--n,4),1fr)}
+@media(max-width:900px){.bs-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Collection */
+.tools input{flex:0 1 460px}
+.card h3{min-height:2.3em}
+.card-body{padding:1.1rem 1.2rem 1.4rem}
+
+/* Help button: small, out of the way */
+.bot-fab{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%;background:var(--gold);box-shadow:0 8px 20px rgba(17,29,56,.3)}
+.bot-fab .wt{display:none}
