@@ -107,4 +107,5 @@ app.use('/api', require('./src/routes/staff').router);
 app.use('/api', require('./src/routes/auth').router);
 app.use('/api', require('./src/routes/catalog'));
 
+app.use('/api', require('./src/routes/photos'));
 app.listen(PORT, () => console.log(`Mehrana is live at http://localhost:${PORT} (payments: ${payments.name})`));

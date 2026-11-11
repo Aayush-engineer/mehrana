@@ -31,6 +31,7 @@ const warn = (c, m) => console.log((c ? 'ok    ' : 'note  ') + m);
     ok(Array.isArray(list) && list.length > 0 && list.every(p => p.id && p.name && p.price >= 0), 'products API (' + list.length + ' products)');
     ok((await get('/api/auth/me')).ok, 'sign-in status route');
     ok((await get('/api/delivery/342001?category=furniture')).ok, 'delivery estimate route');
+    ok((await get('/api/photos')).ok, 'photo list route');
     const o = await fetch(base + '/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
     ok(o.status === 401, 'ordering needs sign-in (got ' + o.status + ')');
     const a = await fetch(base + '/api/admin/orders'); ok(a.status === 401, 'admin routes are locked (got ' + a.status + ')');

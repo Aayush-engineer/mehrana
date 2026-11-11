@@ -1,0 +1,64 @@
+/* Stage 2: homepage upgrade */
+:root{--night:#121F3B;--indigo:#121F3B;--gold:#BD9649;--sand:#F5EFE4;--stone:#F5EFE4;--lac:#713D3D}
+
+/* Header: soft shadow on scroll (height never changes, so nothing jumps) */
+.nav{transition:box-shadow .3s}
+.nav.sm{box-shadow:0 6px 22px rgba(18,31,59,.1)}
+
+/* Hero, desktop: one dominant image and two supporting images */
+.hero .hero-collage{display:none!important}
+.hero-mosaic{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:1rem;height:min(580px,66vh);min-height:420px}
+.hm{border:0;padding:0;cursor:pointer;position:relative;overflow:hidden;background:var(--sand2) center/cover no-repeat}
+.hm:first-child{grid-row:1/3}
+.hero-mosaic.n1{grid-template-columns:1fr;grid-template-rows:1fr}
+.hero-mosaic.n2{grid-template-rows:1fr}
+.hero-mosaic.n1 .hm:first-child,.hero-mosaic.n2 .hm:first-child{grid-row:auto}
+@media(max-width:900px){.hero-mosaic{display:none}}
+
+/* Hero, mobile: headline and button first, photos after */
+@media(max-width:900px){
+  .hero .hero-text{order:0;padding:1.3rem 0 1rem}
+  .ph-slides{order:2;padding-bottom:1.4rem}
+  .hero h1{margin-bottom:.6rem}
+  .hero .hero-text p:not(.kicker){display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.95rem;margin:0 0 1rem}
+}
+
+/* Categories on desktop */
+@media(min-width:901px){#categories{display:block!important}}
+.cats{grid-template-columns:repeat(var(--n,4),1fr)}
+.cat-w{overflow:hidden}
+.cat-img:not(.has-img){display:grid;place-items:center}
+.cat-img:not(.has-img)::before{content:"Photograph coming soon";font:500 .74rem 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8F8670}
+
+/* Product cards */
+.card{overflow:hidden}
+.alt2{position:absolute;top:0;left:0;right:0;aspect-ratio:4/5;z-index:1;opacity:0;pointer-events:none;background:center/cover no-repeat}
+.card:hover .alt2{opacity:1}
+@media(hover:none){.alt2{display:none}}
+@media(hover:hover){
+  .card .heart:not(.on){opacity:0;transition:opacity .25s}
+  .card:hover .heart,.card .heart:focus-visible,.card .heart.on{opacity:1}
+}
+
+/* Cart lines with thumbnails */
+.line{align-items:center;gap:.8rem}
+.ct{flex:none;width:48px;aspect-ratio:4/5;background:var(--sand2) center/cover no-repeat}
+.ct+span{flex:1;min-width:0}
+
+/* Motion (only when the visitor has not asked for less) */
+@media(prefers-reduced-motion:no-preference){
+  .hm{animation:hmIn 1s cubic-bezier(.2,.7,.2,1) both}
+  .hm:nth-child(2){animation-delay:.12s}.hm:nth-child(3){animation-delay:.24s}
+  @keyframes hmIn{from{opacity:0;transform:scale(1.04)}}
+  .card .thumb,.card .alt2,.cat-img{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .4s}
+  .card:hover .thumb,.card:hover .alt2,.cat:hover .cat-img{transform:scale(1.035)}
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  h2.rv-h::after{content:"";display:block;height:2px;width:0;margin-top:.7rem;background:var(--gold);transition:width .9s .15s cubic-bezier(.2,.7,.2,1)}
+  h2.rv-h.in::after{width:56px}
+  .bump{animation:bump .35s ease}
+  @keyframes bump{40%{transform:scale(1.35)}}
+}
+@media(prefers-reduced-motion:reduce){
+  h2.rv-h::after{content:"";display:block;height:2px;width:56px;margin-top:.7rem;background:var(--gold)}
+}

@@ -15,7 +15,8 @@
     "refine.css",
     "phone.css",
     "brand.css",
-    "roles.css"
+    "roles.css",
+    "upgrade.css"
   ],
   "js": [
     "core.js",
@@ -35,6 +36,7 @@
     "catalog.js",
     "phone.js",
     "brand.js",
-    "roles.js"
+    "roles.js",
+    "upgrade.js"
   ]
 }
