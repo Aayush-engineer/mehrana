@@ -1,157 +1,290 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Mehrana admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--night:#111D38;--gold:#C5A052;--gold-soft:#E0CC9A;--sand:#F6F0E5;--line:#E1D6BF;--ink:#1B2236;--mute:#5E6275}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--sand);color:var(--ink)}
-[hidden]{display:none!important}
-input,select,button{font:inherit;padding:.65rem .8rem;border:1px solid var(--line);border-radius:4px;max-width:100%;background:#fff}
-input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:#C5A052}input[type=file]{border:0;padding:.3rem 0}
-button{cursor:pointer;background:var(--gold);border:0;font-weight:700;color:var(--night)}
-button.ghost{background:#fff;border:1px solid var(--night);font-weight:500}button.danger{background:#fff;border:1px solid #B3261E;color:#B3261E;font-weight:500}
-.auth{min-height:100vh;display:grid;place-items:center;padding:1rem;background:var(--night)}
-.box{background:#FFFDF8;width:min(400px,100%);padding:1.8rem;border-top:4px solid var(--gold);border-radius:0 0 8px 8px}
-.box h1{margin:0 0 .8rem;font-size:1.5rem}
+:root{--night:#121F3B;--gold:#BD9649;--sand:#F5EFE4;--card:#FFFDF8;--line:#E4D9C3;--ink:#1B2236;--mute:#5E6275;--lac:#713D3D;--ok:#2E6B45;--bad:#B3261E}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 'DM Sans',system-ui,sans-serif;background:var(--sand);color:var(--ink)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0}h3{font-size:1.2rem;margin-bottom:.6rem}
+[hidden]{display:none!important}input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:.62rem .75rem;border:1px solid var(--line);border-radius:4px;background:#fff;min-height:42px}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--gold)}
+label{display:grid;gap:.3rem;font-size:.85rem;color:var(--mute)}label.chk{display:flex;gap:.5rem;align-items:center;color:var(--ink);font-size:.9rem}
+.mute{color:var(--mute)}.err{color:var(--bad)}.grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem 1rem;border:1px solid transparent;border-radius:3px;font-weight:700;font-size:.85rem;cursor:pointer;text-decoration:none;min-height:40px;background:var(--night);color:#fff}
+.btn.gold{background:var(--gold);color:var(--night)}.btn.ghost{background:#fff;border-color:var(--night);color:var(--night);font-weight:500}
+.btn.bad{background:#fff;border-color:var(--bad);color:var(--bad);font-weight:500}.btn:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.tag{display:inline-block;padding:.1rem .6rem;border-radius:99px;background:#EEE6D4;font-size:.75rem;font-weight:700;white-space:nowrap}
+.tag.ok{background:#DDEFE3;color:#1F5C38}.tag.warn{background:#FFF0C9;color:#7A5A00}.tag.bad{background:#FBE1DF;color:#8F1E17}.tag.info{background:#DEE7F6;color:#1F3F78}
+/* sign in */
+.authw{min-height:100vh;display:grid;place-items:center;padding:1rem;background:var(--night)}
+.box{background:var(--card);width:min(400px,100%);padding:1.8rem;border-top:4px solid var(--gold);border-radius:0 0 8px 8px}.box h1{font-size:1.8rem;margin-bottom:.8rem}
 .tabs{display:flex;gap:1.4rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
-.tabs button{background:none;border-bottom:2px solid transparent;border-radius:0;padding:.6rem 0;font-weight:500;color:var(--mute)}
-.tabs button.on{color:var(--night);border-bottom-color:var(--gold)}
-#af{display:grid;gap:.7rem}#af [data-up]{display:none}#af.up [data-up]{display:block}
-.note{font-size:.85rem;color:var(--mute);margin:0}
-header{background:var(--night);color:var(--gold-soft);padding:.8rem 5vw;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
-header h1{margin:0;font-size:1.25rem;margin-right:auto}header small{color:#B9C0D3}
-nav.t{display:flex;gap:.4rem;flex-wrap:wrap}nav.t button{background:transparent;color:var(--gold-soft);border:1px solid rgba(197,160,82,.5);font-weight:500}
-nav.t button.on{background:var(--gold);color:var(--night)}
-main{padding:1.5rem 5vw;max-width:1100px;margin:0 auto}
-.stats{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}.stat{background:#fff;padding:1rem 1.4rem;border-radius:6px}.stat b{display:block;font-size:1.5rem}
-.o,.p,.m{background:#fff;border-radius:6px;padding:1rem;margin-bottom:.8rem}.o{display:grid;gap:.35rem}
-.tag{padding:.1rem .6rem;border-radius:99px;background:#eee;font-size:.8rem}.tag.g{background:#E3F1E8;color:#1F5C38}.tag.r{background:#FBE4E2;color:#8F1E17}
-.panel{background:#fff;border-top:4px solid var(--gold);border-radius:0 0 8px 8px;padding:1.2rem;display:grid;gap:.7rem;margin-bottom:1.2rem}.panel h2{margin:0;font-size:1.2rem}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
-.chk{display:flex;gap:.5rem;align-items:center}
-#prev{width:110px;height:138px;object-fit:cover;border-radius:55px 55px 6px 6px;border:2px solid var(--gold)}
-.p{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap}
-.thumb{width:56px;height:70px;border-radius:28px 28px 4px 4px;overflow:hidden;background:var(--night);color:#fff;display:grid;place-items:center;font-size:1.5rem;flex:none}.thumb img{width:100%;height:100%;object-fit:cover}
-.info{flex:1;min-width:170px}.info small{color:var(--mute)}.info s{color:var(--mute)}
-.code{font:700 1.4rem ui-monospace,monospace;letter-spacing:.08em;background:#FFF6DD;border:1px dashed var(--gold);padding:.8rem;text-align:center;border-radius:6px}
-@media(max-width:600px){.two{grid-template-columns:1fr}}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:.6rem 0;cursor:pointer;color:var(--mute);min-height:44px}.tabs button.on{color:var(--night);border-bottom-color:var(--gold);font-weight:700}
+#af{display:grid;gap:.7rem}#af [data-up]{display:none}#af.up [data-up]{display:block}.note{font-size:.85rem;color:var(--mute);margin:0}
+/* layout */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--night);color:#DCE1EE;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:1.3rem 0}
+.brand{display:flex;align-items:baseline;gap:.6rem;padding:0 1.3rem 1.2rem}.brand span{font:700 1.7rem 'Cormorant Garamond',serif;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}.brand small{color:#9AA3BB}
+.so{display:none}.nvw{display:flex;flex-direction:column;flex:1;overflow:auto}
+.nv{display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-left:3px solid transparent;color:#C9D0E2;padding:.75rem 1.3rem;text-align:left;cursor:pointer;min-height:44px}
+.nv:hover{background:rgba(255,255,255,.05)}.nv.on{border-left-color:var(--gold);background:rgba(189,150,73,.14);color:#fff;font-weight:700}
+.nv .bd{background:var(--gold);color:var(--night);border-radius:99px;padding:0 .5rem;font-size:.72rem;font-weight:700}.nv .bd:empty{display:none}
+.who{padding:1rem 1.3rem;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:.2rem}.who small{color:#9AA3BB}.who .btn{margin-top:.5rem}
+.main{padding:1.6rem clamp(1rem,3vw,2.4rem) 3rem;max-width:1200px;width:100%}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.3rem}.mh h1{font-size:clamp(1.8rem,3vw,2.4rem)}
+.card{background:var(--card);border:1px solid var(--line);padding:1.2rem;margin-bottom:1rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1rem}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:1rem 1.1rem;display:grid;gap:.1rem}
+.kpi span{color:var(--mute);font-size:.82rem}.kpi b{font:700 1.9rem 'Cormorant Garamond',serif;color:var(--night)}.kpi small{color:var(--mute);font-size:.78rem}
+.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem}.chart{width:100%;height:auto;display:block}
+.bar{display:grid;grid-template-columns:130px 1fr 36px;gap:.6rem;align-items:center;margin:.35rem 0;font-size:.88rem}.bar i{display:block;height:8px;background:var(--gold);width:var(--w);min-width:4px}.bar b{text-align:right}
+.atts{display:grid;gap:.5rem}.att{background:#fff;border:1px solid var(--line);padding:.7rem .9rem;text-align:left;cursor:pointer;min-height:44px}.att:hover{border-color:var(--gold)}.att b{color:var(--lac);margin-right:.3rem}
+.tb{width:100%;border-collapse:collapse;font-size:.9rem}.tb th{text-align:left;color:var(--mute);font-weight:500;padding:.45rem .6rem .45rem 0}.tb td{padding:.45rem .6rem .45rem 0;border-top:1px solid var(--line);vertical-align:top}
+.tools{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:.8rem}.tools input{max-width:420px}.tools select{max-width:240px}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:.4rem .9rem;cursor:pointer;font-size:.85rem;min-height:38px}
+.chip.on{background:var(--night);color:#fff;border-color:var(--night)}.chip i{font-style:normal;opacity:.7;margin-left:.2rem}
+.ord{background:var(--card);border:1px solid var(--line);margin-bottom:.6rem}.ord summary{display:flex;gap:.8rem;align-items:center;padding:.8rem 1rem;cursor:pointer;list-style:none;flex-wrap:wrap}
+.ord summary::-webkit-details-marker{display:none}.ord[open] summary{border-bottom:1px solid var(--line)}.ob{padding:1rem;display:grid;gap:.8rem}.ob p{margin:0}
+/* products */
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.pc{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.ph{aspect-ratio:4/5;background:#EEE6D4 center/cover no-repeat;display:grid;place-items:center;position:relative;color:var(--mute);font-size:.8rem}
+.ph em{position:absolute;top:.5rem;left:.5rem;background:var(--ok);color:#fff;font-style:normal;font-size:.72rem;font-weight:700;padding:.1rem .5rem}
+.pb{padding:.8rem;display:grid;gap:.4rem;flex:1;align-content:start}.pb b{font:700 1.1rem 'Cormorant Garamond',serif;line-height:1.2}.pr{margin:0}.pr s{color:var(--mute)}.pr strong{color:var(--lac);font-size:1.05rem}
+.tgs{display:flex;gap:.3rem;flex-wrap:wrap}.tg{background:#fff;border:1px solid var(--line);border-radius:99px;padding:.2rem .6rem;font-size:.74rem;cursor:pointer;min-height:30px}
+.tg.on{background:var(--night);color:#fff;border-color:var(--night)}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(580px,100%);background:var(--card);z-index:40;overflow:auto;padding:1.2rem 1.4rem 2rem;border-left:3px solid var(--gold);box-shadow:-20px 0 50px rgba(18,31,59,.25)}
+.drh{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}.drh h2{font-size:1.7rem}.x{background:none;border:0;font-size:1.3rem;cursor:pointer;min-width:44px;min-height:44px}
+#pf{display:grid;gap:.7rem}#pf h3{margin:.8rem 0 0;padding-top:.8rem;border-top:1px solid var(--line)}#pf h3:first-child{border:0;padding:0;margin-top:0}.chks{display:grid;gap:.4rem}
+.scrim{position:fixed;inset:0;background:rgba(18,31,59,.5);z-index:30}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.slot{display:grid;gap:.4rem;font-size:.85rem}.sp{aspect-ratio:4/5;background:#EEE6D4 center/cover no-repeat;display:grid;place-items:center;color:var(--mute)}
+.up{cursor:pointer}#toasts{position:fixed;bottom:1rem;right:1rem;display:grid;gap:.5rem;z-index:60}
+.toast{background:var(--night);color:#fff;padding:.7rem 1rem;border-left:4px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.25)}.toast.bad{border-color:var(--bad)}
+.code{font:700 1.4rem ui-monospace,monospace;letter-spacing:.08em;background:#FFF6DD;border:1px dashed var(--gold);padding:.8rem;text-align:center}
+@media(max-width:900px){
+ .app{display:block}.side{position:sticky;top:0;z-index:20;height:auto;padding:.5rem 0 0;flex-direction:column}.brand{padding:0 1rem .4rem;align-items:center}.so{display:inline-flex;margin-left:auto;min-height:34px;padding:.2rem .8rem}
+ .nvw{flex-direction:row;flex:none;overflow-x:auto;scrollbar-width:none}.nv{border-left:0;border-bottom:3px solid transparent;white-space:nowrap;gap:.4rem;padding:.6rem .9rem}.nv.on{border-bottom-color:var(--gold)}
+ .who{display:none}.g2{grid-template-columns:1fr}.two{grid-template-columns:1fr}.dr{padding:1rem}.bar{grid-template-columns:100px 1fr 30px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 
-<div class="auth" id="auth" hidden><div class="box">
-  <h1>Mehrana admin</h1>
-  <div class="tabs" id="authTabs"><button type="button" class="on" data-m="in">Sign in</button><button type="button" data-m="up">Create account</button></div>
-  <form id="af">
-    <input id="aname" placeholder="Your name" autocomplete="name" data-up>
-    <input id="aemail" type="email" placeholder="Email" autocomplete="email" required>
-    <input id="apw" type="password" placeholder="Password" autocomplete="current-password" required>
-    <input id="acode" placeholder="Setup code or invite code" autocomplete="off" data-up>
-    <p class="note" data-up>Use at least 10 characters. The first admin uses the setup code the server was started with. Other admins need an invite code from the owner.</p>
-    <button id="abtn" type="submit">Sign in</button><p class="note" id="am" role="alert"></p>
-  </form>
-</div></div>
+<div class="authw" id="auth" hidden><div class="box"><h1>Mehrana admin</h1>
+ <div class="tabs" id="authTabs"><button type="button" class="on" data-m="in">Sign in</button><button type="button" data-m="up">Create account</button></div>
+ <form id="af"><input id="aname" placeholder="Your name" autocomplete="name" data-up aria-label="Your name">
+  <input id="aemail" type="email" placeholder="Email" autocomplete="email" required aria-label="Email">
+  <input id="apw" type="password" placeholder="Password" autocomplete="current-password" required aria-label="Password">
+  <input id="acode" placeholder="Setup code or invite code" autocomplete="off" data-up aria-label="Setup or invite code">
+  <p class="note" data-up>Use at least 10 characters. The first admin uses the setup code; other admins need an invite code from the owner.</p>
+  <button class="btn gold" id="abtn" type="submit">Sign in</button><p class="note err" id="am" role="alert"></p></form></div></div>
 
-<div id="app" hidden>
-  <header><h1>Mehrana admin</h1><small id="who"></small>
-    <nav class="t" id="tabs"><button class="on" data-t="orders">Orders</button><button data-t="products">Products</button><button data-t="team" id="tTeam" hidden>Team</button></nav>
-    <button class="ghost" id="out">Sign out</button></header>
-  <main>
-    <section id="s-orders"><div class="stats" id="stats"></div><div id="olist"></div></section>
-    <section id="s-products" hidden>
-      <div class="panel"><h2>Quick discount</h2>
-        <div class="row"><select id="qdScope"><option value="all">All products</option><option value="wall-clocks">Wall Clocks</option><option value="table-clocks">Table Clocks</option><option value="furniture">Furniture</option><option value="handicrafts">Handicrafts</option><option value="home-decor">Home Décor</option><option value="bajots">Traditional Bajots</option></select>
-          <input id="qdPct" type="number" min="0" max="90" step="1" placeholder="% off" style="width:110px"><button id="qdGo" type="button">Apply</button></div>
-        <p class="note">Set 0 to remove the discount. Customers see the original price crossed out.</p></div>
-      <form class="panel" id="pf"><h2 id="ptitle">Add a product</h2><input type="hidden" id="pid">
-        <input id="pname" placeholder="Product name" required maxlength="80">
-        <div class="two"><select id="pcat" aria-label="Category"><option value="wall-clocks">Wall Clocks</option><option value="table-clocks">Table Clocks</option><option value="furniture">Furniture</option><option value="handicrafts">Handicrafts</option><option value="home-decor">Home Décor</option><option value="bajots">Traditional Bajots</option></select>
-          <input id="pprice" type="number" min="1" step="1" placeholder="Price in ₹ (before discount)" required inputmode="numeric"></div>
-        <div class="two"><input id="pdisc" type="number" min="0" max="90" step="1" placeholder="Discount % (0 to 90)" inputmode="numeric"><p class="note" id="pfinal" style="align-self:center"></p></div>
-        <input id="ptag" placeholder="One-line detail, like Hand-carved sheesham wood" maxlength="80">
-        <label class="chk"><input type="checkbox" id="psold"> Sold out</label>
-        <label class="chk"><input type="checkbox" id="pmto"> Made to order (customers enquire instead of buying)</label>
-        <label>Photo (JPG or PNG, portrait works best)<input id="photo" type="file" accept="image/*"></label><img id="prev" alt="Photo preview" hidden>
-        <div class="row"><button type="submit" id="psave">Add product</button><button type="button" class="ghost" id="pcancel" hidden>Cancel edit</button></div><p class="note" id="pm" role="status"></p></form>
-      <div id="plist"></div>
-    </section>
-    <section id="s-team" hidden>
-      <div class="panel"><h2>Invite another admin</h2><p class="note">Each invite code works once and expires in 48 hours. Share it privately.</p>
-        <div class="row"><button id="invBtn" type="button">Create invite code</button></div><div class="code" id="invCode" hidden></div></div>
-      <div id="tlist"></div>
-    </section>
-  </main>
+<div class="app" id="app" hidden>
+ <aside class="side"><div class="brand"><span>Mehrana</span><small>Admin</small><button class="btn ghost so" data-out type="button">Sign out</button></div>
+  <nav class="nvw" id="nav" aria-label="Admin sections">
+   <button class="nv" data-v="dashboard">Dashboard</button><button class="nv" data-v="orders">Orders <span class="bd" id="bdO"></span></button>
+   <button class="nv" data-v="products">Products</button><button class="nv" data-v="enquiries">Enquiries <span class="bd" id="bdE"></span></button>
+   <button class="nv" data-v="customers">Customers</button><button class="nv" data-v="coupons">Coupons</button>
+   <button class="nv" data-v="activity">Activity</button><button class="nv" data-v="team" id="nvTeam" hidden>Team</button></nav>
+  <div class="who"><b id="whoN"></b><small id="whoR"></small><button class="btn ghost" data-out type="button">Sign out</button></div></aside>
+ <main class="main"><header class="mh"><h1 id="h1"></h1><div class="row" id="hact"></div></header><div id="view"></div></main>
 </div>
+<div class="scrim" id="scrim" hidden data-act="drclose"></div>
+<aside class="dr" id="dr" hidden aria-label="Product editor"><div class="drh"><h2 id="drT"></h2><button class="x" data-act="drclose" aria-label="Close" type="button">&#10005;</button></div><div id="drB"></div></aside>
+<div id="toasts" role="status"></div>
 
 <script>
-const $=s=>document.querySelector(s),inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ST=['pending_payment','paid','confirmed_cod','packed','shipped','delivered','cancelled'];
-let me=null,prods=[],imgData=null,up=false;
-const fin=p=>{const d=+p.discount||0;return d>0?Math.round(p.price*(1-d/100)):p.price};
-async function api(p,o={}){const r=await fetch(p,{...o,headers:{'Content-Type':'application/json'}});const d=await r.json().catch(()=>({}));
-  if(r.status===401&&me){me=null;showAuth()}if(!r.ok)throw new Error(d.error||'Something went wrong.');return d}
+const dt=s=>s?new Date(s).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const send=(m,b)=>({method:m,body:JSON.stringify(b||{})});
+const CATS={'wall-clocks':'Wall Clocks','table-clocks':'Table Clocks',furniture:'Furniture',handicrafts:'Handicrafts','home-decor':'Home Décor',bajots:'Traditional Bajots'};
+const STAT={pending_payment:'Awaiting payment',paid:'Paid',confirmed_cod:'COD confirmed',packed:'Packed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
+const SC={pending_payment:'warn',paid:'ok',confirmed_cod:'ok',packed:'info',shipped:'info',delivered:'ok',cancelled:'bad'};
+const NEXT={paid:'packed',confirmed_cod:'packed',packed:'shipped',shipped:'delivered'};
+const TITLES={dashboard:'Dashboard',orders:'Orders',products:'Products',enquiries:'Enquiries',customers:'Customers',coupons:'Coupons',activity:'Activity',team:'Team'};
+let me=null,tok=0,D={bust:0},up=false,oFilter='all',oQ='',openO=new Set(),eFilter='all',eType='all',openE=new Set(),pQ='',pCat='all';
 
-/* Sign in and sign up */
-function showAuth(){$('#app').hidden=true;$('#auth').hidden=false}
-function showApp(){$('#auth').hidden=true;$('#app').hidden=false;$('#who').textContent=me.name+' · '+me.role;$('#tTeam').hidden=me.role!=='owner';loadOrders();loadProducts()}
-api('/api/staff/me').then(d=>{if(d.admin){me=d.admin;showApp()}else showAuth()}).catch(showAuth);
-$('#authTabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;up=m==='up';
-  document.querySelectorAll('#authTabs button').forEach(b=>b.classList.toggle('on',b===e.target));
-  $('#af').classList.toggle('up',up);$('#aname').required=up;$('#acode').required=up;$('#apw').autocomplete=up?'new-password':'current-password';
-  $('#abtn').textContent=up?'Create admin account':'Sign in';$('#am').textContent=''};
+function toast(m,bad){const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),3400)}
+async function api(p,o={}){const r=await fetch(p,{...o,headers:{'Content-Type':'application/json'}});const d=await r.json().catch(()=>({}));
+ if(r.status===401&&me){me=null;gate()}if(!r.ok)throw new Error(d.error||'Something went wrong.');return d}
+
+/* sign in and out */
+function gate(){$('#app').hidden=true;$('#auth').hidden=false}
+function boot(){$('#auth').hidden=true;$('#app').hidden=false;$('#whoN').textContent=me.name;$('#whoR').textContent=me.role;$('#nvTeam').hidden=me.role!=='owner';go((location.hash||'#dashboard').slice(1))}
+api('/api/staff/me').then(d=>{if(d.admin){me=d.admin;boot()}else gate()}).catch(gate);
+$('#authTabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;up=m==='up';$$('#authTabs button').forEach(b=>b.classList.toggle('on',b===e.target));
+ $('#af').classList.toggle('up',up);$('#aname').required=up;$('#acode').required=up;$('#apw').autocomplete=up?'new-password':'current-password';$('#abtn').textContent=up?'Create admin account':'Sign in';$('#am').textContent=''};
 $('#af').onsubmit=async e=>{e.preventDefault();$('#am').textContent='Please wait…';
-  try{const d=await api(up?'/api/staff/signup':'/api/staff/login',send('POST',{name:$('#aname').value,email:$('#aemail').value,password:$('#apw').value,code:$('#acode').value}));
-    me=d.admin;$('#apw').value='';$('#acode').value='';$('#am').textContent='';showApp()}catch(err){$('#am').textContent=err.message}};
-$('#out').onclick=async()=>{try{await api('/api/auth/logout',send('POST'))}catch{}me=null;showAuth()};
-$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b===e.target));
-  ['orders','products','team'].forEach(x=>$('#s-'+x).hidden=x!==t);if(t==='team')loadTeam()};
+ try{const d=await api(up?'/api/staff/signup':'/api/staff/login',send('POST',{name:$('#aname').value,email:$('#aemail').value,password:$('#apw').value,code:$('#acode').value}));
+  me=d.admin;$('#apw').value='';$('#acode').value='';$('#am').textContent='';boot()}catch(err){$('#am').textContent=err.message}};
+$$('[data-out]').forEach(b=>b.onclick=async()=>{try{await api('/api/auth/logout',send('POST'))}catch{}me=null;gate()});
+$('#nav').onclick=e=>{const v=e.target.closest('[data-v]');if(v)go(v.dataset.v)};
 
-/* Orders */
-async function loadOrders(){try{const o=await api('/api/admin/orders'),paid=o.filter(x=>['paid','packed','shipped','delivered'].includes(x.status));
-  $('#stats').innerHTML=`<div class="stat">Orders<b>${o.length}</b></div><div class="stat">Paid revenue<b>${inr(paid.reduce((a,x)=>a+x.total,0))}</b></div><div class="stat">To ship<b>${o.filter(x=>['paid','confirmed_cod','packed'].includes(x.status)).length}</b></div>`;
-  $('#olist').innerHTML=o.length?o.map(x=>`<div class="o"><div><b>${esc(x.id)}</b> <span class="tag">${esc(x.status)}</span> ${inr(x.total)}</div><div>${esc(x.name)}, ${esc(x.phone)}</div><div>${esc(x.address)}</div><div>${x.items.map(i=>esc(i.name)+' ×'+i.qty+' @ '+inr(i.price)).join(', ')}</div><select data-id="${esc(x.id)}">${ST.map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'<p>No orders yet.</p>'
-  }catch(e){$('#olist').textContent=e.message}}
-$('#olist').onchange=async e=>{const id=e.target.dataset.id;if(!id)return;try{await api('/api/admin/orders/'+encodeURIComponent(id),send('PATCH',{status:e.target.value}));loadOrders()}catch(err){alert(err.message)}};
+/* router */
+const V={dashboard:vDash,orders:vOrders,products:vProducts,enquiries:vEnq,customers:vCust,coupons:vCoup,activity:vAct,team:vTeam};
+async function go(v){if(!V[v]||(v==='team'&&me.role!=='owner'))v='dashboard';const t=++tok;history.replaceState(null,'','#'+v);
+ $$('.nv').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#h1').textContent=TITLES[v];$('#hact').innerHTML='';$('#view').innerHTML='<p class="mute">Loading…</p>';scrollTo(0,0);
+ try{await V[v]($('#view'),t)}catch(e){if(t===tok)$('#view').innerHTML='<p class="err">'+esc(e.message)+'</p>'}}
+function badges(o){$('#bdO').textContent=o.toShip||'';$('#bdE').textContent=o.newEnq||''}
+const refreshBadges=()=>api('/api/admin/overview').then(badges).catch(()=>{});
 
-/* Products */
-async function loadProducts(){try{prods=await api('/api/admin/products');
-  $('#plist').innerHTML=prods.length?prods.slice().sort((a,b)=>a.id-b.id).map(p=>{const d=+p.discount||0;return `<div class="p">
-    <div class="thumb"><img src="/img/p${p.id}.jpg" alt="" onerror="this.style.display='none'"><span>${esc(p.icon)}</span></div>
-    <div class="info"><b>${esc(p.name)}</b> ${p.soldOut?'<span class="tag r">Sold out</span>':''} ${p.madeToOrder?'<span class="tag">Made to order</span>':''}<br>
-      <small>${esc(p.category)} · ${d>0?`<s>${inr(p.price)}</s> <b>${inr(fin(p))}</b> <span class="tag g">${d}% off</span>`:inr(p.price)}</small></div>
-    <button class="ghost" data-edit="${p.id}">Edit</button><button class="danger" data-del="${p.id}">Delete</button></div>`}).join(''):'<p>No products yet.</p>'
-  }catch(e){$('#plist').textContent=e.message}}
-const preview=()=>{const p=+$('#pprice').value,d=+$('#pdisc').value||0;$('#pfinal').textContent=p>0&&d>0&&d<=90?'Customers pay '+inr(Math.round(p*(1-d/100))):''};
-$('#pprice').oninput=$('#pdisc').oninput=preview;
+/* dashboard */
+async function vDash(el,t){
+ const o=await api('/api/admin/overview');if(t!==tok)return;badges(o);
+ const wk=o.days.slice(-7).reduce((a,d)=>a+d.orders,0),kp=(l,v,s)=>`<div class="kpi"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
+ const max=Math.max(1,...o.days.map(d=>d.sales)),W=560,H=150,bw=W/o.days.length;
+ const bars=o.days.map((d,i)=>{const h=Math.round(d.sales/max*(H-26)),x=i*bw+5,w=bw-10;return `<g><title>${d.d}: ${inr(d.sales)}, ${d.orders} order(s)</title><rect x="${x}" y="${H-h-18}" width="${w}" height="${Math.max(h,2)}" fill="${d.sales?'#BD9649':'#E4D9C3'}"/><text x="${x+w/2}" y="${H-5}" font-size="9" text-anchor="middle" fill="#5E6275">${d.d.slice(8)}</text></g>`}).join('');
+ const sMax=Math.max(1,...Object.values(o.status));
+ const stat=Object.entries(o.status).map(([k,n])=>`<div class="bar"><span>${esc(STAT[k]||k)}</span><i style="--w:${Math.round(n/sMax*100)}%"></i><b>${n}</b></div>`).join('')||'<p class="mute">No orders yet.</p>';
+ const top=o.top.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.qty}</td><td>${inr(p.revenue)}</td></tr>`).join('')||'<tr><td class="mute" colspan="3">Nothing sold yet.</td></tr>';
+ const at=[[o.toShip,'order(s) waiting to be packed or shipped','orders','toship'],[o.pendingPay,'order(s) awaiting payment','orders','pending_payment'],[o.newEnq,'new enquiry(ies) to answer','enquiries',''],[o.products.soldOut,'product(s) marked sold out','products',''],[o.products.noPhoto,'product(s) without a photo','products','']]
+  .filter(x=>x[0]>0).map(x=>`<button class="att" data-go="${x[2]}" data-f="${x[3]}"><b>${x[0]}</b>${x[1]}</button>`).join('')||'<p class="mute">Everything is up to date.</p>';
+ el.innerHTML=`<div class="kpis">${kp('Confirmed sales',inr(o.sales),'Paid or confirmed orders')}${kp('Orders',o.orders,wk+' in the last 7 days')}${kp('To ship',o.toShip,'Paid, COD or packed')}${kp('Average order',inr(o.aov),'Confirmed orders')}${kp('New enquiries',o.newEnq,'Custom and bulk')}${kp('Customers',o.customers,'Unique phone numbers')}</div>
+ <div class="g2"><div class="card"><h3>Sales, last 14 days</h3><svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Sales per day for the last 14 days">${bars}</svg></div><div class="card"><h3>Needs attention</h3><div class="atts">${at}</div></div></div>
+ <div class="g2"><div class="card"><h3>Orders by status</h3>${stat}</div><div class="card"><h3>Top pieces</h3><table class="tb"><tr><th>Piece</th><th>Sold</th><th>Sales</th></tr>${top}</table></div></div>`}
+
+/* orders */
+const GROUPS={all:()=>true,toship:o=>['paid','confirmed_cod','packed'].includes(o.status),pending_payment:o=>o.status==='pending_payment',shipped:o=>o.status==='shipped',delivered:o=>o.status==='delivered',cancelled:o=>o.status==='cancelled'};
+const GL={all:'All',toship:'To ship',pending_payment:'Awaiting payment',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
+async function vOrders(el,t){
+ D.orders=await api('/api/admin/orders');if(t!==tok)return;
+ $('#hact').innerHTML='<a class="btn ghost" href="/api/admin/export/orders.csv">Export CSV</a>';
+ el.innerHTML=`<div class="tools"><input id="oq" type="search" placeholder="Search order number, name or phone" value="${esc(oQ)}" aria-label="Search orders"></div><div class="chips" id="och"></div><div id="ol"></div>`;
+ $('#oq').oninput=e=>{oQ=e.target.value;drawO()};drawO()}
+function drawO(){const q=oQ.trim().toLowerCase(),base=D.orders.filter(o=>!q||(o.id+' '+o.name+' '+o.phone).toLowerCase().includes(q));
+ $('#och').innerHTML=Object.keys(GL).map(g=>`<button class="chip${g===oFilter?' on':''}" data-g="${g}">${GL[g]}<i>${base.filter(GROUPS[g]).length}</i></button>`).join('');
+ const l=base.filter(GROUPS[oFilter]);$('#ol').innerHTML=l.length?l.map(ordHtml).join(''):'<p class="mute">No orders here.</p>'}
+function ordHtml(o){const ph=String(o.phone||'').replace(/\D/g,'').slice(-10),nx=NEXT[o.status];
+ return `<details class="ord" data-id="${esc(o.id)}"${openO.has(o.id)?' open':''}><summary><b>${esc(o.id)}</b><span class="tag ${SC[o.status]||''}">${esc(STAT[o.status]||o.status)}</span><span class="grow">${esc(o.name)}</span><span class="mute">${dt(o.createdAt)}</span><b>${inr(o.total)}</b></summary>
+ <div class="ob"><table class="tb"><tr><th>Item</th><th>Qty</th><th>Price</th></tr>${(o.items||[]).map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${inr(i.price)}</td></tr>`).join('')}</table>
+ ${o.discount?`<p class="mute">Coupon ${esc(o.coupon||'')}: −${inr(o.discount)}</p>`:''}
+ <p><b>Deliver to</b><br>${esc(o.name)}<br>${esc(o.address).replace(/\n/g,'<br>')}<br><a href="tel:${esc(ph)}">${esc(o.phone)}</a> · <a target="_blank" rel="noopener" href="https://wa.me/91${esc(ph)}">WhatsApp</a></p>
+ <p class="mute">Payment: ${esc(o.provider||'')} ${esc(o.transactionId||o.paymentId||'')}</p>
+ <label>Internal note<textarea data-note rows="2" maxlength="500">${esc(o.note||'')}</textarea></label>
+ <div class="row"><select data-st aria-label="Order status" style="max-width:210px">${Object.keys(STAT).map(s=>`<option value="${s}"${s===o.status?' selected':''}>${STAT[s]}</option>`).join('')}</select>
+ ${nx?`<button class="btn gold" data-act="next" data-to="${nx}">Mark as ${STAT[nx].toLowerCase()}</button>`:''}<button class="btn ghost" data-act="note">Save note</button><button class="btn ghost" data-act="slip">Print packing slip</button></div></div></details>`}
+async function setStatus(o,to){await api('/api/admin/orders/'+encodeURIComponent(o.id),send('PATCH',{status:to}));o.status=to;drawO();toast('Order '+o.id+' is now '+STAT[to].toLowerCase());refreshBadges()}
+function slip(o){const w=window.open('','_blank');if(!w)return toast('Allow pop-ups to print.',1);
+ w.document.write(`<title>${esc(o.id)}</title><body style="font:14px system-ui;padding:24px;max-width:640px"><h2>Mehrana · ${esc(o.id)}</h2><p>${dt(o.createdAt)}</p><table style="width:100%;border-collapse:collapse">${(o.items||[]).map(i=>`<tr><td style="border-top:1px solid #ccc;padding:6px 0">${esc(i.name)}</td><td style="border-top:1px solid #ccc">× ${i.qty}</td></tr>`).join('')}</table><h3>Deliver to</h3><p>${esc(o.name)}<br>${esc(o.address).replace(/\n/g,'<br>')}<br>${esc(o.phone)}</p></body>`);w.document.close();w.focus();w.print()}
+
+/* products */
+async function vProducts(el,t){
+ const [p,ph]=await Promise.all([api('/api/admin/products'),fetch('/api/photos').then(r=>r.ok?r.json():{}).catch(()=>({}))]);if(t!==tok)return;D.products=p;D.photos=ph;
+ $('#hact').innerHTML='<button class="btn ghost" data-act="qd">Quick discount</button><button class="btn gold" data-act="padd">Add product</button>';
+ el.innerHTML=`<div class="card" id="qdp" hidden><h3>Quick discount</h3><div class="row"><select id="qdS" style="max-width:220px"><option value="all">All products</option>${Object.entries(CATS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><input id="qdP" type="number" min="0" max="90" placeholder="% off" style="max-width:110px"><button class="btn gold" data-act="qdgo">Apply</button></div><p class="mute">Use 0 to remove discounts. Customers see the original price crossed out.</p></div>
+ <div class="tools"><input id="pq" type="search" placeholder="Search products" value="${esc(pQ)}" aria-label="Search products"><select id="pc" aria-label="Category"><option value="all">All categories</option>${Object.entries(CATS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div><div class="pg" id="pgrid"></div>`;
+ $('#pc').value=pCat;$('#pq').oninput=e=>{pQ=e.target.value;drawP()};$('#pc').onchange=e=>{pCat=e.target.value;drawP()};drawP()}
+function pcard(p){const u=(D.photos[p.id]||[])[0],d=+p.discount||0,fin=d?Math.round(p.price*(1-d/100)):p.price;
+ const tg=(k,l)=>`<button type="button" class="tg${p[k]?' on':''}" data-act="ptog" data-id="${p.id}" data-k="${k}" aria-pressed="${!!p[k]}">${l}</button>`;
+ return `<article class="pc"><div class="ph"${u?` style="background-image:url('${u}?v=${D.bust}')"`:''}>${u?'':'<span>No photo</span>'}${d?`<em>${d}% off</em>`:''}</div>
+ <div class="pb"><b>${esc(p.name)}</b><span class="mute">${esc(CATS[p.category]||p.category)}</span><p class="pr">${d?`<s>${inr(p.price)}</s> `:''}<strong>${inr(fin)}</strong></p>
+ <div class="tgs">${tg('soldOut','Sold out')}${tg('madeToOrder','Made to order')}${tg('bestseller','Bestseller')}${tg('newArrival','New')}</div>
+ <div class="row"><button class="btn ghost" data-act="pedit" data-id="${p.id}">Edit</button><button class="btn bad" data-act="pdel" data-id="${p.id}">Delete</button></div></div></article>`}
+function drawP(){const q=pQ.trim().toLowerCase(),l=D.products.filter(p=>(pCat==='all'||p.category===pCat)&&(!q||p.name.toLowerCase().includes(q))).sort((a,b)=>a.id-b.id);
+ $('#pgrid').innerHTML=l.length?l.map(pcard).join(''):'<p class="mute">No products match.</p>'}
+async function reloadP(){D.products=await api('/api/admin/products');D.photos=await fetch('/api/photos').then(r=>r.json()).catch(()=>({}));if($('#pgrid'))drawP()}
+function openProduct(id){const p=id?D.products.find(x=>x.id===+id):null,v=k=>esc(p&&p[k]!=null?p[k]:'');
+ const f=(l,k,type,x)=>`<label>${l}<input id="f_${k}" type="${type||'text'}" value="${v(k)}" ${x||''}></label>`;
+ const ta=(l,k,n)=>`<label>${l}<textarea id="f_${k}" rows="3" maxlength="${n}">${v(k)}</textarea></label>`;
+ const cb=(l,k)=>`<label class="chk"><input type="checkbox" id="f_${k}"${p&&p[k]?' checked':''}> ${l}</label>`;
+ $('#drT').textContent=p?'Edit product':'Add a product';
+ $('#drB').innerHTML=`<form id="pf" data-id="${p?p.id:''}"><h3>Basics</h3>${f('Name','name','text','required maxlength="80"')}
+ <label>Category<select id="f_category">${Object.entries(CATS).map(([k,l])=>`<option value="${k}"${p&&p.category===k?' selected':''}>${l}</option>`).join('')}</select></label>
+ <div class="two">${f('Price in ₹ (before discount)','price','number','required min="1" step="1" inputmode="numeric"')}${f('Discount %','discount','number','min="0" max="90" step="1" inputmode="numeric"')}</div><p class="mute" id="fin"></p>
+ ${f('One-line detail','tag','text','maxlength="80" placeholder="Hand-carved sheesham wood"')}
+ <h3>Status</h3><div class="chks">${cb('Sold out','soldOut')}${cb('Made to order (customers enquire instead of buying)','madeToOrder')}${cb('Bestseller','bestseller')}${cb('New arrival','newArrival')}${cb('Hero (large image on the home page)','hero')}</div>
+ <h3>Shown on the product page</h3>${f('Material','material')}${f('Dimensions','dimensions','text','placeholder="H 90 × W 60 × D 35 cm"')}<div class="two">${f('Weight','weight')}${f('Finish','finish')}</div>${f('Time to make','makeTime')}${f('Usage','usage')}${ta('Story of this piece','story',1200)}${ta('Care instructions','care',600)}${ta('Packaging','packaging',400)}
+ <div class="row"><button class="btn gold" type="submit" id="pfs">${p?'Save changes':'Create product'}</button><button class="btn ghost" type="button" data-act="drclose">Close</button></div><p class="mute" id="pfm" role="status"></p></form>
+ ${p?'<h3 style="margin-top:1.2rem">Photos</h3><p class="mute">Upload a JPG or PNG. Portrait 4:5 works best.</p><div class="slots" id="slots"></div>':'<p class="mute">Create the product first, then add its photos.</p>'}`;
+ const upd=()=>{const a=+$('#f_price').value,d=+$('#f_discount').value||0;$('#fin').textContent=a>0&&d>0&&d<=90?'Customers pay '+inr(Math.round(a*(1-d/100))):''};
+ $('#f_price').oninput=$('#f_discount').oninput=upd;upd();$('#pf').onsubmit=saveProduct;if(p)drawSlots(p.id);
+ $('#dr').hidden=false;$('#scrim').hidden=false;$('#f_name').focus()}
+function closeDr(){$('#dr').hidden=true;$('#scrim').hidden=true}
+async function saveProduct(e){e.preventDefault();const id=e.target.dataset.id,g=k=>$('#f_'+k).value,btn=$('#pfs');
+ const body={name:g('name'),category:g('category'),price:g('price'),discount:g('discount')||0,tag:g('tag'),material:g('material'),dimensions:g('dimensions'),weight:g('weight'),finish:g('finish'),makeTime:g('makeTime'),usage:g('usage'),story:g('story'),care:g('care'),packaging:g('packaging')};
+ ['soldOut','madeToOrder','bestseller','newArrival','hero'].forEach(k=>body[k]=$('#f_'+k).checked);
+ btn.disabled=true;$('#pfm').textContent='Saving…';
+ try{let pid=id;if(id)await api('/api/admin/products/'+id,send('PATCH',body));
+  else{const c=await api('/api/admin/products',send('POST',{name:body.name,category:body.category,price:body.price,discount:body.discount,tag:body.tag,soldOut:body.soldOut,madeToOrder:body.madeToOrder}));pid=c.id;await api('/api/admin/products/'+pid,send('PATCH',body))}
+  await reloadP();toast(id?'Saved. It is live on the shop.':'Product created. Add its photos below.');if(!id)openProduct(pid)}
+ catch(err){$('#pfm').textContent=err.message}finally{if(btn)btn.disabled=false}}
+const SL=['Main photo','Close-up','Another angle','In a room'];
+function drawSlots(id){const urls=D.photos[id]||[];$('#slots').innerHTML=[1,2,3,4].map(n=>{const u=n===1?`/img/p${id}.jpg`:`/img/p${id}-${n}.jpg`,has=urls.includes(u);
+ return `<div class="slot"><div class="sp"${has?` style="background-image:url('${u}?v=${D.bust}')"`:''}>${has?'':'Empty'}</div><b>${SL[n-1]}</b><div class="row"><label class="btn ghost up">${has?'Replace':'Upload'}<input type="file" accept="image/*" data-slot="${n}" hidden></label>${has?`<button type="button" class="btn bad" data-act="phdel" data-id="${id}" data-slot="${n}">Remove</button>`:''}</div></div>`}).join('')}
 function shrink(file){return new Promise((ok,no)=>{const url=URL.createObjectURL(file),im=new Image();
-  im.onload=()=>{const k=Math.min(1,1250/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
-    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.82))};
-  im.onerror=()=>{URL.revokeObjectURL(url);no()};im.src=url})}
-$('#photo').onchange=async e=>{const f=e.target.files[0];imgData=null;if(!f)return;
-  try{imgData=await shrink(f);$('#prev').src=imgData;$('#prev').hidden=false}catch{$('#pm').textContent='Could not read that image. Try a JPG or PNG.'}};
-function resetForm(){$('#pf').reset();$('#pid').value='';imgData=null;$('#prev').hidden=true;$('#ptitle').textContent='Add a product';$('#psave').textContent='Add product';$('#pcancel').hidden=true;preview()}
-$('#pcancel').onclick=()=>{resetForm();$('#pm').textContent=''};
-$('#pf').onsubmit=async e=>{e.preventDefault();const id=$('#pid').value;
-  const body={name:$('#pname').value,category:$('#pcat').value,price:$('#pprice').value,discount:$('#pdisc').value||0,tag:$('#ptag').value,soldOut:$('#psold').checked,madeToOrder:$('#pmto').checked};
-  if(imgData)body.image=imgData;$('#psave').disabled=true;$('#pm').textContent='Saving…';
-  try{await api(id?'/api/admin/products/'+id:'/api/admin/products',send(id?'PUT':'POST',body));resetForm();$('#pm').textContent='Saved. It is live on the shop now.';loadProducts()}
-  catch(err){$('#pm').textContent=err.message}finally{$('#psave').disabled=false}};
-$('#plist').onclick=async e=>{const ed=e.target.dataset.edit,del=e.target.dataset.del;
-  if(ed){const p=prods.find(x=>x.id===+ed);if(!p)return;
-    $('#pid').value=p.id;$('#pname').value=p.name;$('#pcat').value=p.category;$('#pprice').value=p.price;$('#pdisc').value=p.discount||'';$('#ptag').value=p.tag||'';
-    $('#psold').checked=!!p.soldOut;$('#pmto').checked=!!p.madeToOrder;imgData=null;$('#prev').src='/img/p'+p.id+'.jpg';$('#prev').hidden=false;$('#prev').onerror=()=>{$('#prev').hidden=true};
-    $('#ptitle').textContent='Edit product';$('#psave').textContent='Save changes';$('#pcancel').hidden=false;preview();
-    $('#pm').textContent='Choose a new photo only if you want to replace the current one.';$('#pf').scrollIntoView({behavior:'smooth'})}
-  if(del){const p=prods.find(x=>x.id===+del);if(!p||!confirm('Delete "'+p.name+'"? This also removes its photos.'))return;
-    try{await api('/api/admin/products/'+del,send('DELETE'));loadProducts()}catch(err){alert(err.message)}}};
-$('#qdGo').onclick=async()=>{const pct=$('#qdPct').value,sc=$('#qdScope'),name=sc.options[sc.selectedIndex].text;
-  if(pct===''||+pct<0||+pct>90){alert('Enter a discount between 0 and 90.');return}
-  if(!confirm((+pct?'Apply '+pct+'% off to ':'Remove the discount from ')+name+'?'))return;
-  try{const d=await api('/api/admin/discount',send('POST',{scope:sc.value,percent:+pct}));alert(d.updated+' product(s) updated.');loadProducts()}catch(err){alert(err.message)}};
+ im.onload=()=>{const k=Math.min(1,1250/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.82))};
+ im.onerror=()=>{URL.revokeObjectURL(url);no(new Error('Could not read that image. Try a JPG or PNG.'))};im.src=url})}
+async function upPhoto(inp){const f=inp.files[0];if(!f)return;const id=$('#pf').dataset.id;
+ try{const img=await shrink(f);await api(`/api/admin/products/${id}/photos`,send('POST',{slot:+inp.dataset.slot,image:img}));D.bust=Date.now();await reloadP();drawSlots(id);toast('Photo saved')}catch(err){toast(err.message,1)}}
 
-/* Team (owner only) */
-async function loadTeam(){try{const d=await api('/api/staff/team');
-  $('#tlist').innerHTML=d.admins.map(a=>`<div class="m"><b>${esc(a.name)}</b> <span class="tag">${esc(a.role)}</span><br><small>${esc(a.email)}</small>${a.role==='owner'?'':` <button class="danger" data-rm="${esc(a.id)}" style="float:right">Remove</button>`}</div>`).join('')+`<p class="note">${d.pending} unused invite code(s).</p>`
-  }catch(e){$('#tlist').textContent=e.message}}
-$('#invBtn').onclick=async()=>{try{const d=await api('/api/staff/invites',send('POST'));const c=$('#invCode');c.hidden=false;c.textContent=d.code}catch(err){alert(err.message)}};
-$('#tlist').onclick=async e=>{const id=e.target.dataset.rm;if(!id||!confirm('Remove this admin? They will be signed out.'))return;
-  try{await api('/api/staff/team/'+id,send('DELETE'));loadTeam()}catch(err){alert(err.message)}};
+/* enquiries */
+const ES=['new','contacted','quoted','won','lost'];
+async function vEnq(el,t){D.enq=await api('/api/admin/enquiries');if(t!==tok)return;
+ el.innerHTML='<div class="tools"><select id="et" aria-label="Type"><option value="all">All types</option><option value="custom">Made to your size</option><option value="bulk">Bulk and gifting</option></select></div><div class="chips" id="ech"></div><div id="el"></div>';
+ $('#et').value=eType;$('#et').onchange=e=>{eType=e.target.value;drawE()};drawE()}
+function drawE(){const base=D.enq.filter(e=>eType==='all'||e.type===eType);
+ $('#ech').innerHTML=['all',...ES].map(s=>`<button class="chip${s===eFilter?' on':''}" data-eg="${s}">${s==='all'?'All':s[0].toUpperCase()+s.slice(1)}<i>${base.filter(e=>s==='all'||e.status===s).length}</i></button>`).join('');
+ const l=base.filter(e=>eFilter==='all'||e.status===eFilter);$('#el').innerHTML=l.length?l.map(enqHtml).join(''):'<p class="mute">Nothing here.</p>'}
+function enqHtml(e){const ph=String(e.phone||'').replace(/\D/g,'').slice(-10);
+ const rows=e.type==='bulk'?[['Company',e.company],['Occasion',e.occasion],['Quantity',e.quantity],['Needed by',e.neededBy],['Budget',e.budget],['Interested in',e.interest],['Add-ons',(e.extras||[]).join(', ')],['Email',e.email]]:[['Piece',e.piece]];
+ const sc=e.status==='new'?'warn':e.status==='won'?'ok':e.status==='lost'?'bad':'info';
+ return `<details class="ord enq" data-id="${esc(e.id)}"${openE.has(e.id)?' open':''}><summary><span class="tag">${e.type==='bulk'?'Bulk':'Custom'}</span><b>${esc(e.id)}</b><span class="grow">${esc(e.name)}</span><span class="mute">${dt(e.createdAt)}</span><span class="tag ${sc}">${esc(e.status)}</span></summary>
+ <div class="ob"><table class="tb">${rows.filter(r=>r[1]).map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}</table><p>${esc(e.notes||'').replace(/\n/g,'<br>')}</p>
+ <p><a href="tel:${esc(ph)}">${esc(e.phone)}</a> · <a target="_blank" rel="noopener" href="https://wa.me/91${esc(ph)}">WhatsApp</a></p>
+ <label>Internal note<textarea data-enote rows="2" maxlength="500">${esc(e.note||'')}</textarea></label>
+ <div class="row"><select data-es aria-label="Status" style="max-width:180px">${ES.map(s=>`<option${s===e.status?' selected':''}>${s}</option>`).join('')}</select><button class="btn gold" data-act="esave">Save</button></div></div></details>`}
+
+/* customers, coupons, activity, team */
+async function vCust(el,t){D.cust=await api('/api/admin/customers');if(t!==tok)return;
+ $('#hact').innerHTML='<a class="btn ghost" href="/api/admin/export/customers.csv">Export CSV</a>';
+ el.innerHTML='<div class="tools"><input id="cq" type="search" placeholder="Search name or phone" aria-label="Search customers"></div><div class="card" style="overflow-x:auto"><table class="tb" id="ctb"></table></div>';
+ const draw=()=>{const q=$('#cq').value.trim().toLowerCase(),l=D.cust.filter(c=>!q||(c.name+' '+c.phone).toLowerCase().includes(q));
+  $('#ctb').innerHTML='<tr><th>Name</th><th>Phone</th><th>Orders</th><th>Confirmed spend</th><th>Last order</th></tr>'+(l.map(c=>`<tr><td>${esc(c.name)}</td><td><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></td><td>${c.orders}</td><td>${inr(c.spent)}</td><td>${dt(c.last)}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">No customers yet.</td></tr>')};
+ $('#cq').oninput=draw;draw()}
+async function vCoup(el,t){const c=await api('/api/admin/coupons');if(t!==tok)return;
+ el.innerHTML=`<div class="card"><h3>Create a coupon</h3><p class="mute">Customers enter the code in the cart. It reduces the whole order by that percentage, on top of any product discounts.</p><div class="row"><input id="cc" placeholder="CODE, like DIWALI10" maxlength="20" style="max-width:240px" autocomplete="off" aria-label="Coupon code"><input id="cp" type="number" min="1" max="90" placeholder="% off" style="max-width:110px" aria-label="Percent off"><button class="btn gold" data-act="cadd">Add coupon</button></div></div>
+ <div class="card"><table class="tb"><tr><th>Code</th><th>Discount</th><th></th></tr>${c.map(x=>`<tr><td><b>${esc(x.code)}</b></td><td>${x.percent}%</td><td><button class="btn bad" data-act="cdel" data-code="${esc(x.code)}">Delete</button></td></tr>`).join('')||'<tr><td colspan="3" class="mute">No coupons yet.</td></tr>'}</table></div>`}
+const ACT=[[/photos/,'Changed a product photo'],[/^POST admin\/products$/,'Added a product'],[/^PUT admin\/products/,'Edited a product'],[/^PATCH admin\/products/,'Updated a product'],[/^DELETE admin\/products/,'Deleted a product'],[/discount/,'Applied a discount'],[/orders\/[^/]+\/note/,'Edited an order note'],[/^PATCH admin\/orders/,'Changed an order status'],[/coupons/,'Changed a coupon'],[/enquiries/,'Updated an enquiry'],[/invites/,'Created an invite code'],[/team/,'Removed an admin']];
+async function vAct(el,t){const l=await api('/api/admin/audit');if(t!==tok)return;
+ el.innerHTML='<div class="card" style="overflow-x:auto"><table class="tb"><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr>'+(l.map(x=>`<tr><td>${dt(x.at)}</td><td>${esc(x.by)}</td><td>${esc((ACT.find(a=>a[0].test(x.action))||[0,x.action])[1])}</td><td class="mute">${esc(x.detail)}</td></tr>`).join('')||'<tr><td colspan="4" class="mute">No changes recorded yet.</td></tr>')+'</table></div>'}
+async function vTeam(el,t){const d=await api('/api/staff/team');if(t!==tok)return;
+ el.innerHTML=`<div class="card"><h3>Invite another admin</h3><p class="mute">Each invite code works once and expires in 48 hours. Share it privately.</p><button class="btn gold" data-act="invite">Create invite code</button><div class="code" id="invc" hidden style="margin-top:.8rem"></div></div>
+ <div class="card">${d.admins.map(a=>`<div class="row" style="justify-content:space-between;padding:.5rem 0;border-top:1px solid var(--line)"><span><b>${esc(a.name)}</b> <span class="tag">${esc(a.role)}</span><br><small class="mute">${esc(a.email)}</small></span>${a.role==='owner'?'':`<button class="btn bad" data-act="rm" data-id="${esc(a.id)}">Remove</button>`}</div>`).join('')}<p class="mute">${d.pending} unused invite code(s).</p></div>`}
+
+/* one set of listeners for every screen */
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.ord'))return;const s=d.classList.contains('enq')?openE:openO;d.open?s.add(d.dataset.id):s.delete(d.dataset.id)},true);
+document.addEventListener('change',async e=>{
+ try{if(e.target.dataset.slot)return upPhoto(e.target);
+  if(e.target.matches('[data-st]')){const o=D.orders.find(x=>x.id===e.target.closest('.ord').dataset.id);if(o)await setStatus(o,e.target.value)}
+  if(e.target.matches('[data-es]')){const b=e.target.closest('.enq'),x=D.enq.find(y=>y.id===b.dataset.id);if(x){await api('/api/admin/enquiries/'+x.id,send('PATCH',{status:e.target.value}));x.status=e.target.value;drawE();toast('Status updated');refreshBadges()}}
+ }catch(err){toast(err.message,1)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dr').hidden)closeDr()});
+document.addEventListener('click',async e=>{
+ const g=e.target.closest('[data-g]');if(g){oFilter=g.dataset.g;return drawO()}
+ const eg=e.target.closest('[data-eg]');if(eg){eFilter=eg.dataset.eg;return drawE()}
+ const gt=e.target.closest('[data-go]');if(gt){if(gt.dataset.f)oFilter=gt.dataset.f;return go(gt.dataset.go)}
+ const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act,id=a.dataset.id;
+ try{
+  if(act==='drclose')return closeDr();
+  if(act==='padd')return openProduct(null);
+  if(act==='pedit')return openProduct(id);
+  if(act==='qd'){const p=$('#qdp');if(p)p.hidden=!p.hidden;return}
+  if(act==='qdgo'){const pct=$('#qdP').value,sc=$('#qdS'),nm=sc.options[sc.selectedIndex].text;if(pct===''||+pct<0||+pct>90)return toast('Enter a discount from 0 to 90.',1);
+   if(!confirm((+pct?'Apply '+pct+'% off to ':'Remove the discount from ')+nm+'?'))return;const d=await api('/api/admin/discount',send('POST',{scope:sc.value,percent:+pct}));toast(d.updated+' product(s) updated');return reloadP()}
+  if(act==='ptog'){const p=D.products.find(x=>x.id===+id);await api('/api/admin/products/'+id,send('PATCH',{[a.dataset.k]:!p[a.dataset.k]}));p[a.dataset.k]=!p[a.dataset.k];return drawP()}
+  if(act==='pdel'){const p=D.products.find(x=>x.id===+id);if(!confirm('Delete "'+p.name+'"? This also removes its photos.'))return;await api('/api/admin/products/'+id,send('DELETE'));toast('Product deleted');return reloadP()}
+  if(act==='phdel'){if(!confirm('Remove this photo?'))return;await api(`/api/admin/products/${id}/photos/${a.dataset.slot}`,send('DELETE'));D.bust=Date.now();await reloadP();return drawSlots(id)}
+  if(['next','note','slip'].includes(act)){const box=a.closest('.ord'),o=D.orders.find(x=>x.id===box.dataset.id);if(!o)return;
+   if(act==='slip')return slip(o);
+   if(act==='note'){const v=box.querySelector('[data-note]').value;await api('/api/admin/orders/'+encodeURIComponent(o.id)+'/note',send('PATCH',{note:v}));o.note=v;return toast('Note saved')}
+   return setStatus(o,a.dataset.to)}
+  if(act==='esave'){const b=a.closest('.enq'),x=D.enq.find(y=>y.id===b.dataset.id),n=b.querySelector('[data-enote]').value;await api('/api/admin/enquiries/'+x.id,send('PATCH',{note:n,status:b.querySelector('[data-es]').value}));x.note=n;return toast('Saved')}
+  if(act==='cadd'){await api('/api/admin/coupons',send('POST',{code:$('#cc').value,percent:$('#cp').value}));toast('Coupon added');return go('coupons')}
+  if(act==='cdel'){if(!confirm('Delete coupon '+a.dataset.code+'?'))return;await api('/api/admin/coupons/'+encodeURIComponent(a.dataset.code),send('DELETE'));toast('Coupon deleted');return go('coupons')}
+  if(act==='invite'){const d=await api('/api/staff/invites',send('POST'));const c=$('#invc');c.hidden=false;c.textContent=d.code;return}
+  if(act==='rm'){if(!confirm('Remove this admin? They will be signed out.'))return;await api('/api/staff/team/'+id,send('DELETE'));toast('Admin removed');return go('team')}
+ }catch(err){toast(err.message,1)}});
 </script></body></html>

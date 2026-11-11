@@ -99,6 +99,7 @@ app.post('/api/webhooks/payment', async (req, res) => {
   catch (err) { console.error(err); res.status(400).json({ error: 'Invalid webhook' }); }
 });
 
+app.use('/api', require('./src/routes/adminpro'));
 app.use('/api/admin', require('./src/routes/admin'));
 app.use('/api', require('./src/routes/features'));
 app.use('/api', require('./src/routes/bulk'));

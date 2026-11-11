@@ -21,7 +21,7 @@ module.exports = function (app) {
     if (req.method === 'GET' && !req.path.startsWith('/admin')) return next();
     const now = Date.now(), list = (hits.get(req.ip) || []).filter(t => now - t < 60000);
     list.push(now); hits.set(req.ip, list);
-    if (list.length > 40) return res.status(429).json({ error: 'Too many requests. Please wait a minute and try again.' });
+    if (list.length > (req.path.startsWith('/admin') ? 150 : 40)) return res.status(429).json({ error: 'Too many requests. Please wait a minute and try again.' });
     next();
   });
   setInterval(() => { const n = Date.now(); for (const [k, v] of hits) if (!v.some(t => n - t < 60000)) hits.delete(k); }, 60000).unref();
