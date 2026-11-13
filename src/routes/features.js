@@ -26,7 +26,7 @@ r.post('/enquiries', (q, s) => {
   const { name, phone, piece, notes } = q.body || {};
   if (!name || !phone || !notes) return s.status(400).json({ error: 'Please add your name, phone and what you want made.' });
   const all = read('enquiries.json');
-  const e = { id: 'ENQ' + Date.now().toString().slice(-6), name: String(name).slice(0, 80), phone: String(phone).slice(0, 20),
+  const e = { id: 'ENQ' + String(Date.now()).slice(-6) + String(require('crypto').randomInt(100, 1000)), name: String(name).slice(0, 80), phone: String(phone).slice(0, 20),
     piece: String(piece || '').slice(0, 40), notes: String(notes).slice(0, 1000), createdAt: new Date().toISOString() };
   all.push(e);
   fs.writeFileSync(path.join(dir, 'enquiries.json'), JSON.stringify(all, null, 2));

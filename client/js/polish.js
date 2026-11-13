@@ -9,7 +9,7 @@
 
   function openTrack() {
     $('#fxBody').innerHTML = `<div class="sv"><h3>Track your order</h3>
-      <form id="trackForm" class="trk"><input name="id" placeholder="Order number, like MEH123456" required autocomplete="off">
+      <form id="trackForm" class="trk"><input name="id" placeholder="Order number, like MEH7K3P9Q" required autocomplete="off">
       <input name="phone" placeholder="Phone number used on the order" required inputmode="tel">
       <button class="btn" type="submit">Track order</button></form>
       <p class="muted" id="trkMsg" role="status"></p><div id="trkOut"></div></div>`;

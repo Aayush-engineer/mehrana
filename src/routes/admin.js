@@ -1,7 +1,7 @@
 const express = require('express'), fs = require('fs'), path = require('path');
 const r = express.Router();
 const f = path.join(require('path').resolve(__dirname, '../..'), 'data', 'orders.json');
-const KEY = process.env.ADMIN_KEY || 'mehrana-admin';
+const KEY = process.env.ADMIN_KEY || require('crypto').randomBytes(24).toString('hex');
 const OK = ['pending_payment','paid','confirmed_cod','packed','shipped','delivered','cancelled'];
 const load = () => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : []);
 

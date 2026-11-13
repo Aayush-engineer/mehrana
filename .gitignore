@@ -6,3 +6,4 @@ data/*
 !data/products.json
 !data/coupons.json
 !data/bulk-tiers.json
+backups/

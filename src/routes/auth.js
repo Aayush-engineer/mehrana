@@ -2,7 +2,7 @@ const express = require('express'), crypto = require('crypto'), fs = require('fs
 const otp = require('../lib/otp');
 const dir = path.join(require('path').resolve(__dirname, '../..'), 'data');
 const prod = process.env.NODE_ENV === 'production';
-const ADMIN = process.env.ADMIN_KEY || 'mehrana-admin'; // your admin password
+const ADMIN = process.env.ADMIN_KEY || require('crypto').randomBytes(24).toString('hex'); // your admin password
 const router = express.Router();
 
 if (prod && otp.name === 'mock') { console.error('Stopped: the dummy OTP sender cannot run in production. Set OTP_PROVIDER to a real provider.'); process.exit(1); }

@@ -18,7 +18,7 @@ r.post('/bulk/enquiries', (q, s) => {
 
   const all = read('bulk.json', []);
   const e = {
-    id: 'BLK' + Date.now().toString().slice(-6), name, phone, email,
+    id: 'BLK' + String(Date.now()).slice(-6) + String(require('crypto').randomInt(100, 1000)), name, phone, email,
     company: clip(b.company, 100), occasion: clip(b.occasion, 60), quantity: Math.min(qty, 100000),
     neededBy: clip(b.neededBy, 20), budget: clip(b.budget, 40), interest: clip(b.interest, 200),
     extras: Array.isArray(b.extras) ? b.extras.slice(0, 5).map(x => clip(x, 40)) : [],

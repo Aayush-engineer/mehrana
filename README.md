@@ -26,3 +26,13 @@ _archive/ old backups and patch scripts (not served)
 ## Environment variables
 NODE_ENV, ADMIN_KEY (first admin setup code), PAYMENT_PROVIDER, OTP_PROVIDER, SESSION_SECRET, TRUST_PROXY, PORT.
 In production the server refuses to start with the dummy payment or sign-in providers.
+
+## Operations
+- `npm run backup` saves `data/` and `public/img` to `backups/` (keeps the newest 14). Copy `backups/` off this computer regularly.
+  Daily at 2 am with cron: `0 2 * * * cd /path/to/mehrana && npm run backup >> backups/backup.log 2>&1`
+- `npm test` runs unit tests. `npm run check` self-tests the routes. `npm run test:race` proves orders are not lost during payment (it uses a temporary copy and never touches real data).
+- Copy `.env.example` to `.env`. `npm start` loads it automatically.
+- Logs are one JSON line per request (every request in production, errors only in development). Request bodies and query strings are never logged.
+- The content security policy runs in report-only mode. Open the browser console on every page; when no "[Report Only]" messages appear, set `CSP_ENFORCE=1`.
+- Order numbers look like `MEH7K3P9Q`. They are random and checked against existing orders.
+- Unknown pages show `public/404.html`. Unknown `/api` routes return JSON. Unexpected errors are logged and shown to visitors as a generic message.
