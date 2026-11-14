@@ -69,11 +69,11 @@ admins.length ? P('data', admins.length + ' admin account(s)') : W('data', 'no a
     a > 0 && r1 >= 0 && r1 === r2 && r1 < a ? F('data', 'payment step writes back an old copy of orders, so orders placed during payment can be lost') : P('data', 'payment step re-reads orders before saving'); } }
 
 head('PLACEHOLDERS');
-const PH = /00000|EDIT THIS|\[EDIT\]|ChangeThisSecret|your-private-code|Test mode/;
+const PH = /\b910{10}\b|00000 00000|EDIT THIS|\[EDIT\]|ChangeThisSecret|your-private-code|Test mode\. No real money/;
 const hits = [];
 files.filter(f => /\.(html|js|css)$/.test(f) || rel(f) === 'data/products.json').filter(f => !/^scripts\//.test(rel(f)) && !/\.min\./.test(f)).forEach(f =>
   read(f).split('\n').forEach((l, i) => { if (PH.test(l)) hits.push(rel(f) + ':' + (i + 1) + '  ' + l.trim().slice(0, 70)); }));
-hits.length ? (W('content', hits.length + ' placeholder(s) still in the site:'), hits.slice(0, 14).forEach(h => console.log('           ' + h))) : P('content', 'no placeholder text found');
+hits.length ? (W('content', hits.length + ' placeholder(s) still in the site:'), hits.slice(0, 80).forEach(h => console.log('           ' + h))) : P('content', 'no placeholder text found');
 
 head('CODE HEALTH AND DEVELOPER EXPERIENCE');
 const cdir = fs.existsSync('client/js') ? fs.readdirSync('client/js') : [];
@@ -145,8 +145,8 @@ W('seo', 'product pages use #product-N links, so search engines cannot index the
 function finish() {
   head('FEATURES');
   const F2 = [
-    ['Real payments (Razorpay or similar)', pay.length > 0], ['Order confirmation by WhatsApp or email', /nodemailer|sendMail|graph\.facebook|twilio/i.test(code)],
-    ['Shipping charges at checkout', /shipping(Fee|Charge|Cost)/i.test(code)], ['GST and invoices', /gst|invoice/i.test(code)],
+    ['Real payments (Razorpay or similar)', pay.length > 0], ['Order confirmation by WhatsApp or email', /nodemailer|sendMail|graph\.facebook/i.test(code)],
+    ['Shipping charges at checkout', /shipping(Fee|Charge|Cost)/i.test(code)], ['GST and invoices', /\bgst\b|invoice/i.test(code)],
     ['Stock quantities', /\bstock\b|inventory/i.test(code)], ['Cancellation, return and refund requests', /refund|return.?request|cancel.?request/i.test(code)],
     ['Verified customer reviews', /\/reviews/.test(code)], ['Saved addresses', /savedAddress|addresses\.json/i.test(code)],
     ['Product pages search engines can index', fs.existsSync('public/sitemap.xml') || /sitemap/.test(code)], ['Database instead of JSON files', /sqlite|better-sqlite3|pg|mongodb/i.test(JSON.stringify(pj.dependencies || {}))],

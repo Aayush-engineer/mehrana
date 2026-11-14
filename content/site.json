@@ -1,0 +1,37 @@
+{
+  "_help": "Fill what you know and leave the rest empty (empty fields are skipped). Then run: python3 scripts/apply_content.py. Policies are legal text: have a qualified person read them before launch.",
+  "contact": {
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "city": "Jodhpur, Rajasthan"
+  },
+  "delivery": {
+    "freeAbove": 0,
+    "furnitureRajasthanDays": [
+      0,
+      0
+    ],
+    "furnitureRestOfIndiaDays": [
+      0,
+      0
+    ],
+    "smallRajasthanDays": [
+      0,
+      0
+    ],
+    "smallRestOfIndiaDays": [
+      0,
+      0
+    ]
+  },
+  "packaging": "",
+  "care": "",
+  "returnsAnswer": "",
+  "policies": {
+    "shipping": "",
+    "returns": "",
+    "privacy": "",
+    "terms": ""
+  }
+}
