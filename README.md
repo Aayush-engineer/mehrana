@@ -36,3 +36,8 @@ In production the server refuses to start with the dummy payment or sign-in prov
 - The content security policy runs in report-only mode. Open the browser console on every page; when no "[Report Only]" messages appear, set `CSP_ENFORCE=1`.
 - Order numbers look like `MEH7K3P9Q`. They are random and checked against existing orders.
 - Unknown pages show `public/404.html`. Unknown `/api` routes return JSON. Unexpected errors are logged and shown to visitors as a generic message.
+
+## Mobile UI (client/css/mobile-pro.css, client/js/mobile-pro.js)
+- Phone layout order, product rails, the product-page gallery and the fixed buy bar live in these two files.
+- Product photos come from `/api/photos`; the gallery shows every `p{id}.jpg` and `p{id}-2..4.jpg` that exists.
+- Edit in `client/`, then run `npm run build`.

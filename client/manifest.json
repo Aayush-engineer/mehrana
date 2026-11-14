@@ -16,7 +16,8 @@
     "phone.css",
     "brand.css",
     "roles.css",
-    "upgrade.css"
+    "upgrade.css",
+    "mobile-pro.css"
   ],
   "js": [
     "core.js",
@@ -37,6 +38,7 @@
     "phone.js",
     "brand.js",
     "roles.js",
-    "upgrade.js"
+    "upgrade.js",
+    "mobile-pro.js"
   ]
 }
