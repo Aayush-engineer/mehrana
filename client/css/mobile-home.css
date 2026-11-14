@@ -1,0 +1,36 @@
+/* Mobile home v2: image-first hero, less text */
+.mh{display:none}
+@media(max-width:900px){
+.nav{min-height:52px;padding-block:.15rem}
+.nav .lk{width:min(184px,100%)}
+
+body.mh-on .hero .ph-slides,body.mh-on .hero .hero-mosaic,body.mh-on .hero .hero-collage,body.mh-on .hero .hero-photo,body.mh-on .ph-cats{display:none!important}
+.hero{padding-bottom:0;background:var(--sand)}
+.mh{display:block;order:-2;margin-inline:calc(var(--pad)*-1);background:var(--sand2)}
+.mh-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mh-track::-webkit-scrollbar{display:none}
+.mh-s{position:relative;flex:0 0 100%;aspect-ratio:4/5;max-height:72vh;display:block;overflow:hidden;background:var(--sand2);color:inherit;text-decoration:none;scroll-snap-align:center;scroll-snap-stop:always}
+@supports(height:1svh){.mh-s{max-height:72svh}}
+.mh-s img{display:block;width:100%;height:100%;object-fit:cover}
+.mh-l{position:absolute;left:.9rem;bottom:.9rem;display:flex;align-items:baseline;gap:.85rem;padding:.55rem .85rem;background:rgba(251,248,241,.94);transition:transform .15s var(--ease,ease)}
+.mh-s:active .mh-l{transform:scale(.97)}
+.mh-l b{font:600 1.15rem var(--serif);color:var(--night)}
+.mh-l i{font-style:normal;font-weight:700;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gtext)}
+.mh-dots{display:flex;justify-content:center;gap:6px;padding:.85rem 0 0;background:var(--sand)}
+.mh-dots i{width:6px;height:6px;border-radius:3px;background:rgba(18,31,59,.22);transition:width .25s,background-color .25s}
+.mh-dots i.on{width:20px;background:var(--gold)}
+
+body .hero .hero-text{order:0;padding:1.5rem 0 1.9rem;text-align:center}
+body .hero .hero-text::before{content:"";display:block;width:28px;height:2px;background:var(--gold);margin:0 auto 1.1rem}
+body .hero .hero-text p,body .hero .hero-text .kicker,body .hero .hero-text .lnk{display:none!important}
+body .hero h1{font-size:clamp(1.7rem,7.2vw,2.15rem);line-height:1.1;font-weight:500;letter-spacing:-.01em;text-wrap:balance;margin:0 0 1.3rem}
+body .hero .hero-text .btn{width:100%;min-height:52px}
+
+/* Trust strip: short titles only */
+body .trust{padding:.3rem var(--pad)}
+body .trust p{display:none}
+body .trust div,body .trust div:nth-child(even){padding:.85rem .5rem!important;text-align:center}
+body .trust h3{margin:0;font-size:.98rem}
+
+@media(prefers-reduced-motion:no-preference){.mh{animation:mhIn .5s ease both}@keyframes mhIn{from{opacity:0}}}
+}

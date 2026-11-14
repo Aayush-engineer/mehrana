@@ -41,3 +41,6 @@ In production the server refuses to start with the dummy payment or sign-in prov
 - Phone layout order, product rails, the product-page gallery and the fixed buy bar live in these two files.
 - Product photos come from `/api/photos`; the gallery shows every `p{id}.jpg` and `p{id}-2..4.jpg` that exists.
 - Edit in `client/`, then run `npm run build`.
+
+## Mobile home hero
+- Phones show an image-first carousel (client/js/mobile-home.js). Add `public/img/hero-m.jpg` (1080x1350) for a single hero image, or `cat-furniture.jpg`, `cat-wall-clocks.jpg`, `cat-handicrafts.jpg` for one slide per category. Without them, product photos are used.
