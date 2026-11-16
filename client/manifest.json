@@ -19,7 +19,8 @@
     "upgrade.css",
     "mobile-pro.css",
     "mobile-home.css",
-    "finish.css"
+    "finish.css",
+    "motion.css"
   ],
   "js": [
     "core.js",
@@ -43,6 +44,7 @@
     "upgrade.js",
     "mobile-pro.js",
     "mobile-home.js",
-    "finish.js"
+    "finish.js",
+    "motion.js"
   ]
 }

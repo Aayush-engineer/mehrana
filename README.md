@@ -47,3 +47,6 @@ In production the server refuses to start with the dummy payment or sign-in prov
 
 ## Final polish (client/css/finish.css, client/js/finish.js)
 - Loaded last. It sizes the mobile hero from the measured header and bottom bar, switches hover effects to mouse-only, and lays out the craftsmanship strip (2x2 on tablets, swipe row on phones).
+
+## Motion (client/css/motion.css, client/js/motion.js)
+- One easing (`--m-ease`), reveals and hero intro. Everything is inside `prefers-reduced-motion: no-preference`, and the script exits early for reduce-motion visitors. To remove all of it, delete both files from `client/manifest.json` and run `npm run build`.

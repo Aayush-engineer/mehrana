@@ -1,0 +1,73 @@
+/* Motion system. One easing, three speeds. Everything is inside no-preference, so reduce-motion visitors get a still site. */
+:root{--m-ease:cubic-bezier(.22,.61,.36,1)}
+@media(prefers-reduced-motion:no-preference){
+@keyframes m-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-settle{from{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes m-img{from{opacity:.35}to{opacity:1}}
+
+/* Hero: gentle sequence on first load (CSS only, so there is no flash and nothing hidden if scripts fail) */
+.hero .hero-text>.kicker{animation:m-up .8s var(--m-ease) both}
+.hero .hero-text>h1{animation:m-up .9s .08s var(--m-ease) both}
+.hero .hero-text>p:not(.kicker){animation:m-up .9s .18s var(--m-ease) both}
+.hero .hero-text>.btn{animation:m-up .9s .3s var(--m-ease) both}
+.hero .hero-text>.lnk{animation:m-up .9s .4s var(--m-ease) both}
+.hero .hm{animation:m-up .9s .15s var(--m-ease) both}
+.hero .hm:nth-child(2){animation-delay:.3s}
+.hero .hm:nth-child(3){animation-delay:.45s}
+.mh{animation:m-fade .6s ease both}
+.mh .mh-s:first-child img{animation:m-settle 1.4s var(--m-ease) both}
+
+/* Photos ease in as they load */
+.thumb.has-img,.bs-img.has-img,.cat-img.has-img,.art-ph.has-img,.split-photo.has-img{animation:m-img .5s ease both}
+
+/* Scroll reveal (classes are added by motion.js only to blocks below the fold) */
+.m-rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--m-ease),transform .7s var(--m-ease)}
+.m-rv.m-in{opacity:1;transform:none}
+
+/* Filter and sort: new cards rise in sequence */
+#grid.m-swap .card{animation:m-up .5s var(--m-ease) both}
+#grid.m-swap .card:nth-child(2){animation-delay:0.05s}
+#grid.m-swap .card:nth-child(3){animation-delay:0.10s}
+#grid.m-swap .card:nth-child(4){animation-delay:0.15s}
+#grid.m-swap .card:nth-child(5){animation-delay:0.20s}
+#grid.m-swap .card:nth-child(6){animation-delay:0.25s}
+#grid.m-swap .card:nth-child(7){animation-delay:0.30s}
+#grid.m-swap .card:nth-child(8){animation-delay:0.35s}
+
+/* Cart lines rise in when the drawer opens */
+.drawer.m-lines .line,.drawer.m-lines .ship{animation:m-up .4s var(--m-ease) both}
+.drawer.m-lines>#cartItems>:nth-child(2){animation-delay:0.05s}
+.drawer.m-lines>#cartItems>:nth-child(3){animation-delay:0.10s}
+.drawer.m-lines>#cartItems>:nth-child(4){animation-delay:0.15s}
+.drawer.m-lines>#cartItems>:nth-child(5){animation-delay:0.20s}
+.drawer.m-lines>#cartItems>:nth-child(6){animation-delay:0.25s}
+
+/* Mobile menu links rise in when it opens */
+.mm.open a,.mm.open .mm-act{animation:m-up .4s .12s var(--m-ease) both}
+.mm.open>:nth-child(2){animation-delay:0.15s}
+.mm.open>:nth-child(3){animation-delay:0.18s}
+.mm.open>:nth-child(4){animation-delay:0.21s}
+.mm.open>:nth-child(5){animation-delay:0.24s}
+.mm.open>:nth-child(6){animation-delay:0.27s}
+.mm.open>:nth-child(7){animation-delay:0.30s}
+.mm.open>:nth-child(8){animation-delay:0.33s}
+.mm.open>:nth-child(9){animation-delay:0.36s}
+.mm.open>:nth-child(10){animation-delay:0.39s}
+.mm.open>:nth-child(11){animation-delay:0.42s}
+.mm.open>:nth-child(12){animation-delay:0.45s}
+.mm.open>:nth-child(13){animation-delay:0.48s}
+.mm.open>:nth-child(14){animation-delay:0.51s}
+
+/* Product page enters softly */
+.pdp:not([hidden]){animation:m-up .35s var(--m-ease)}
+
+/* Flying photo (mobile product page add to cart) */
+.m-fly{position:fixed;z-index:70;pointer-events:none;background:#EEE6D4 center/cover no-repeat;box-shadow:0 8px 24px rgba(18,31,59,.25);will-change:transform,opacity}
+
+/* Desktop: gold fill sweeps across the hero button */
+@media(hover:hover) and (pointer:fine){
+  .hero .hero-text>.btn.dark{background-image:linear-gradient(var(--gold),var(--gold));background-repeat:no-repeat;background-size:0% 100%;transition:background-size .45s var(--m-ease),color .3s}
+  .hero .hero-text>.btn.dark:hover{background-size:100% 100%;color:var(--night)}
+}
+}
