@@ -44,3 +44,6 @@ In production the server refuses to start with the dummy payment or sign-in prov
 
 ## Mobile home hero
 - Phones show an image-first carousel (client/js/mobile-home.js). Add `public/img/hero-m.jpg` (1080x1350) for a single hero image, or `cat-furniture.jpg`, `cat-wall-clocks.jpg`, `cat-handicrafts.jpg` for one slide per category. Without them, product photos are used.
+
+## Final polish (client/css/finish.css, client/js/finish.js)
+- Loaded last. It sizes the mobile hero from the measured header and bottom bar, switches hover effects to mouse-only, and lays out the craftsmanship strip (2x2 on tablets, swipe row on phones).

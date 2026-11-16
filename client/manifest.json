@@ -18,7 +18,8 @@
     "roles.css",
     "upgrade.css",
     "mobile-pro.css",
-    "mobile-home.css"
+    "mobile-home.css",
+    "finish.css"
   ],
   "js": [
     "core.js",
@@ -41,6 +42,7 @@
     "roles.js",
     "upgrade.js",
     "mobile-pro.js",
-    "mobile-home.js"
+    "mobile-home.js",
+    "finish.js"
   ]
 }
