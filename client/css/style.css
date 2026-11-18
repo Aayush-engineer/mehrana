@@ -5,7 +5,7 @@
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--stone);line-height:1.65}
+body{font-family:'Manrope',sans-serif;color:var(--ink);background:var(--stone);line-height:1.65}
 h1,h2,h3,.logo{font-family:'Gloock',serif;font-weight:400;line-height:1.12}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
@@ -17,7 +17,7 @@ h1,h2,h3,.logo{font-family:'Gloock',serif;font-weight:400;line-height:1.12}
 .nav nav a{color:#E9E4D8;text-decoration:none;font-size:.95rem;letter-spacing:.04em;transition:color .2s}
 .nav nav a:hover{color:var(--gold-soft)}
 .cart-btn{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:.5rem 1.2rem;border-radius:999px;
-  font:500 .92rem 'DM Sans';letter-spacing:.04em;cursor:pointer;transition:.2s}
+  font:500 .92rem 'Manrope';letter-spacing:.04em;cursor:pointer;transition:.2s}
 .cart-btn:hover{background:var(--gold);color:var(--night)}
 .cart-btn span{background:var(--gold);color:var(--night);border-radius:999px;padding:0 .5rem;margin-left:.4rem;font-weight:700}
 .cart-btn:hover span{background:var(--night);color:var(--gold)}
@@ -29,7 +29,7 @@ h1,h2,h3,.logo{font-family:'Gloock',serif;font-weight:400;line-height:1.12}
   animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .hero p{max-width:46ch;margin-bottom:2.2rem;color:#C9D0E2;font-size:1.12rem;animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
 .btn{display:inline-block;background:linear-gradient(135deg,#E6CD8F,#C8A24E);color:var(--night);padding:1rem 2rem;border:0;
-  border-radius:2px;font:700 .95rem 'DM Sans';letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:.25s}
+  border-radius:2px;font:700 .95rem 'Manrope';letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:.25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(200,162,78,.35)}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
@@ -43,7 +43,7 @@ h1,h2,h3,.logo{font-family:'Gloock',serif;font-weight:400;line-height:1.12}
 .shop h2{color:var(--night)}
 .filters{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.8rem}
 .filters button{border:1px solid var(--night);background:transparent;color:var(--night);padding:.55rem 1.3rem;border-radius:999px;
-  font:500 .92rem 'DM Sans';cursor:pointer;transition:.2s}
+  font:500 .92rem 'Manrope';cursor:pointer;transition:.2s}
 .filters button:hover{background:rgba(11,21,48,.08)}
 .filters button.on{background:var(--night);color:var(--gold-soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2.2rem}
@@ -112,7 +112,7 @@ footer strong{color:var(--gold);font-family:'Gloock',serif;font-weight:400;font-
 .pay-box h3{font-size:1.6rem;color:var(--night)}
 .pay-amt{color:#66708a}.pay-amt strong{color:var(--lac);font-family:'Gloock',serif;font-size:1.3rem}
 .pay-tabs{display:flex;gap:.4rem;border-bottom:1px solid var(--line)}
-.pay-tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:.7rem .3rem;font:500 .92rem 'DM Sans';color:#66708a;cursor:pointer;min-height:44px}
+.pay-tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:.7rem .3rem;font:500 .92rem 'Manrope';color:#66708a;cursor:pointer;min-height:44px}
 .pay-tabs button.on{color:var(--night);border-bottom-color:var(--gold)}
 .pay-pane{display:flex;flex-direction:column;gap:.7rem}
 .pay-pane[hidden]{display:none}

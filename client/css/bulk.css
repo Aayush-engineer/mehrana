@@ -1,5 +1,5 @@
 .btn2{display:inline-block;margin:0 0 0 .8rem;padding:.95rem 1.6rem;border:1px solid var(--gold);color:var(--gold-soft);text-decoration:none;
-  font:700 .95rem 'DM Sans';letter-spacing:.05em;border-radius:2px;transition:.25s}
+  font:700 .95rem 'Manrope';letter-spacing:.05em;border-radius:2px;transition:.25s}
 .btn2:hover{background:rgba(200,162,78,.15);transform:translateY(-2px)}
 .nav nav{flex-wrap:wrap}
 

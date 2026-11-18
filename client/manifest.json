@@ -20,7 +20,8 @@
     "mobile-pro.css",
     "mobile-home.css",
     "finish.css",
-    "motion.css"
+    "motion.css",
+    "experience.css"
   ],
   "js": [
     "core.js",
@@ -45,6 +46,7 @@
     "mobile-pro.js",
     "mobile-home.js",
     "finish.js",
-    "motion.js"
+    "motion.js",
+    "experience.js"
   ]
 }

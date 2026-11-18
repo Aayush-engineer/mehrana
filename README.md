@@ -50,3 +50,7 @@ In production the server refuses to start with the dummy payment or sign-in prov
 
 ## Motion (client/css/motion.css, client/js/motion.js)
 - One easing (`--m-ease`), reveals and hero intro. Everything is inside `prefers-reduced-motion: no-preference`, and the script exits early for reduce-motion visitors. To remove all of it, delete both files from `client/manifest.json` and run `npm run build`.
+
+## Experience pack (client/css/experience.css, client/js/experience.js)
+- Brand tokens (palette, Manrope), predictive search (desktop dropdown, phone sheet) and the newsletter band.
+- Newsletter addresses are saved to `data/newsletter.json` (private). Admins download them at `/api/admin/newsletter.csv`. Nothing sends email yet: you need an email provider, and an unsubscribe link in every email.

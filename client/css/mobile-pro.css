@@ -54,7 +54,7 @@ body .trust h3{font-size:1.05rem}body .trust p{font-size:.8rem;line-height:1.45}
 
 /* Bottom navigation */
 .bb{height:calc(var(--bb) + env(safe-area-inset-bottom));background:rgba(251,248,241,.97);border-top:1px solid var(--line)}
-.bb a,.bb button{position:relative;min-height:48px;color:#5E6275;font:600 .62rem 'DM Sans',sans-serif;letter-spacing:.1em;gap:4px}
+.bb a,.bb button{position:relative;min-height:48px;color:#5E6275;font:600 .62rem 'Manrope',sans-serif;letter-spacing:.1em;gap:4px}
 .bb a.on,.bb button.on{color:var(--night)}
 .bb a.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;background:var(--gold)}
 .bb svg{width:22px;height:22px}
@@ -65,7 +65,7 @@ body .trust h3{font-size:1.05rem}body .trust p{font-size:.8rem;line-height:1.45}
 .pdp-bar .lk{width:176px}
 .cartb{position:relative;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--night);cursor:pointer}
 .cartb svg{width:22px;height:22px}
-.cartb i{position:absolute;top:4px;right:1px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--lac);color:#fff;font:700 .65rem/17px 'DM Sans',sans-serif;text-align:center;font-style:normal}
+.cartb i{position:absolute;top:4px;right:1px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--lac);color:#fff;font:700 .65rem/17px 'Manrope',sans-serif;text-align:center;font-style:normal}
 .cartb i[data-n="0"]{display:none}
 .gal{position:relative;background:var(--sand2)}
 .gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -88,14 +88,14 @@ body .trust h3{font-size:1.05rem}body .trust p{font-size:.8rem;line-height:1.45}
 .spec{font-size:.92rem}.spec th{width:34%}
 .pi summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;list-style:none;font-size:1.15rem}
 .pi summary::-webkit-details-marker{display:none}
-.pi summary::after{content:"+";font:400 1.4rem 'DM Sans',sans-serif;color:var(--gtext)}
+.pi summary::after{content:"+";font:400 1.4rem 'Manrope',sans-serif;color:var(--gtext)}
 .pi details[open] summary::after{content:"\2212"}
 .pdel{display:grid;grid-template-columns:1fr auto;gap:.5rem}
 .pdp-rel{padding-bottom:calc(var(--buyh) + env(safe-area-inset-bottom) + 1.5rem)}
 
 /* Product page: purchase bar (fixed, with matching space reserved above) */
 .buy{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1.7fr;gap:.6rem;padding:.65rem var(--pad) calc(.65rem + env(safe-area-inset-bottom));background:rgba(251,248,241,.98);border-top:1px solid var(--line)}
-.buy-a,.buy-w{min-height:50px;padding:0 .6rem;border-radius:2px;font:700 .78rem 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.buy-a,.buy-w{min-height:50px;padding:0 .6rem;border-radius:2px;font:700 .78rem 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .buy-a{background:var(--night);color:var(--sand);border:1px solid var(--night)}
 .buy-a.ok{background:#2E6B45;border-color:#2E6B45}
 .buy-a:disabled{opacity:.55;cursor:not-allowed}
@@ -105,7 +105,7 @@ body .trust h3{font-size:1.05rem}body .trust p{font-size:.8rem;line-height:1.45}
 .mp-toast{position:fixed;left:50%;bottom:calc(var(--buyh) + env(safe-area-inset-bottom) + .9rem);z-index:19;display:flex;align-items:center;gap:1rem;max-width:calc(100vw - 2rem);padding:.7rem 1rem;background:var(--night);color:var(--sand);font-size:.88rem;
   opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .25s,transform .25s var(--ease)}
 .mp-toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-.mp-toast button{min-height:36px;padding:.4rem .2rem;background:none;border:0;color:var(--gold-soft);font:700 .8rem 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.mp-toast button{min-height:36px;padding:.4rem .2rem;background:none;border:0;color:var(--gold-soft);font:700 .8rem 'Manrope',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .heart2{display:grid}.mp-toast{display:flex}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

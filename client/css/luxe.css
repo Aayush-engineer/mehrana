@@ -11,7 +11,7 @@ h2{font-size:clamp(2.1rem,4vw,3.1rem)} h3{font-size:1.45rem}
 .nav nav{gap:2rem}
 .nav nav a{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#E9E4D8}
 .nav nav a[href="#custom"],.nav nav a[href="#bulk"],#trackLink{display:none}
-.icon-btn,.saved-btn,.si-hbtn{background:none;border:0;border-radius:0;color:#E9E4D8;font:500 .8rem 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:.5rem;min-height:40px;cursor:pointer;display:inline-flex;align-items:center}
+.icon-btn,.saved-btn,.si-hbtn{background:none;border:0;border-radius:0;color:#E9E4D8;font:500 .8rem 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:.5rem;min-height:40px;cursor:pointer;display:inline-flex;align-items:center}
 .icon-btn:hover,.saved-btn:hover,.si-hbtn:hover{background:none;color:var(--gold)}
 .saved-btn span{background:none;color:var(--gold)}
 .cart-btn{background:var(--gold);color:var(--night);border:0;border-radius:2px;padding:.55rem 1.1rem;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
@@ -64,7 +64,7 @@ h2{font-size:clamp(2.1rem,4vw,3.1rem)} h3{font-size:1.45rem}
 .thumb{aspect-ratio:4/5;height:auto;margin:0;border-radius:0;box-shadow:none;font-size:0;background-size:cover}
 .thumb::after{display:none}
 .thumb:not(.has-img),.qv-art:not(.has-img){background:var(--sand2)!important}
-.thumb:not(.has-img)::before,.qv-art:not(.has-img)::before,.bs-img:not(.has-img)::before{content:"Photograph coming soon";font:500 .74rem 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8F8670}
+.thumb:not(.has-img)::before,.qv-art:not(.has-img)::before,.bs-img:not(.has-img)::before{content:"Photograph coming soon";font:500 .74rem 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8F8670}
 .bs-img:not(.has-img){display:grid;place-items:center}
 .heart{top:.7rem;right:.7rem}
 .card-body{padding:1.1rem 1.2rem 1.3rem}

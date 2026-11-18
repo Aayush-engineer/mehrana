@@ -28,7 +28,7 @@
 .cats{grid-template-columns:repeat(var(--n,4),1fr)}
 .cat-w{overflow:hidden}
 .cat-img:not(.has-img){display:grid;place-items:center}
-.cat-img:not(.has-img)::before{content:"Photograph coming soon";font:500 .74rem 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8F8670}
+.cat-img:not(.has-img)::before{content:"Photograph coming soon";font:500 .74rem 'Manrope',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8F8670}
 
 /* Product cards */
 .card{overflow:hidden}

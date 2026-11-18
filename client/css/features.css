@@ -6,7 +6,7 @@
   color:#fff;font-size:1.3rem;cursor:pointer;transition:transform .2s}
 .heart:hover{transform:scale(1.12)}
 .heart.on{color:#C4263E;background:rgba(255,255,255,.92)}
-.saved-btn{background:transparent;border:0;color:#E9E4D8;font:500 .92rem 'DM Sans';cursor:pointer;padding:.5rem .6rem;min-height:40px}
+.saved-btn{background:transparent;border:0;color:#E9E4D8;font:500 .92rem 'Manrope';cursor:pointer;padding:.5rem .6rem;min-height:40px}
 .saved-btn:hover{color:var(--gold-soft)}
 .saved-btn span{background:rgba(200,162,78,.25);color:var(--gold-soft);border-radius:999px;padding:0 .5rem;margin-left:.2rem}
 
@@ -27,7 +27,7 @@
 .pin input:focus,.coupon input:focus{border-color:var(--gold);outline:none}
 .pin .btn{padding:.7rem 1.1rem}
 .qv-actions{display:flex;gap:.6rem;margin:1.1rem 0 .7rem;flex-wrap:wrap}
-.ghost{background:transparent;border:1px solid var(--night);color:var(--night);padding:.8rem 1.1rem;border-radius:2px;font:500 .92rem 'DM Sans';cursor:pointer;min-height:40px}
+.ghost{background:transparent;border:1px solid var(--night);color:var(--night);padding:.8rem 1.1rem;border-radius:2px;font:500 .92rem 'Manrope';cursor:pointer;min-height:40px}
 .ghost:hover{background:rgba(11,21,48,.08)}
 .wa-link{color:#157A3C;font-weight:700;font-size:.92rem}
 .sv{grid-column:1/-1}
