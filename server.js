@@ -17,7 +17,7 @@ const file = f => path.join(__dirname, 'data', f);
 const read = f => (fs.existsSync(file(f)) ? JSON.parse(fs.readFileSync(file(f), 'utf8')) : []);
 const write = (f, d) => { const p = file(f), t = p + '.tmp'; fs.writeFileSync(t, JSON.stringify(d, null, 2)); fs.renameSync(t, p); };
 
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '2mb', verify: (req, res, buf) => { req.rawBody = buf; } })); // rawBody is needed for webhook signatures
 app.use(require('./src/routes/auth').session);
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -81,7 +81,7 @@ app.post('/api/orders/:id/pay', requireUser, async (req, res) => {
     PAYING.add(order.id);
 
     let result;
-    try { result = await payments.confirmPayment({ paymentId: order.paymentId, amount: order.total, ...req.body }); } finally { PAYING.delete(order.id); }
+    try { result = await payments.confirmPayment({ ...req.body, paymentId: order.paymentId, amount: order.total }); } finally { PAYING.delete(order.id); }
 
     if (result.status === 'paid') { order.status = 'paid'; order.paidAt = new Date().toISOString(); }
     else if (result.status === 'cod') { order.status = 'confirmed_cod'; }
@@ -98,8 +98,8 @@ app.post('/api/orders/:id/pay', requireUser, async (req, res) => {
 });
 
 // 3) Check an order's status
-app.get('/api/orders/:id', (req, res) => {
-  const o = read('orders.json').find(x => x.id === req.params.id);
+app.get('/api/orders/:id', requireUser, (req, res) => {
+  const o = read('orders.json').find(x => x.id === req.params.id && x.userId === req.user.id);
   if (!o) return res.status(404).json({ error: 'Order not found.' });
   res.json({ id: o.id, status: o.status, total: o.total });
 });
@@ -124,5 +124,5 @@ app.use('/api', require('./src/routes/newsletter'));
 app.use('/', require('./src/routes/pages'));
 require('./src/lib/errors')(app);
 
-const server = app.listen(PORT, () => console.log(`Mehrana is live at http://localhost:${PORT} (payments: ${payments.name})`));
+const server = app.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`Mehrana is live at http://localhost:${PORT} (payments: ${payments.name})`));
 require('./src/lib/lifecycle')(server);

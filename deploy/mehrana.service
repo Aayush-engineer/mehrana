@@ -1,0 +1,19 @@
+[Unit]
+Description=Mehrana website
+After=network.target
+
+[Service]
+User=mehrana
+WorkingDirectory=/var/www/mehrana
+EnvironmentFile=/var/www/mehrana/.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/www/mehrana/data /var/www/mehrana/public/img
+
+[Install]
+WantedBy=multi-user.target
