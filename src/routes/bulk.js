@@ -25,7 +25,7 @@ r.post('/bulk/enquiries', (q, s) => {
     notes: clip(b.notes, 1000), createdAt: new Date().toISOString()
   };
   all.push(e);
-  fs.writeFileSync(path.join(dir, 'bulk.json'), JSON.stringify(all, null, 2));
+  require('../lib/atomic').writeJSON(path.join(dir, 'bulk.json'), all);
   s.status(201).json({ id: e.id });
 });
 

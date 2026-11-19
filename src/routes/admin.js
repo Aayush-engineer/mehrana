@@ -12,7 +12,7 @@ r.patch('/orders/:id', (q, s) => {
   if (!o) return s.status(404).json({ error: 'Order not found.' });
   if (!OK.includes(q.body.status)) return s.status(400).json({ error: 'Invalid status.' });
   o.status = q.body.status; o.updatedAt = new Date().toISOString();
-  fs.writeFileSync(f, JSON.stringify(all, null, 2));
+  require('../lib/atomic').writeJSON(f, all);
   s.json(o);
 });
 module.exports = r;

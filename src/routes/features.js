@@ -29,7 +29,7 @@ r.post('/enquiries', (q, s) => {
   const e = { id: 'ENQ' + String(Date.now()).slice(-6) + String(require('crypto').randomInt(100, 1000)), name: String(name).slice(0, 80), phone: String(phone).slice(0, 20),
     piece: String(piece || '').slice(0, 40), notes: String(notes).slice(0, 1000), createdAt: new Date().toISOString() };
   all.push(e);
-  fs.writeFileSync(path.join(dir, 'enquiries.json'), JSON.stringify(all, null, 2));
+  require('../lib/atomic').writeJSON(path.join(dir, 'enquiries.json'), all);
   s.status(201).json({ id: e.id });
 });
 

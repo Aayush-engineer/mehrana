@@ -30,7 +30,7 @@ const putImage = (id, buf) => { fs.mkdirSync(imgDir, { recursive: true }); fs.wr
 function nextId(all) {
   let last = 0; try { last = JSON.parse(fs.readFileSync(cf, 'utf8')).last || 0; } catch {}
   const id = Math.max(last, ...all.map(p => p.id), 0) + 1;
-  fs.writeFileSync(cf, JSON.stringify({ last: id })); return id;
+  require('../lib/atomic').writeJSON(cf, { last: id }); return id;
 }
 const handle = (s, e) => { if (!e.status) console.error(e); s.status(e.status || 500).json({ error: e.status ? e.message : 'Could not save the product.' }); };
 
