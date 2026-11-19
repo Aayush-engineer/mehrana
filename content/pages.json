@@ -1,0 +1,201 @@
+{
+  "our-story": {
+    "title": "Our Story",
+    "blurb": "Who we are and why we make.",
+    "status": "draft",
+    "kicker": "Mehrana · Jodhpur",
+    "intro": "A heritage of craft. A legacy of living.",
+    "blocks": [
+      {
+        "type": "split",
+        "eyebrow": "Our story",
+        "heading": "Made by hand in Marwar",
+        "image": "story-1",
+        "alt": "A Mehrana piece in a home",
+        "side": "left",
+        "paras": [
+          "Mehrana is a home décor and handicraft brand from Jodhpur, Rajasthan. We offer handcrafted Sheesham furniture, wall clocks, and brass and mirror-work pieces, made by artisans of the Marwar region."
+        ]
+      },
+      {
+        "type": "placeholder",
+        "note": "Add the real founding story: who started Mehrana, when and why. Only include dates, numbers and claims you can support."
+      },
+      {
+        "type": "values",
+        "heading": "What we believe",
+        "items": [
+          {
+            "title": "Every piece has a maker.",
+            "text": "Each piece begins with a person and a skill, and we want that to be visible in the work."
+          },
+          {
+            "title": "Made by hand in Marwar, kept for generations.",
+            "text": "We value pieces that last long enough to be handed down."
+          },
+          {
+            "title": "A heritage of craft. A legacy of living.",
+            "text": "Traditional skills belong in the way people live today."
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "heading": "See the collection",
+      "label": "Explore the collection",
+      "href": "/#shop"
+    }
+  },
+  "art-of-marwar": {
+    "title": "The Art of Marwar",
+    "blurb": "The craft traditions behind our pieces.",
+    "status": "draft",
+    "kicker": "Craftsmanship",
+    "intro": "The craft traditions of Jodhpur and Marwar, and the pieces they shape.",
+    "blocks": [
+      {
+        "type": "split",
+        "eyebrow": "Heritage",
+        "heading": "Craft rooted in Marwar",
+        "image": "art-1",
+        "alt": "Hand carving in the workshop",
+        "side": "right",
+        "paras": [
+          "Marwar, the region around Jodhpur, has a long tradition of working in wood, metal and colour. Mehrana's furniture, clocks and handicrafts draw on that tradition."
+        ]
+      },
+      {
+        "type": "steps",
+        "heading": "How a piece comes to life",
+        "items": [
+          {
+            "title": "Wood carving",
+            "text": ""
+          },
+          {
+            "title": "Polishing",
+            "text": ""
+          },
+          {
+            "title": "Hand finishing",
+            "text": ""
+          },
+          {
+            "title": "Decorative detailing",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "placeholder",
+        "note": "Describe each step truthfully, and list the woods, brass, enamel and mirror work you actually use and where they come from."
+      }
+    ],
+    "cta": {
+      "heading": "Pieces made this way",
+      "label": "Explore the collection",
+      "href": "/#shop"
+    }
+  },
+  "artisans": {
+    "title": "Meet Our Artisans",
+    "blurb": "The people behind every piece.",
+    "status": "draft",
+    "kicker": "The makers",
+    "intro": "Every piece has a maker.",
+    "blocks": [
+      {
+        "type": "people",
+        "heading": "The people behind the work",
+        "people": []
+      },
+      {
+        "type": "placeholder",
+        "note": "Add artisan profiles ({name, craft, photo, paras}) only with each person's agreement. Do not invent names, stories or years of experience."
+      }
+    ]
+  },
+  "bespoke": {
+    "title": "Bespoke Creations",
+    "blurb": "Furniture and décor made to your space.",
+    "status": "draft",
+    "kicker": "Made to your size",
+    "intro": "Furniture and décor made to your space.",
+    "blocks": [
+      {
+        "type": "steps",
+        "heading": "How it works",
+        "items": [
+          {
+            "title": "Tell us what you have in mind",
+            "text": "Share the piece, size, wood or finish, and any reference photos."
+          },
+          {
+            "title": "We reply with options and a price",
+            "text": "We come back to you after reviewing your request."
+          },
+          {
+            "title": "Your piece is made to order",
+            "text": "It is made by our artisans to the agreed details."
+          },
+          {
+            "title": "Delivery",
+            "text": "Delivery timing is confirmed when you order."
+          }
+        ]
+      },
+      {
+        "type": "placeholder",
+        "note": "Add typical timelines, minimum order, and any limits, once you have decided them."
+      }
+    ],
+    "cta": {
+      "heading": "Have a piece in mind?",
+      "label": "Start a custom request",
+      "href": "/#custom"
+    }
+  },
+  "corporate-gifting": {
+    "title": "Corporate & Hospitality Gifting",
+    "blurb": "Gifts and décor in quantity.",
+    "status": "draft",
+    "kicker": "Gifting",
+    "intro": "Gifts and décor for teams, clients, weddings and hospitality.",
+    "blocks": [
+      {
+        "type": "split",
+        "eyebrow": "Bulk orders",
+        "heading": "Handmade pieces, in quantity",
+        "image": "gifting-1",
+        "alt": "Mehrana pieces prepared as gifts",
+        "side": "left",
+        "paras": [
+          "We take bulk and gifting orders, with pricing that improves as quantity grows. Tell us the occasion, the quantity and the date you need them by."
+        ]
+      },
+      {
+        "type": "placeholder",
+        "note": "Add the real details: minimum quantities, branding options you offer, packaging, and lead times."
+      }
+    ],
+    "cta": {
+      "heading": "Planning a gift or project?",
+      "label": "Request a bulk quote",
+      "href": "/#bulk"
+    }
+  },
+  "journal": {
+    "title": "The Mehrana Journal",
+    "blurb": "Stories from the workshop and the home.",
+    "status": "draft",
+    "kicker": "Journal",
+    "intro": "Stories from the workshop and the home.",
+    "blocks": [
+      {
+        "type": "placeholder",
+        "note": "Add articles to the \"articles\" list: {slug, title, date, summary, image, paras}. The slug may use only lowercase letters, numbers and hyphens."
+      }
+    ],
+    "articles": []
+  }
+}

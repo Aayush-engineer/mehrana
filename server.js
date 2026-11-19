@@ -30,7 +30,10 @@ app.get('/api/products', (req, res) => {
 // 1) Create the order (unpaid) and start a payment. Prices always come from the server.
 app.post('/api/orders', requireUser, async (req, res) => {
   try {
-    const { name, address, items } = req.body || {};
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const name = typeof body.name === 'string' ? body.name.replace(/[\u0000-\u001f<>"`]/g, ' ').trim().slice(0, 80) : '';
+    const address = typeof body.address === 'string' ? body.address.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f<>"`]/g, ' ').trim().slice(0, 400) : '';
+    const items = Array.isArray(body.items) ? body.items.filter(i => i && typeof i === 'object').slice(0, 40) : null;
     const phone = req.user.phone;
     if (!name || !phone || !address || !Array.isArray(items) || !items.length)
       return res.status(400).json({ error: 'Please fill in name, phone, address and add at least one item.' });
@@ -118,6 +121,7 @@ app.use('/api', require('./src/routes/catalog'));
 
 app.use('/api', require('./src/routes/photos'));
 app.use('/api', require('./src/routes/newsletter'));
+app.use('/', require('./src/routes/pages'));
 require('./src/lib/errors')(app);
 
 const server = app.listen(PORT, () => console.log(`Mehrana is live at http://localhost:${PORT} (payments: ${payments.name})`));

@@ -71,7 +71,7 @@
   sx.innerHTML = '<div class="sx-bar"><input id="sxq" type="search" placeholder="Search furniture, clocks, d\u00E9cor" autocomplete="off" enterkeyhint="search" aria-label="Search products"><button type="button" class="sx-x" aria-label="Close search">&#10005;</button></div><div id="sxr"></div>';
   document.body.append(bg, sx);
   const inp = sx.querySelector('#sxq'); let opener = null, locked = false;
-  const close = () => { if (sx.hidden) return; sx.hidden = true; bg.hidden = true; if (locked) { document.body.style.overflow = ''; locked = false; } if (opener) { opener.focus(); opener = null; } };
+  const close = () => { if (sx.hidden) return; sx.hidden = true; bg.hidden = true; inp.setAttribute('aria-expanded', 'false'); if (locked) { document.documentElement.classList.remove('sx-open'); locked = false; } if (opener) { opener.focus(); opener = null; } };
   const sheet = bind(inp, sx.querySelector('#sxr'), 'sxr', close, false);
   bg.addEventListener('click', close); sx.querySelector('.sx-x').addEventListener('click', close);
   document.addEventListener('keydown', e => {
@@ -83,7 +83,7 @@
   document.addEventListener('click', e => {
     const t = e.target.closest('#navSearch'); if (!t) return;
     e.preventDefault(); e.stopPropagation(); opener = t; sx.hidden = false; bg.hidden = false;
-    if (!document.body.style.overflow) { document.body.style.overflow = 'hidden'; locked = true; }
+    document.documentElement.classList.add('sx-open'); locked = true;
     inp.value = ''; sheet.paint(); inp.focus();
   }, true);
 
@@ -92,7 +92,7 @@
   if (foot && !$('#nl')) {
     foot.insertAdjacentHTML('beforebegin', '<section class="nl" id="nl" aria-labelledby="nlh"><div class="nl-in"><div><p class="eyebrow">Stay in touch</p><h2 id="nlh">New pieces and stories from the workshop</h2></div>' +
       '<form id="nlf" novalidate><label class="vh" for="nle">Email address</label><input id="nle" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" required>' +
-      '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Subscribe</button>' +
+      '<input class="hp" name="hp_note" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="ts" value="' + Date.now() + '"><button class="btn" type="submit">Subscribe</button>' +
       '<p class="nl-n" id="nlm" role="status">By subscribing you agree to our <a href="/policies.html#privacy">privacy policy</a>.</p></form></div></section>');
     const f = $('#nlf'), m = $('#nlm');
     f.addEventListener('submit', async e => {
@@ -101,7 +101,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { m.className = 'nl-n err'; m.textContent = 'Please enter a valid email address.'; return; }
       btn.disabled = true; m.className = 'nl-n'; m.textContent = 'Subscribing\u2026';
       try {
-        const r = await fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, website: f.website.value }) });
+        const r = await fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, hp_note: f.hp_note.value, ts: f.ts.value }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
         f.reset(); m.className = 'nl-n ok'; m.textContent = 'Thank you. You are on the list.';

@@ -46,3 +46,4 @@ button,input,select,textarea{font-family:inherit}
 .nl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 @media(max-width:700px){.nl-in{grid-template-columns:1fr}#nlf{grid-template-columns:1fr}}
+html.sx-open{overflow:hidden}

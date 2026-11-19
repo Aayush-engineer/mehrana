@@ -54,3 +54,14 @@ In production the server refuses to start with the dummy payment or sign-in prov
 ## Experience pack (client/css/experience.css, client/js/experience.js)
 - Brand tokens (palette, Manrope), predictive search (desktop dropdown, phone sheet) and the newsletter band.
 - Newsletter addresses are saved to `data/newsletter.json` (private). Admins download them at `/api/admin/newsletter.csv`. Nothing sends email yet: you need an email provider, and an unsubscribe link in every email.
+
+## Rate limiting and input checks
+- `src/lib/ratelimit.js` is a small in-memory limiter (per process; counts reset on restart). Newsletter: 8 per visitor per hour, 3 per minute, 300 per hour site-wide, 3 per address per day.
+- Behind a proxy or load balancer set `TRUST_PROXY=1`, otherwise all visitors share one IP.
+- Scripts in `scripts/` that change the project never run git. Review with `git status --short` and commit yourself.
+
+## Brand pages and mega-menu
+- `content/pages.json` holds the six brand pages (Our Story, Art of Marwar, Artisans, Bespoke, Corporate Gifting, Journal). Edit the text there; `src/lib/render.js` renders it, all text is escaped.
+- Every page starts as `"status": "draft"`: visible in development, **404 in production** and absent from the menu. Set `"status": "live"` when the content is real.
+- Photos are `public/img/<name>.jpg`; the draft view shows the exact file name each missing picture needs.
+- The desktop mega-menu is `client/js/nav.js` + `client/css/nav.css`. `npm run links` checks every internal link.

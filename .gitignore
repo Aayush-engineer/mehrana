@@ -7,3 +7,7 @@ data/*
 !data/coupons.json
 !data/bulk-tiers.json
 backups/
+
+*:Zone.Identifier
+*.bak*
+*.log
