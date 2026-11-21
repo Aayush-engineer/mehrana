@@ -1,0 +1,151 @@
+{
+  "_help": "Optional text for product and collection pages. Empty fields are ignored. Write only facts you can stand behind. Edits show on the next page load. Product keys are the product ids.",
+  "business": {
+    "whatsapp": ""
+  },
+  "categories": {
+    "wall-clocks": {
+      "title": "",
+      "h1": "",
+      "intro": [
+        ""
+      ],
+      "meta": ""
+    },
+    "furniture": {
+      "title": "",
+      "h1": "",
+      "intro": [
+        ""
+      ],
+      "meta": ""
+    },
+    "handicrafts": {
+      "title": "",
+      "h1": "",
+      "intro": [
+        ""
+      ],
+      "meta": ""
+    }
+  },
+  "products": {
+    "1": {
+      "slug": "",
+      "meta": "",
+      "description": [
+        ""
+      ],
+      "specs": {
+        "Material": "",
+        "Size": "",
+        "Finish": "",
+        "Delivery time": ""
+      }
+    },
+    "2": {
+      "slug": "",
+      "meta": "",
+      "description": [
+        ""
+      ],
+      "specs": {
+        "Material": "",
+        "Size": "",
+        "Finish": "",
+        "Delivery time": ""
+      }
+    },
+    "3": {
+      "slug": "",
+      "meta": "",
+      "description": [
+        ""
+      ],
+      "specs": {
+        "Material": "",
+        "Size": "",
+        "Finish": "",
+        "Delivery time": ""
+      }
+    },
+    "4": {
+      "slug": "",
+      "meta": "",
+      "description": [
+        ""
+      ],
+      "specs": {
+        "Material": "",
+        "Size": "",
+        "Finish": "",
+        "Delivery time": ""
+      }
+    },
+    "5": {
+      "slug": "",
+      "meta": "",
+      "description": [
+        ""
+      ],
+      "specs": {
+        "Material": "",
+        "Size": "",
+        "Finish": "",
+        "Delivery time": ""
+      }
+    },
+    "6": {
+      "slug": "",
+      "meta": "",
+      "description": [
+        ""
+      ],
+      "specs": {
+        "Material": "",
+        "Size": "",
+        "Finish": "",
+        "Delivery time": ""
+      }
+    },
+    "7": {
+      "slug": "",
+      "meta": "",
+      "description": [
+        ""
+      ],
+      "specs": {
+        "Material": "",
+        "Size": "",
+        "Finish": "",
+        "Delivery time": ""
+      }
+    },
+    "8": {
+      "slug": "",
+      "meta": "",
+      "description": [
+        ""
+      ],
+      "specs": {
+        "Material": "",
+        "Size": "",
+        "Finish": "",
+        "Delivery time": ""
+      }
+    },
+    "9": {
+      "slug": "",
+      "meta": "",
+      "description": [
+        ""
+      ],
+      "specs": {
+        "Material": "",
+        "Size": "",
+        "Finish": "",
+        "Delivery time": ""
+      }
+    }
+  }
+}

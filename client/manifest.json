@@ -23,7 +23,8 @@
     "motion.css",
     "experience.css",
     "nav.css",
-    "pages.css"
+    "pages.css",
+    "shop-pages.css"
   ],
   "js": [
     "core.js",
@@ -51,6 +52,7 @@
     "motion.js",
     "experience.js",
     "nav.js",
-    "whatsapp-order.js"
+    "whatsapp-order.js",
+    "deeplink.js"
   ]
 }
