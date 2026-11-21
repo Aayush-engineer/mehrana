@@ -44,7 +44,7 @@ EOT
 fi
 
 (cd "$LIVE" && npm ci --omit=dev --no-audit --no-fund)
-if systemctl list-unit-files 2>/dev/null | grep -q '^mehrana-live.service'; then
+if systemctl cat mehrana-live.service >/dev/null 2>&1; then
   sudo systemctl restart mehrana-live && sleep 2 && curl -fsS http://127.0.0.1:3000/healthz && echo " <- live"
 else
   echo "Site files are in $LIVE. Service not installed yet (live-setup.sh does that)."
