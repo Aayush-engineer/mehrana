@@ -1,4 +1,4 @@
-const WHATSAPP = '910000000000'; // your number: country code + number, no + or spaces
+const WHATSAPP = '916376128118'; // your number: country code + number, no + or spaces
 const FREE_SHIP = 10000;         // free delivery above this amount (set your real policy)
 
 document.body.insertAdjacentHTML('afterbegin',
