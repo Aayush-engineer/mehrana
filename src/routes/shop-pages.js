@@ -130,7 +130,7 @@ function productPage(req, p) {
     ...(photos.length ? { image: photos.map(u => base + u) } : {}), brand: { '@type': 'Brand', name: 'Mehrana' },
     offers: { '@type': 'Offer', url, priceCurrency: 'INR', price: String(p.price), itemCondition: 'https://schema.org/NewCondition',
       availability: p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock', seller: { '@type': 'Organization', name: 'Mehrana' } } };
-  return shell({ title: p.name + ' | ' + ci.title + ' from Jodhpur | Mehrana', desc: meta, path: '/product/' + p.slug, pages: navPages(), live: true,
+  return shell({ title: (t => (t.length > 65 ? p.name + ' | Mehrana, Jodhpur' : t))(p.name + ' | ' + ci.title + ' from Jodhpur | Mehrana'), desc: meta, path: '/product/' + p.slug, pages: navPages(), live: true,
     head: head(base, photos[0]) + ld(product) + ld(crumbLd(base, path2)), body });
 }
 

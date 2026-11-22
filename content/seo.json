@@ -1,21 +1,37 @@
 {
   "_help": "Optional text for product and collection pages. Empty fields are ignored. Write only facts you can stand behind. Edits show on the next page load. Product keys are the product ids.",
   "business": {
-    "whatsapp": "",
-    "email": "",
-    "streetAddress": "",
-    "postalCode": "",
-    "latitude": "",
-    "longitude": "",
-    "sameAs": [],
-    "hours": []
+    "whatsapp": "6376128118",
+    "email": "mehranacraft@gmail.com",
+    "streetAddress": "F-51, (B), M.I.A. 1st Phase, Basni,Jodhpur",
+    "postalCode": "342005",
+    "latitude": "26.225855",
+    "longitude": "73.012770",
+    "sameAs": [
+      "https://www.instagram.com/mehrana.studio/?hl=en"
+    ],
+    "hours": [
+      {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "10:00",
+        "closes": "19:00"
+      }
+    ]
   },
   "categories": {
     "wall-clocks": {
       "title": "",
       "h1": "",
       "intro": [
-        ""
+        "Wall clocks from Mehrana in Jodhpur combine a working clock with Rajasthani craft: enamel-painted brass, laser-cut and hand-gilded wood, and hand-painted designs.",
+        "Check the size in each listing before you order, and message us on WhatsApp if you would like help choosing a clock for a particular wall or room."
       ],
       "meta": ""
     },
@@ -23,7 +39,8 @@
       "title": "",
       "h1": "",
       "intro": [
-        ""
+        "Furniture from Mehrana in Jodhpur, including hand-carved sheesham wood, brass inlay and solid wood pieces inspired by the architecture and craft of Rajasthan.",
+        "Furniture is a larger purchase, so message us on WhatsApp before you order to confirm size, finish and delivery to your city."
       ],
       "meta": ""
     },
@@ -31,7 +48,8 @@
       "title": "",
       "h1": "",
       "intro": [
-        ""
+        "Handicrafts from Mehrana in Jodhpur: camel leather work, mirror work and cast brass pieces for the home and for gifting.",
+        "Looking for gifts in numbers? We take bulk and corporate gifting enquiries. Message us on WhatsApp with what you need."
       ],
       "meta": ""
     }
@@ -41,12 +59,12 @@
       "slug": "",
       "meta": "",
       "description": [
-        ""
+        "The Sheesham Jharokha Cabinet is a hand-carved sheesham wood cabinet from Mehrana in Jodhpur, named after the jharokha, the carved overhanging window found in Rajasthani architecture.",
+        "Sheesham, also called Indian rosewood, is a dense hardwood widely used for furniture in India. As every piece is finished by hand, no two are identical. Message us on WhatsApp to ask about dimensions, finish and delivery to your city."
       ],
       "specs": {
-        "Material": "",
-        "Size": "",
-        "Finish": "",
+        "Material": "Sheesham wood",
+        "Work": "Hand-carved",
         "Delivery time": ""
       }
     },
@@ -54,12 +72,12 @@
       "slug": "",
       "meta": "",
       "description": [
-        ""
+        "The Blue Pottery Brass Console is a console table with brass inlay and a Jodhpur finish, from Mehrana in Jodhpur.",
+        "Blue pottery is a glazed craft associated with Jaipur in Rajasthan, known for its cobalt blue and turquoise colours. Message us on WhatsApp to ask about size, finish and delivery to your city."
       ],
       "specs": {
-        "Material": "",
-        "Size": "",
-        "Finish": "",
+        "Detail": "Brass inlay",
+        "Finish": "Jodhpur finish",
         "Delivery time": ""
       }
     },
@@ -67,12 +85,12 @@
       "slug": "",
       "meta": "",
       "description": [
-        ""
+        "The Marwar Carved Bed is a king-size bed in solid wood with carved detailing, from Mehrana in Jodhpur.",
+        "Marwar is the traditional name for the region around Jodhpur in Rajasthan. For a piece this size, message us on WhatsApp to confirm the wood, finish, mattress size and delivery to your city."
       ],
       "specs": {
-        "Material": "",
-        "Size": "",
-        "Finish": "",
+        "Material": "Solid wood",
+        "Size": "King size",
         "Delivery time": ""
       }
     },
@@ -80,12 +98,12 @@
       "slug": "",
       "meta": "",
       "description": [
-        ""
+        "The Meenakari Wall Clock is an 18 inch wall clock in enamel-painted brass, from Mehrana in Jodhpur.",
+        "Meenakari is the art of decorating metal with coloured enamel, and it is closely associated with Rajasthan. As every piece is finished by hand, no two are identical. Message us on WhatsApp for help choosing a clock for your wall."
       ],
       "specs": {
-        "Material": "",
-        "Size": "",
-        "Finish": "",
+        "Material": "Enamel-painted brass",
+        "Size": "18 inch",
         "Delivery time": ""
       }
     },
@@ -93,12 +111,12 @@
       "slug": "",
       "meta": "",
       "description": [
-        ""
+        "The Peacock Jaali Wall Clock is a wall clock in laser-cut wood with hand-gilded detail, from Mehrana in Jodhpur.",
+        "Jaali is the pierced, lattice-style work seen in the palaces and havelis of Rajasthan, and the peacock is one of the most loved motifs in Indian craft. Message us on WhatsApp for help choosing a clock for your wall."
       ],
       "specs": {
-        "Material": "",
-        "Size": "",
-        "Finish": "",
+        "Material": "Laser-cut wood",
+        "Finish": "Hand-gilded",
         "Delivery time": ""
       }
     },
@@ -106,12 +124,11 @@
       "slug": "",
       "meta": "",
       "description": [
-        ""
+        "The Pichwai Painted Clock is a wall clock hand-painted on wood, from Mehrana in Jodhpur.",
+        "Pichwai is a style of painting associated with Nathdwara in Rajasthan, traditionally made as large cloth hangings behind images of Shrinathji. Message us on WhatsApp for size, finish and delivery details."
       ],
       "specs": {
-        "Material": "",
-        "Size": "",
-        "Finish": "",
+        "Technique": "Hand-painted on wood",
         "Delivery time": ""
       }
     },
@@ -119,12 +136,12 @@
       "slug": "",
       "meta": "",
       "description": [
-        ""
+        "The Block-Print Camel Leather Lamp is a lamp in camel leather with Usta art, from Mehrana in Jodhpur.",
+        "Usta art, from Bikaner in Rajasthan, is the craft of painting and gold work on camel hide. Block printing with carved wooden blocks is another long-standing craft tradition of Rajasthan. Message us on WhatsApp for size and delivery details."
       ],
       "specs": {
-        "Material": "",
-        "Size": "",
-        "Finish": "",
+        "Material": "Camel leather",
+        "Craft": "Usta art",
         "Delivery time": ""
       }
     },
@@ -132,12 +149,12 @@
       "slug": "",
       "meta": "",
       "description": [
-        ""
+        "The Kundan Mirror Frame is a 24 inch mirror frame with mirror work, from Mehrana in Jodhpur.",
+        "Kundan is a traditional Indian technique best known from jewellery, in which stones or glass are set in gold foil, and mirror work is a hallmark of Rajasthani decoration. Message us on WhatsApp for size, finish and delivery details."
       ],
       "specs": {
-        "Material": "",
-        "Size": "",
-        "Finish": "",
+        "Craft": "Mirror work",
+        "Size": "24 inch",
         "Delivery time": ""
       }
     },
@@ -145,12 +162,12 @@
       "slug": "",
       "meta": "",
       "description": [
-        ""
+        "The Brass Elephant Pair is a set of two cast brass elephants, from Mehrana in Jodhpur.",
+        "Brass casting is a long-standing metalcraft in India, and the elephant is a traditional symbol in Rajasthani art and architecture. Message us on WhatsApp for size and delivery details, or about gifting."
       ],
       "specs": {
-        "Material": "",
-        "Size": "",
-        "Finish": "",
+        "Material": "Cast brass",
+        "Set": "Set of two",
         "Delivery time": ""
       }
     }
