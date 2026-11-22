@@ -10,7 +10,9 @@
     "test": "node --test",
     "test:race": "node scripts/order-race.js",
     "backup": "node scripts/backup.js",
-    "links": "node scripts/links.js"
+    "links": "node scripts/links.js",
+    "seo": "node scripts/seo-home.js",
+    "seo:check": "node scripts/seo-check.js"
   },
   "dependencies": {
     "compression": "^1.8.2",

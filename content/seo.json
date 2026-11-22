@@ -1,7 +1,14 @@
 {
   "_help": "Optional text for product and collection pages. Empty fields are ignored. Write only facts you can stand behind. Edits show on the next page load. Product keys are the product ids.",
   "business": {
-    "whatsapp": ""
+    "whatsapp": "",
+    "email": "",
+    "streetAddress": "",
+    "postalCode": "",
+    "latitude": "",
+    "longitude": "",
+    "sameAs": [],
+    "hours": []
   },
   "categories": {
     "wall-clocks": {
@@ -147,5 +154,11 @@
         "Delivery time": ""
       }
     }
+  },
+  "home": {
+    "title": "",
+    "heading": "",
+    "intro": [],
+    "faq": []
   }
 }

@@ -30,3 +30,14 @@
 .foot-seo{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;padding-top:1rem;font-size:.9rem}
 .foot-seo a{color:inherit;opacity:.85;text-decoration:none}
 .foot-seo a:hover{text-decoration:underline;opacity:1}
+
+/* Homepage "About Mehrana" section */
+.seo-intro{padding:3rem 1.25rem}
+.seo-wrap{max-width:760px;margin:0 auto}
+.seo-wrap p{line-height:1.7}
+.seo-links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 1.8rem}
+.seo-links a{padding:.45rem 1rem;border:1px solid currentColor;border-radius:999px;text-decoration:none;color:inherit;font-size:.9rem}
+.seo-wrap h3{margin:1.6rem 0 .6rem;font-size:1.05rem}
+.seo-wrap details{border-bottom:1px solid rgba(0,0,0,.12);padding:.7rem 0}
+.seo-wrap summary{cursor:pointer;font-weight:600}
+.seo-wrap details p{margin:.6rem 0 0}

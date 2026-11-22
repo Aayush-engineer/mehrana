@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /*?add=
 
 Sitemap: https://mehrana.in/sitemap.xml

@@ -183,4 +183,28 @@ r.get('/sitemap.xml', wrap((req, res) => {
   res.set('Cache-Control', 'public, max-age=3600').type('application/xml').send('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + urls.join('\n') + '\n</urlset>\n');
 }));
 
+// ---------- Google Merchant Center feed (free product listings) and image caching ----------
+r.use('/img', (req, res, next) => {
+  try {
+    const f = path.join(IMG, decodeURIComponent(req.path));
+    if (f.startsWith(IMG + path.sep) && /\.(jpe?g|png|webp|avif|svg|ico|gif)$/i.test(f) && fs.existsSync(f)) res.set('Cache-Control', 'public, max-age=86400');
+  } catch {}
+  next();
+});
+
+r.get('/feeds/google-products.xml', wrap((req, res) => {
+  const base = site(req), money = n => Number(n).toFixed(2) + ' INR';
+  const items = catalog().map(p => {
+    const photos = photosOf(p.id); if (!photos.length) return '';
+    const desc = (paraList(p.extra.description).length ? paraList(p.extra.description)
+      : [p.name + ' from Mehrana, Jodhpur.' + (p.tag ? ' ' + String(p.tag).replace(/\.$/, '') + '.' : '')]).join(' ').slice(0, 4900);
+    return '<item><g:id>' + esc(p.id) + '</g:id><title>' + esc(String(p.name).slice(0, 150)) + '</title><description>' + esc(desc) + '</description>' +
+      '<link>' + esc(base + '/product/' + p.slug) + '</link><g:image_link>' + esc(base + photos[0]) + '</g:image_link>' +
+      photos.slice(1, 6).map(u => '<g:additional_image_link>' + esc(base + u) + '</g:additional_image_link>').join('') +
+      '<g:availability>' + (p.soldOut ? 'out_of_stock' : 'in_stock') + '</g:availability>' +
+      '<g:price>' + money(p.mrp || p.price) + '</g:price>' + (p.mrp ? '<g:sale_price>' + money(p.price) + '</g:sale_price>' : '') +
+      '<g:brand>Mehrana</g:brand><g:condition>new</g:condition><g:identifier_exists>no</g:identifier_exists><g:product_type>' + esc(catInfo(p.category).title) + '</g:product_type></item>';
+  }).filter(Boolean);
+  res.set('X-Robots-Tag', 'noindex').set('Cache-Control', 'no-cache').type('application/xml').send('<?xml version="1.0" encoding="UTF-8"?>\n<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0"><channel><title>Mehrana</title><link>' + esc(base) + '</link><description>Mehrana products</description>\n' + items.join('\n') + '\n</channel></rss>\n');
+}));
 module.exports = r;
