@@ -87,11 +87,23 @@ function brandPages() {
 const navPages = () => cats().map(c => ({ slug: 'collections/' + c.slug, title: c.title })).concat(brandPages());
 const site = req => (process.env.SITE_URL || req.protocol + '://' + req.get('host')).replace(/\/$/, '');
 
+// ---------- optimized images (WebP copies made by: npm run optimize) ----------
+const OPT = path.join(IMG, 'opt');
+let optCache = { t: -1, set: new Set() };
+const optFiles = () => { try { const t = fs.statSync(OPT).mtimeMs; if (t !== optCache.t) optCache = { t, set: new Set(fs.readdirSync(OPT)) }; } catch { optCache = { t: -1, set: new Set() }; } return optCache.set; };
+const fresh = (jpg, webp) => { try { return fs.statSync(path.join(OPT, webp)).mtimeMs + 2000 >= fs.statSync(path.join(IMG, jpg)).mtimeMs; } catch { return false; } };
+function pic(url, alt, sizes, mode) {
+  const jpg = path.basename(url), base = jpg.replace(/\.jpe?g$/i, ''), re = new RegExp('^' + base + '-(\\d+)\\.webp$');
+  const ws = [...optFiles()].map(f => { const m = re.exec(f); return m && fresh(jpg, f) ? +m[1] : 0; }).filter(Boolean).sort((a, b) => a - b);
+  const img = '<img src="' + esc(url) + '" alt="' + esc(alt) + '" width="800" height="1000" decoding="async"' + (mode === 'lazy' ? ' loading="lazy"' : mode === 'high' ? ' fetchpriority="high"' : '') + '>';
+  if (!ws.length) return img;
+  return '<picture><source type="image/webp" srcset="' + ws.map(w => '/img/opt/' + base + '-' + w + '.webp ' + w + 'w').join(', ') + '" sizes="' + esc(sizes) + '">' + img + '</picture>';
+}
 // ---------- html pieces ----------
 const priceHtml = p => '<p class="pd-price">' + inr(p.price) + (p.mrp ? '<s>' + inr(p.mrp) + '</s>' : '') + '</p>';
 function card(p) {
   const im = photosOf(p.id)[0];
-  const media = im ? '<img src="' + im + '" alt="' + esc(p.name) + '" width="800" height="1000" loading="lazy" decoding="async">'
+  const media = im ? pic(im, p.name, '(min-width: 860px) 25vw, 50vw', 'lazy')
     : '<div class="pd-ph" style="background:' + hue(p) + '" aria-hidden="true"><span>' + esc(p.icon || '') + '</span></div>';
   return '<a class="pd-card" href="/product/' + esc(p.slug) + '">' + media + '<h3>' + esc(p.name) + '</h3>' + (p.tag ? '<p>' + esc(p.tag) + '</p>' : '') +
     priceHtml(p) + (p.soldOut ? '<span class="pd-badge">Sold out</span>' : '') + '</a>';
@@ -112,8 +124,8 @@ function productPage(req, p) {
   const meta = text(e.meta, 160) || (p.name + (p.tag ? ' - ' + p.tag : '') + '. ' + inr(p.price) + '. From Mehrana, Jodhpur. Order online or on WhatsApp.').slice(0, 160);
   const path2 = [['Home', '/'], [ci.title, '/collections/' + ci.slug], [p.name, null]];
   const gallery = photos.length
-    ? '<img src="' + photos[0] + '" alt="' + esc(p.name) + '" width="800" height="1000" decoding="async" fetchpriority="high">' +
-      (photos.length > 1 ? '<div class="pd-thumbs">' + photos.slice(1).map((u, i) => '<img src="' + u + '" alt="' + esc(p.name + ', view ' + (i + 2)) + '" width="800" height="1000" loading="lazy" decoding="async">').join('') + '</div>' : '')
+    ? pic(photos[0], p.name, '(min-width: 860px) 55vw, 100vw', 'high') +
+      (photos.length > 1 ? '<div class="pd-thumbs">' + photos.slice(1).map((u, i) => pic(u, p.name + ', view ' + (i + 2), '(min-width: 860px) 14vw, 30vw', 'lazy')).join('') + '</div>' : '')
     : '<div class="pd-ph" style="background:' + hue(p) + '" role="img" aria-label="' + esc(p.name) + '"><span>' + esc(p.icon || '') + '</span></div>';
   const msg = 'Hello Mehrana, I am interested in ' + p.name + ' (' + inr(p.price) + '). ' + url;
   const actions = (p.soldOut || p.madeToOrder ? '' : '<a class="btn dark" href="/?add=' + encodeURIComponent(p.id) + '">Add to cart</a>') +
@@ -186,6 +198,8 @@ r.get('/sitemap.xml', wrap((req, res) => {
 // ---------- Google Merchant Center feed (free product listings) and image caching ----------
 r.use('/img', (req, res, next) => {
   try {
+    const om = /^\/opt\/([A-Za-z0-9-]+)-\d+\.webp$/.exec(req.path);
+    if (om && !fresh(om[1] + '.jpg', path.basename(req.path))) return res.status(404).type('text').send('stale');
     const f = path.join(IMG, decodeURIComponent(req.path));
     if (f.startsWith(IMG + path.sep) && /\.(jpe?g|png|webp|avif|svg|ico|gif)$/i.test(f) && fs.existsSync(f)) res.set('Cache-Control', 'public, max-age=86400');
   } catch {}

@@ -12,14 +12,17 @@
     "backup": "node scripts/backup.js",
     "links": "node scripts/links.js",
     "seo": "node scripts/seo-home.js",
-    "seo:check": "node scripts/seo-check.js"
+    "seo:check": "node scripts/seo-check.js",
+    "optimize": "node scripts/optimize-images.js",
+    "perf": "node scripts/perf-report.js"
   },
   "dependencies": {
     "compression": "^1.8.2",
     "express": "^4.19.2"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.5"
   },
   "engines": {
     "node": ">=20"

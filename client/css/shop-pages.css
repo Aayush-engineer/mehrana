@@ -41,3 +41,6 @@
 .seo-wrap details{border-bottom:1px solid rgba(0,0,0,.12);padding:.7rem 0}
 .seo-wrap summary{cursor:pointer;font-weight:600}
 .seo-wrap details p{margin:.6rem 0 0}
+
+/* responsive photos */
+.pd-gal picture,.pd-card picture{display:block}

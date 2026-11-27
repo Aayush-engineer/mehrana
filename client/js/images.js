@@ -11,7 +11,8 @@
       const t = c.querySelector('.thumb'), id = c.querySelector('[data-add]')?.dataset.add;
       if (!t || !id || t.dataset.img) return;
       t.dataset.img = '1';
-      load('p' + id, u => { bg(t, '', u, 'center 30%'); t.textContent = ''; t.classList.add('has-img'); });
+      const done = u => { bg(t, '', u, 'center 30%'); t.textContent = ''; t.classList.add('has-img'); };
+      const wp = new Image(); wp.onload = () => done(wp.src); wp.onerror = () => load('p' + id, done); wp.src = '/img/opt/p' + id + '-800.webp';
     });
   }
   new MutationObserver(cards).observe(grid, { childList: true }); cards();
