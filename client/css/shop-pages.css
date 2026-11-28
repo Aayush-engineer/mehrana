@@ -44,3 +44,9 @@
 
 /* responsive photos */
 .pd-gal picture,.pd-card picture{display:block}
+
+/* landing pages */
+.gd-faq details{border-bottom:1px solid rgba(0,0,0,.12);padding:.7rem 0}
+.gd-faq summary{cursor:pointer;font-weight:600}
+.gd-faq details p{margin:.6rem 0 0}
+.pg-prose ul{padding-left:1.2rem;line-height:1.7}

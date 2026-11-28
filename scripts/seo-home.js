@@ -16,7 +16,7 @@ const site = (process.env.SITE_URL || (/<link rel="canonical" href="([^"]+?)\/?"
 if (!site || /yourdomain\.com/.test(site)) { console.error('Stopped: no real site address found. Run deploy/set-domain.sh first.'); process.exit(1); }
 
 // 1. title and language
-const title = clean(home.title, 70) || 'Mehrana | Wall Clocks, Furniture & Handicrafts from Jodhpur';
+const title = clean(home.title, 70) || 'Mehrana | Jodhpur Handicrafts, Wall Clocks & Home Decor';
 html = html.replace(/<title>[\s\S]*?<\/title>/, () => '<title>' + esc(title) + '</title>').replace('<html lang="en">', '<html lang="en-IN">');
 
 // 2. business structured data
@@ -35,7 +35,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'Store', '@id': site + '
   areaServed: 'IN', ...(hours.length ? { openingHoursSpecification: hours } : {}),
   ...(num(biz.latitude) != null && num(biz.longitude) != null ? { geo: { '@type': 'GeoCoordinates', latitude: num(biz.latitude), longitude: num(biz.longitude) } } : {}),
   ...(list(biz.sameAs).filter(u => /^https:\/\//.test(u)).length ? { sameAs: list(biz.sameAs).filter(u => /^https:\/\//.test(u)) } : {}) };
-const ldBlock = '<!-- seo:ld -->\n<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>\n<!-- /seo:ld -->';
+const json = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
+const web = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site + '/#website', name: 'Mehrana', alternateName: ['Mehrana Jodhpur', 'Mehrana Handicrafts'], url: site + '/', inLanguage: 'en-IN', publisher: { '@id': site + '/#store' } };
+const ldBlock = '<!-- seo:ld -->\n' + json(ld) + '\n' + json(web) + '\n<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">\n<!-- /seo:ld -->';
 if (html.includes('<!-- seo:ld -->')) html = html.replace(/<!-- seo:ld -->[\s\S]*?<!-- \/seo:ld -->/, () => ldBlock);
 else if (/<script type="application\/ld\+json">[\s\S]*?<\/script>/.test(html)) html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ldBlock);
 else html = html.replace('</head>', () => ldBlock + '\n</head>');

@@ -20,6 +20,7 @@ const write = (f, d) => { const p = file(f), t = p + '.tmp'; fs.writeFileSync(t,
 app.use(express.json({ limit: '2mb', verify: (req, res, buf) => { req.rawBody = buf; } })); // rawBody is needed for webhook signatures
 app.use(require('./src/routes/auth').session);
 app.use('/', require('./src/routes/shop-pages')); // product pages, collections, sitemap
+app.use('/', require('./src/routes/guides')); // landing pages and /visit
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api', require('./src/routes/wa-orders')); // WhatsApp ordering (ORDER_MODE=whatsapp)
 

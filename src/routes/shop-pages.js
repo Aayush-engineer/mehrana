@@ -187,6 +187,7 @@ r.get('/sitemap.xml', wrap((req, res) => {
   add('/', day(path.join(ROOT, 'public', 'index.html'))); add('/policies.html', day(path.join(ROOT, 'public', 'policies.html')));
   if (list.length) add('/collections', pd);
   cats().forEach(c => add('/collections/' + c.slug, pd));
+  (r.extraUrls ? r.extraUrls() : []).forEach(u => add(u.loc, u.lastmod));
   list.forEach(p => add('/product/' + p.slug, pd, photosOf(p.id)));
   const d = loadJSON(PAGES, null);
   BRAND_SLUGS.forEach(s => { if (d && d[s] && d[s].status === 'live') add('/' + s, day(PAGES)); });
@@ -221,4 +222,5 @@ r.get('/feeds/google-products.xml', wrap((req, res) => {
   }).filter(Boolean);
   res.set('X-Robots-Tag', 'noindex').set('Cache-Control', 'no-cache').type('application/xml').send('<?xml version="1.0" encoding="UTF-8"?>\n<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0"><channel><title>Mehrana</title><link>' + esc(base) + '</link><description>Mehrana products</description>\n' + items.join('\n') + '\n</channel></rss>\n');
 }));
+Object.assign(r, { catalog, card, crumbs, crumbLd, hero, head, ld, navPages, site, waNumber, photosOf });
 module.exports = r;
