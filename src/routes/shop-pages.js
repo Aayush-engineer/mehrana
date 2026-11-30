@@ -96,7 +96,7 @@ function pic(url, alt, sizes, mode) {
   const jpg = path.basename(url), base = jpg.replace(/\.jpe?g$/i, ''), set = optFiles();
   const widths = ext => [...set].map(f => { const m = new RegExp('^' + base + '-(\\d+)\\.' + ext + '$').exec(f); return m && fresh(jpg, f) ? +m[1] : 0; }).filter(Boolean).sort((a, b) => a - b);
   const list = ext => widths(ext).map(w => '/img/opt/' + base + '-' + w + '.' + ext + ' ' + w + 'w').join(', ');
-  const img = '<img src="' + esc(url) + '" alt="' + esc(alt) + '" width="800" height="1000" decoding="async"' + (mode === 'lazy' ? ' loading="lazy"' : mode === 'high' ? ' fetchpriority="high"' : '') + '>';
+  const img = '<img src="' + esc(url) + '" alt="' + esc(alt) + '" width="800" height="800" decoding="async"' + (mode === 'lazy' ? ' loading="lazy"' : mode === 'high' ? ' fetchpriority="high"' : '') + '>';
   const av = list('avif'), wp = list('webp');
   if (!av && !wp) return img;
   return '<picture>' + (av ? '<source type="image/avif" srcset="' + av + '" sizes="' + esc(sizes) + '">' : '') + (wp ? '<source type="image/webp" srcset="' + wp + '" sizes="' + esc(sizes) + '">' : '') + img + '</picture>';

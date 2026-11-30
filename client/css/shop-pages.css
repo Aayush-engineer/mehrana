@@ -4,7 +4,7 @@
 .pd{max-width:1180px;margin:0 auto;padding:1.25rem;display:grid;grid-template-columns:1fr;gap:1.75rem}
 @media(min-width:860px){.pd{grid-template-columns:1.1fr .9fr;gap:3rem;align-items:start}}
 .pd-gal{display:grid;gap:.75rem}
-.pd-gal img,.pd-ph{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:#EFE8DA}
+.pd-gal img,.pd-ph{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:#EFE8DA}
 .pd-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem}
 .pd-thumbs img{border-radius:10px}
 .pd-ph{display:flex;align-items:center;justify-content:center;font-size:4rem;color:#fff}
@@ -21,7 +21,7 @@
 .pd-act .btn{text-decoration:none}
 .pd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.2rem}
 .pd-card{display:block;color:inherit;text-decoration:none}
-.pd-card img,.pd-card .pd-ph{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;margin-bottom:.6rem}
+.pd-card img,.pd-card .pd-ph{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;margin-bottom:.6rem}
 .pd-card h3{margin:.2rem 0;font-size:1.05rem}
 .pd-card p{margin:0 0 .3rem;opacity:.75;font-size:.9rem}
 .pd-card .pd-price{font-size:1.05rem}
