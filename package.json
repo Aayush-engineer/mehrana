@@ -14,7 +14,10 @@
     "seo": "node scripts/seo-home.js",
     "seo:check": "node scripts/seo-check.js",
     "optimize": "node scripts/optimize-images.js",
-    "perf": "node scripts/perf-report.js"
+    "perf": "node scripts/perf-report.js",
+    "psi": "node scripts/psi.js",
+    "image:audit": "node scripts/image-audit.js",
+    "fonts": "node scripts/self-host-fonts.js"
   },
   "dependencies": {
     "compression": "^1.8.2",

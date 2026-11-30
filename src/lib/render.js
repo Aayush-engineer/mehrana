@@ -38,8 +38,8 @@ function shell(o) {
     (site ? '<link rel="canonical" href="' + esc(site + o.path) + '">' : '') +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="Mehrana"><meta property="og:title" content="' + esc(o.title) + '"><meta property="og:description" content="' + esc(desc) + '">' +
     '<meta name="theme-color" content="#14213D"><link rel="icon" href="/img/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">' +
-    '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
-    '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">' +
+    '<link rel="preload" href="/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin>' +
+    '' +
     (s.css ? '<link rel="stylesheet" href="' + s.css + '">' : '') + (o.head || '') + '</head><body class="pg">' +
     '<a class="skip" href="#main">Skip to content</a>' +
     '<header class="pg-nav"><a class="pg-logo" href="/" aria-label="Mehrana home">' + LOCKUP + '</a><nav class="pg-links" aria-label="Main">' + nav + '</nav>' +

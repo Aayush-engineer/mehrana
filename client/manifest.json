@@ -1,5 +1,6 @@
 {
   "css": [
+    "fonts.css",
     "style.css",
     "premium.css",
     "bulk.css",
