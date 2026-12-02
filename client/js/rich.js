@@ -9,11 +9,14 @@
   // Hero collage from your own product photos. Skipped if you add public/img/hero.jpg.
   const hero = document.getElementById('top');
   if (!hero) return;
-  const probe = id => new Promise(ok => { const i = new Image(); i.onload = () => ok(i.src); i.onerror = () => ok(null); i.src = `/img/p${id}.jpg`; });
+  if (matchMedia('(max-width:900px)').matches) return;   // phones show the carousel instead, which hides this collage
+  let photos = {};
+  const probe = id => Promise.resolve((photos[id] || [])[0] || null);   // read the photo list instead of downloading every photo to test it
   const hp = new Image();
   hp.onerror = async () => {
     try {
       const list = await (await fetch('/api/products')).json();
+      photos = await fetch('/api/photos').then(r => r.json()).catch(() => ({}));
       const frames = [];
       for (const c of ['furniture', 'wall-clocks', 'handicrafts']) {
         for (const p of list.filter(x => x.category === c)) {
