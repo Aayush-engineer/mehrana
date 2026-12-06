@@ -17,7 +17,8 @@
     "perf": "node scripts/perf-report.js",
     "psi": "node scripts/psi.js",
     "image:audit": "node scripts/image-audit.js",
-    "fonts": "node scripts/self-host-fonts.js"
+    "fonts": "node scripts/self-host-fonts.js",
+    "test:wa": "node scripts/wa-flow.js"
   },
   "dependencies": {
     "compression": "^1.8.2",
