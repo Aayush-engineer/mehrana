@@ -1,0 +1,11 @@
+/* Desktop hero: one full-width image with the text on top. Phones keep the carousel. */
+@media(min-width:901px){
+  .hero{display:flex;align-items:center;position:relative;overflow:hidden;padding:0;gap:0;
+    min-height:clamp(520px,calc(100svh - 133px),860px);background:var(--sand)}
+  .hero-photo{display:block!important;position:absolute;inset:0;margin:0;
+    background-size:cover!important;background-position:right center!important}
+  .hero-photo::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(246,240,229,.93) 0%,rgba(246,240,229,.78) 30%,rgba(246,240,229,0) 58%)}
+  .hero-text{position:relative;z-index:1;max-width:min(640px,48vw);padding:3rem 0 3rem var(--pad,5vw)}
+  .hero-mosaic,.hero-collage{display:none!important}
+}

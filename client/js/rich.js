@@ -6,7 +6,7 @@
     if (++tries > 20) clearInterval(fit);
   }, 300);
 
-  // Hero collage from your own product photos. Skipped if you add public/img/hero.jpg.
+  // Hero collage from your own product photos. Skipped if you add public/img/hero1.jpg.
   const hero = document.getElementById('top');
   if (!hero) return;
   if (matchMedia('(max-width:900px)').matches) return;   // phones show the carousel instead, which hides this collage
@@ -37,5 +37,5 @@
       hero.append(box);
     } catch {}
   };
-  hp.src = '/img/hero.jpg';
+  hp.src = '/img/hero1.jpg';
 })();

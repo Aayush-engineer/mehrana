@@ -53,7 +53,7 @@
   // Desktop hero: one dominant image and two supporting images from your own photos
   async function mosaic(list) {
     const hero = $('#top'); if (!hero || $('.hero-mosaic')) return;
-    if (await probe('/img/hero.jpg')) return;
+    if (await probe('/img/hero1.jpg')) return;
     const have = list.filter(p => first(p.id)); if (!have.length) return;
     const dom = have.find(p => p.hero) || have[0], rest = have.filter(p => p.id !== dom.id), picks = [], seen = new Set([dom.category]);
     rest.forEach(p => { if (picks.length < 2 && !seen.has(p.category)) { picks.push(p); seen.add(p.category); } });

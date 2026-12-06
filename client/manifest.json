@@ -25,7 +25,8 @@
     "experience.css",
     "nav.css",
     "pages.css",
-    "shop-pages.css"
+    "shop-pages.css",
+    "hero-wide.css"
   ],
   "js": [
     "core.js",
