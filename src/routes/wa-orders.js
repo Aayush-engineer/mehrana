@@ -4,6 +4,7 @@ const express = require('express'), fs = require('fs'), path = require('path');
 const { newOrderId } = require('../lib/ids');
 const { priceOf } = require('../lib/pricing');
 const { writeJSON } = require('../lib/atomic');
+const notify = require('../lib/notify');
 
 const MODE = process.env.ORDER_MODE === 'whatsapp' ? 'whatsapp' : 'online';
 const dir = path.join(path.resolve(__dirname, '../..'), 'data');
@@ -63,6 +64,7 @@ router.post('/orders/whatsapp', (req, res) => {
   orders.push({ id, userId: null, name, phone, address, items: lines, discount, coupon: discount ? code : null, total, currency: 'INR',
     status: 'pending_payment', provider: 'whatsapp', channel: 'whatsapp', createdAt: new Date().toISOString() });
   writeJSON(path.join(dir, 'orders.json'), orders);
+  notify(`New order ${id}\n` + lines.map(l => `${l.name} x${l.qty}`).join('\n') + `\nTotal: Rs ${total}\n${name}, ${phone}`);
 
   const message = ['Hello Mehrana, I would like to place an order.', '', 'Order: ' + id,
     ...lines.map(l => `- ${l.name} x${l.qty} = ${inr(l.price * l.qty)}`),
