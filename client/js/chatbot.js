@@ -3,13 +3,13 @@ const FAQ = [
   { label: 'Delivery', keys: ['deliver', 'ship', 'dispatch', 'pincode', 'how long'],
     a: 'Open any piece and use "Check delivery" with your pincode to see an estimated delivery window.' },
   { label: 'Payment', keys: ['pay', 'upi', 'card', 'cod', 'cash'],
-    a: 'You can pay by card or UPI, or choose cash on delivery at checkout.' },
+    a: 'After you place your order, we confirm it with you on WhatsApp, including payment options and delivery details.' },
   { label: 'Custom size', keys: ['custom', 'size', 'made to', 'measure', 'finish', 'colour', 'color'],
     a: 'Yes, we make furniture to your size. Fill in the "Made to your size" form on this page and we will reply with options and a price.' },
   { label: 'Care', keys: ['care', 'clean', 'polish', 'maintain'],
-    a: 'EDIT THIS: Wipe wood with a dry, soft cloth and keep it away from standing water and strong direct sun.' },
+    a: 'Wipe wood with a dry, soft cloth and keep it away from standing water and strong direct sun.' },
   { label: 'Returns', keys: ['return', 'refund', 'exchange', 'damage', 'broken'],
-    a: 'EDIT THIS: write your real return and damage policy here.' }
+    a: 'If something arrives damaged or is not right, message us on WhatsApp with your order number and photos, and our team will help you with the next steps.' }
 ];
 
 document.querySelector('.wa')?.remove(); // remove the plain WhatsApp button
