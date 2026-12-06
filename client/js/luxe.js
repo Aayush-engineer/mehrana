@@ -1,6 +1,6 @@
 (function () {
-  const INSTAGRAM_URL = '';          // like 'https://instagram.com/yourhandle'
-  const INSTAGRAM_HANDLE = '@mehrana';
+  const INSTAGRAM_URL = 'https://www.instagram.com/mehrana.jodhpur/';
+  const INSTAGRAM_HANDLE = '@mehrana.jodhpur';
   const REVIEWS = [];                // real reviews only: { name:'', city:'', rating:5, text:'', product:'' }
 
   const q = s => document.querySelector(s);
