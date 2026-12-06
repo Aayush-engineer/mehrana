@@ -1,7 +1,7 @@
 // Order tracking and scroll lock for pop-ups. Needs features.js to load first.
 (function () {
   const STEPS = ['Order placed', 'Confirmed', 'Packed', 'Shipped', 'Delivered'];
-  const IDX = { pending_payment: 0, paid: 1, confirmed_cod: 1, packed: 2, shipped: 3, delivered: 4 };
+  const IDX = { pending_payment: 0, confirmed: 1, paid: 1, confirmed_cod: 1, packed: 2, shipped: 3, delivered: 4 };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   document.querySelector('.nav nav')?.insertAdjacentHTML('beforeend', '<a href="#" id="trackLink">Track order</a>');
@@ -27,7 +27,7 @@
       const at = IDX[d.status] ?? 0;
       out.innerHTML = `<p><b>Order ${esc(d.id)}</b> · ${inr(d.total)}</p>
         <ol class="steps">${STEPS.map((s, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}">${s}</li>`).join('')}</ol>
-        ${d.status === 'pending_payment' ? '<p class="muted">Payment has not been completed for this order.</p>' : ''}
+        ${d.status === 'pending_payment' ? '<p class="muted">We have received your order and will confirm it with you on WhatsApp.</p>' : ''}
         <p class="muted">${d.items.map(i => esc(i.name) + ' ×' + i.qty).join(', ')}</p>`;
     } catch { m.textContent = 'Network problem. Please try again.'; }
   }

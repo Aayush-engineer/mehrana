@@ -5,7 +5,7 @@ const rd = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f
 const wr = (f, v) => { const p = path.join(DATA, f), t = p + '.tmp'; fs.writeFileSync(t, JSON.stringify(v, null, 2)); fs.renameSync(t, p); };
 const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f<>"`]/g, ' ').trim().slice(0, n);
 const fail = (res, c, m) => res.status(c).json({ error: m });
-const PAID = ['paid', 'confirmed_cod', 'packed', 'shipped', 'delivered'];
+const PAID = ['confirmed', 'paid', 'confirmed_cod', 'packed', 'shipped', 'delivered'];
 const CATS = ['wall-clocks', 'table-clocks', 'furniture', 'handicrafts', 'home-decor', 'bajots'];
 const ist = t => new Date(new Date(t).getTime() + 19800000).toISOString().slice(0, 10);
 const r = express.Router();
@@ -40,7 +40,7 @@ r.get('/admin/overview', requireAdmin, (req, res) => {
   const enq = [...rd('enquiries.json', []), ...rd('bulk.json', [])];
   res.json({
     sales, orders: conf.length, aov: conf.length ? Math.round(sales / conf.length) : 0,
-    toShip: orders.filter(o => ['paid', 'confirmed_cod', 'packed'].includes(o.status)).length,
+    toShip: orders.filter(o => ['confirmed', 'paid', 'confirmed_cod', 'packed'].includes(o.status)).length,
     pendingPay: orders.filter(o => o.status === 'pending_payment').length,
     newEnq: enq.filter(e => !e.status || e.status === 'new').length,
     customers: new Set(orders.map(o => o.phone).filter(Boolean)).size,

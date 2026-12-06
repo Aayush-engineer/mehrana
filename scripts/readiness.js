@@ -60,7 +60,7 @@ else {
 const oids = orders.map(o => o.id), odup = oids.filter((x, i) => oids.indexOf(x) !== i);
 odup.length ? F('data', odup.length + ' duplicate order number(s)') : P('data', orders.length + ' orders, order numbers unique');
 const stale = orders.filter(o => o.status === 'pending_payment' && Date.now() - new Date(o.createdAt) > 864e5).length;
-stale ? W('data', stale + ' order(s) stuck on "awaiting payment" for over 24 hours') : P('data', 'no stale unpaid orders');
+stale ? W('data', stale + ' order(s) still new (not confirmed) after 24 hours') : P('data', 'no stale unpaid orders');
 const admins = json('data/admins.json', []);
 admins.length ? P('data', admins.length + ' admin account(s)') : W('data', 'no admin account created yet');
 /'MEH' \+ Date\.now\(\)/.test(code) ? W('data', 'order numbers are the last 6 digits of the time, so they will eventually repeat') : P('data', 'order numbers look collision-safe');

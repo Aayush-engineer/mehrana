@@ -100,9 +100,9 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const dt=s=>s?new Date(s).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const send=(m,b)=>({method:m,body:JSON.stringify(b||{})});
 const CATS={'wall-clocks':'Wall Clocks','table-clocks':'Table Clocks',furniture:'Furniture',handicrafts:'Handicrafts','home-decor':'Home Décor',bajots:'Traditional Bajots'};
-const STAT={pending_payment:'Awaiting payment',paid:'Paid',confirmed_cod:'COD confirmed',packed:'Packed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
-const SC={pending_payment:'warn',paid:'ok',confirmed_cod:'ok',packed:'info',shipped:'info',delivered:'ok',cancelled:'bad'};
-const NEXT={paid:'packed',confirmed_cod:'packed',packed:'shipped',shipped:'delivered'};
+const STAT={pending_payment:'New order',confirmed:'Confirmed',paid:'Paid',confirmed_cod:'COD confirmed',packed:'Packed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
+const SC={pending_payment:'warn',confirmed:'ok',paid:'ok',confirmed_cod:'ok',packed:'info',shipped:'info',delivered:'ok',cancelled:'bad'};
+const NEXT={pending_payment:'confirmed',confirmed:'packed',paid:'packed',confirmed_cod:'packed',packed:'shipped',shipped:'delivered'};
 const TITLES={dashboard:'Dashboard',orders:'Orders',products:'Products',enquiries:'Enquiries',customers:'Customers',coupons:'Coupons',activity:'Activity',team:'Team'};
 let me=null,tok=0,D={bust:0},up=false,oFilter='all',oQ='',openO=new Set(),eFilter='all',eType='all',openE=new Set(),pQ='',pCat='all';
 
@@ -139,15 +139,15 @@ async function vDash(el,t){
  const sMax=Math.max(1,...Object.values(o.status));
  const stat=Object.entries(o.status).map(([k,n])=>`<div class="bar"><span>${esc(STAT[k]||k)}</span><i style="--w:${Math.round(n/sMax*100)}%"></i><b>${n}</b></div>`).join('')||'<p class="mute">No orders yet.</p>';
  const top=o.top.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.qty}</td><td>${inr(p.revenue)}</td></tr>`).join('')||'<tr><td class="mute" colspan="3">Nothing sold yet.</td></tr>';
- const at=[[o.toShip,'order(s) waiting to be packed or shipped','orders','toship'],[o.pendingPay,'order(s) awaiting payment','orders','pending_payment'],[o.newEnq,'new enquiry(ies) to answer','enquiries',''],[o.products.soldOut,'product(s) marked sold out','products',''],[o.products.noPhoto,'product(s) without a photo','products','']]
+ const at=[[o.toShip,'order(s) waiting to be packed or shipped','orders','toship'],[o.pendingPay,'new order(s) to confirm','orders','pending_payment'],[o.newEnq,'new enquiry(ies) to answer','enquiries',''],[o.products.soldOut,'product(s) marked sold out','products',''],[o.products.noPhoto,'product(s) without a photo','products','']]
   .filter(x=>x[0]>0).map(x=>`<button class="att" data-go="${x[2]}" data-f="${x[3]}"><b>${x[0]}</b>${x[1]}</button>`).join('')||'<p class="mute">Everything is up to date.</p>';
- el.innerHTML=`<div class="kpis">${kp('Confirmed sales',inr(o.sales),'Paid or confirmed orders')}${kp('Orders',o.orders,wk+' in the last 7 days')}${kp('To ship',o.toShip,'Paid, COD or packed')}${kp('Average order',inr(o.aov),'Confirmed orders')}${kp('New enquiries',o.newEnq,'Custom and bulk')}${kp('Customers',o.customers,'Unique phone numbers')}</div>
+ el.innerHTML=`<div class="kpis">${kp('Confirmed sales',inr(o.sales),'Paid or confirmed orders')}${kp('Orders',o.orders,wk+' in the last 7 days')}${kp('To ship',o.toShip,'Confirmed or packed')}${kp('Average order',inr(o.aov),'Confirmed orders')}${kp('New enquiries',o.newEnq,'Custom and bulk')}${kp('Customers',o.customers,'Unique phone numbers')}</div>
  <div class="g2"><div class="card"><h3>Sales, last 14 days</h3><svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Sales per day for the last 14 days">${bars}</svg></div><div class="card"><h3>Needs attention</h3><div class="atts">${at}</div></div></div>
  <div class="g2"><div class="card"><h3>Orders by status</h3>${stat}</div><div class="card"><h3>Top pieces</h3><table class="tb"><tr><th>Piece</th><th>Sold</th><th>Sales</th></tr>${top}</table></div></div>`}
 
 /* orders */
-const GROUPS={all:()=>true,toship:o=>['paid','confirmed_cod','packed'].includes(o.status),pending_payment:o=>o.status==='pending_payment',shipped:o=>o.status==='shipped',delivered:o=>o.status==='delivered',cancelled:o=>o.status==='cancelled'};
-const GL={all:'All',toship:'To ship',pending_payment:'Awaiting payment',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
+const GROUPS={all:()=>true,toship:o=>['confirmed','paid','confirmed_cod','packed'].includes(o.status),pending_payment:o=>o.status==='pending_payment',shipped:o=>o.status==='shipped',delivered:o=>o.status==='delivered',cancelled:o=>o.status==='cancelled'};
+const GL={all:'All',toship:'To ship',pending_payment:'New orders',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
 async function vOrders(el,t){
  D.orders=await api('/api/admin/orders');if(t!==tok)return;
  $('#hact').innerHTML='<a class="btn ghost" href="/api/admin/export/orders.csv">Export CSV</a>';

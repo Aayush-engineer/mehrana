@@ -4,7 +4,7 @@
   const g = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const inr = n => '₹' + Number(n).toLocaleString('en-IN');
-  const STATUS = { pending_payment: 'Awaiting payment', paid: 'Paid', confirmed_cod: 'Confirmed (cash on delivery)', packed: 'Packed', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled' };
+  const STATUS = { pending_payment: 'Order received', confirmed: 'Confirmed', paid: 'Paid', confirmed_cod: 'Confirmed (cash on delivery)', packed: 'Packed', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled' };
   const _fetch = window.fetch.bind(window);
   const post = (url, body) => _fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
     .then(async r => ({ ok: r.ok, d: await r.json().catch(() => ({})) }));
