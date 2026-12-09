@@ -31,27 +31,11 @@ const say = (text, who = 'bot', link) => {
 };
 const wa = q => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(q ? 'Hello Mehrana. ' + q : 'Hello Mehrana')}`;
 
-async function suggest(q) {
-  try {
-    const r = await fetch('/api/assist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q }) });
-    const d = await r.json();
-    if (!r.ok || !Array.isArray(d.items)) throw new Error('no answer');
-    if (!d.items.length) return say(d.reply, 'bot', wa(q));
-    say(d.reply);
-    const box = document.createElement('div'); box.className = 'bm bot';
-    d.items.forEach(i => {
-      const a = document.createElement('a'); a.href = '#product-' + i.id; a.style.display = 'block';
-      a.textContent = i.name + ' - \u20B9' + Number(i.price).toLocaleString('en-IN') + (i.madeToOrder ? ' (made to order)' : '');
-      a.onclick = () => toggle(false); box.append(a);
-    });
-    msgs.append(box); msgs.scrollTop = msgs.scrollHeight;
-  } catch { say('I am not sure about that one. Our team can help you directly:', 'bot', wa(q)); }
-}
 function answer(q) {
   const t = q.toLowerCase();
   const hit = FAQ.find(f => f.keys.some(k => t.includes(k)));
   if (hit) return say(hit.a);
-  suggest(q);
+  say('I am not sure about that one. Our team can help you directly:', 'bot', wa(q));
 }
 document.getElementById('botQuick').innerHTML =
   FAQ.map(f => `<button type="button" data-q="${f.label}">${f.label}</button>`).join('') + '<button type="button" data-q="__wa">Talk to a person</button>';
