@@ -9,7 +9,7 @@
   const setBg = (el, u) => { el.style.backgroundImage = `url("${u}")`; el.classList.add('has-img'); };
 
   // Photos by file name. Missing ones keep a plain placeholder.
-  document.querySelectorAll('[data-photo]').forEach(el => img(`/img/${el.dataset.photo}.jpg`, u => setBg(el, u)));
+  document.querySelectorAll('[data-photo]').forEach(el => { if (el.dataset.photo === 'hero1') return el.classList.add('has-img'); img(`/img/${el.dataset.photo}.jpg`, u => setBg(el, u)); });
 
   document.addEventListener('click', e => {
     const c = e.target.closest('a[data-c]');

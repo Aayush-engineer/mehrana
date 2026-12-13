@@ -9,3 +9,7 @@
   .hero-text{position:relative;z-index:1;max-width:min(640px,48vw);padding:3rem 0 3rem var(--pad,5vw)}
   .hero-mosaic,.hero-collage{display:none!important}
 }
+
+@media(min-width:901px){
+  .hero-photo{background-image:url(/img/hero1.jpg)!important;background-image:image-set(url(/img/opt/hero1-2000.avif) type("image/avif"),url(/img/opt/hero1-2000.webp) type("image/webp"),url(/img/hero1.jpg) type("image/jpeg"))!important}
+}
