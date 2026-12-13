@@ -7,6 +7,7 @@ const payments = require('./src/payments');
 const { priceOf, view } = require('./src/lib/pricing');
 
 const app = express();
+app.use(require('./src/lib/canonical')); // http to https, www to the bare domain
 require('./src/lib/hardening')(app);
 require('./src/lib/perf')(app);
 require('./src/lib/security')(app);
