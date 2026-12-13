@@ -37,5 +37,5 @@
       hero.append(box);
     } catch {}
   };
-  hp.src = '/img/hero1.jpg';
+  fetch('/img/hero1.jpg', { method: 'HEAD' }).then(r => { if (!r.ok) hp.onerror(); }).catch(() => hp.onerror());
 })();
