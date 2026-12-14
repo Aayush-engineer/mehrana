@@ -3,7 +3,7 @@ let compression = null; try { compression = require('compression'); } catch {}
 const PUBLIC = path.resolve(__dirname, '../../public');
 // Compression, cache headers and a health check. Must run before express.static.
 module.exports = function (app) {
-  app.get('/healthz', (req, res) => res.json({ ok: true }));
+  app.get('/healthz', require('./health'));
   if (compression) app.use(compression());
   app.use((req, res, next) => {
     const p = req.path, file = path.normalize(path.join(PUBLIC, p));

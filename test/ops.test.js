@@ -1,0 +1,10 @@
+const test = require('node:test'), assert = require('node:assert/strict');
+const fs = require('fs'), os = require('os'), path = require('path');
+process.env.TMPDIR = fs.mkdtempSync(path.join(os.tmpdir(), 'mehrana-ops-'));
+Object.assign(process.env, { NODE_ENV: 'production', TELEGRAM_BOT_TOKEN: 'test-token', TELEGRAM_CHAT_ID: '1' });
+const calls = []; global.fetch = async (url, o) => { calls.push(JSON.parse(o.body).text); return {}; };
+const notify = require('../src/lib/notify');
+test('the same alert is sent once, then held back', async () => { await notify.ops('a', 'first'); await notify.ops('a', 'again'); assert.deepEqual(calls, ['Mehrana: first']); });
+test('a different alert still goes out', async () => { await notify.ops('b', 'second'); assert.equal(calls.length, 2); });
+test('at most 8 alerts an hour', async () => { for (let i = 0; i < 20; i++) await notify.ops('k' + i, 'x'); assert.equal(calls.length, 8); });
+test('nothing is sent outside production', async () => { process.env.NODE_ENV = 'development'; const n = calls.length; await notify.ops('zzz', 'x'); assert.equal(calls.length, n); process.env.NODE_ENV = 'production'; });

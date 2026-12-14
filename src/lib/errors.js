@@ -11,6 +11,7 @@ module.exports = function (app) {
     const status = err.status || err.statusCode || 500, client = status >= 400 && status < 500;
     if (!client) console.error(JSON.stringify({ level: 'error', at: new Date().toISOString(), method: req.method, url: req.originalUrl.split('?')[0],
       message: String((err && err.message) || err).slice(0, 300), stack: String((err && err.stack) || '').split('\n').slice(0, 4).join(' | ') }));
+    if (!client) require('./notify').ops('err:' + req.method + ' ' + req.originalUrl.split('?')[0].slice(0, 80), 'Server error ' + status + ' on ' + req.method + ' ' + req.originalUrl.split('?')[0].slice(0, 80) + ' (' + ((err && (err.code || err.name)) || 'Error') + '). Details: journalctl -u mehrana-live');
     if (req.originalUrl.startsWith('/api')) {
       const msg = !client ? 'Something went wrong on our side. Please try again.' : status === 413 ? 'That request is too large.' : status === 400 ? 'That request could not be read.' : 'Request not allowed.';
       return res.status(status).json({ error: msg });

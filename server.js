@@ -131,3 +131,5 @@ require('./src/lib/errors')(app);
 
 const server = app.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`Mehrana is live at http://localhost:${PORT} (payments: ${payments.name})`));
 require('./src/lib/lifecycle')(server);
+require('./src/lib/notify').ops('start', 'Server started at ' + new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }) + ' IST. If you did not just deploy, the PC or the service restarted.', 120e3);
+require('./src/lib/watch')();
