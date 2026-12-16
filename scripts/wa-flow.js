@@ -83,6 +83,15 @@ const tot = r => (r.d.order || {}).total;
     const t = await call('POST', '/api/track', { id, phone: '9876500001' });
     ok(t.st === 200 && t.d.status === 'confirmed', 'customer can track the order with number and phone');
     ok((await call('POST', '/api/track', { id, phone: '9876599999' })).st === 404, 'tracking with the wrong phone is refused');
+
+    // Shareable quote
+    const qc = await call('POST', '/api/admin/quotes', { name: 'Gift Buyer', phone: '9876500077', days: 7, items: [{ id: p.id, qty: 25 }], extras: [{ label: 'Gift packaging', unit: 100, qty: 25 }] }, cookie);
+    ok(qc.st === 201 && /\/quote\/Q\d{6}\.[A-Za-z0-9_-]{22}$/.test(qc.d.url || ''), 'admin can create a signed quote link');
+    ok(qc.d.total === Math.round(p.price * 0.9) * 25 + 2500, 'quote total uses the 10% tier on pieces and no discount on extras (' + qc.d.total + ')');
+    const qpath = new URL(qc.d.url).pathname, qres = await fetch(base + qpath), qhtml = await qres.text();
+    ok(qres.status === 200 && qhtml.includes('Gift Buyer') && qhtml.includes('Accept'), 'the customer can open the quote page');
+    ok((await fetch(base + qpath.slice(0, -1) + (qpath.endsWith('A') ? 'B' : 'A'))).status === 404, 'a tampered quote link is refused');
+    ok((await call('POST', '/api/admin/quotes', { name: 'x', items: [{ id: p.id, qty: 1 }] })).st === 401, 'creating a quote needs an admin login');
   } finally { srv.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
   console.log(fails ? '\n' + fails + ' check(s) failed.' : '\nWhatsApp order flow checks passed.'); process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); try { fs.rmSync(tmp, { recursive: true, force: true }); } catch {} process.exit(1); });

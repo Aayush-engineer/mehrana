@@ -126,6 +126,7 @@ app.use('/api', require('./src/routes/catalog'));
 app.use('/api', require('./src/routes/photos'));
 app.use('/api', require('./src/routes/newsletter'));
 app.use('/api', require('./src/routes/assist'));
+app.use('/', require('./src/routes/quotes')); // shareable quote pages and the admin API that creates them
 app.use('/', require('./src/routes/pages'));
 require('./src/lib/errors')(app);
 

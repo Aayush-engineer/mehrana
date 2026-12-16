@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Create a quote | Mehrana admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F6F0E5;color:#1B2238;font:15px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1.2rem 3rem}h1{margin:0 0 .2rem}h2{margin:1.6rem 0 .5rem;font-size:1.1rem}
+input,select{width:100%;padding:.6rem .7rem;border:1px solid #D9CFB8;border-radius:4px;background:#fff;min-height:42px;font:inherit}
+label{display:block;font-size:.85rem;color:#5b6275;margin:.6rem 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.row{display:grid;grid-template-columns:2fr 1fr auto;gap:.5rem;margin:.4rem 0}.row.x{grid-template-columns:2fr 1fr 1fr auto}
+button{padding:.6rem 1rem;border:1px solid #0B1530;background:#fff;border-radius:4px;cursor:pointer;font:inherit}
+button.go,.wa{background:#0B1530;color:#fff;text-decoration:none;display:inline-block;margin-top:1rem}.wa{padding:.65rem 1rem;border-radius:4px;margin-left:.5rem}
+.mute{color:#6b6f80;font-size:.85rem}.bad{color:#B3261E}#out{background:#fff;border:1px solid #D9CFB8;padding:1rem;margin-top:1.5rem}
+.rq{display:flex;justify-content:space-between;gap:.6rem;padding:.45rem 0;border-bottom:1px solid #E9E0CC}
+</style></head><body><main>
+<h1>Create a quote</h1>
+<p class="mute"><a href="/admin.html">Back to admin</a>. You need to be signed in there first.</p>
+<p id="msg" role="status"></p>
+<form id="f">
+  <label>From a bulk enquiry (optional)<select id="enq"><option value="">None, start from scratch</option></select></label>
+  <div class="two"><label>Customer name<input id="name" required maxlength="80"></label>
+  <label>Phone (10 digits, for the WhatsApp link)<input id="phone" inputmode="tel" maxlength="20"></label></div>
+  <h2>Pieces</h2><div id="pieces"></div><button type="button" id="addPiece">Add a piece</button>
+  <h2>Extras (not discounted)</h2>
+  <p class="mute">For example logo branding or gift packaging, priced per piece. Leave the quantity empty to use the total number of pieces. A price of 0 shows as Included.</p>
+  <div id="extras"></div><button type="button" id="addExtra">Add an extra</button>
+  <div class="two"><label>Valid for (days)<input id="days" type="number" min="1" max="60" value="7"></label>
+  <label>Note shown on the quote (optional)<input id="note" maxlength="400"></label></div>
+  <button class="go" type="submit">Create quote link</button>
+</form>
+<section id="out" hidden>
+  <h2 style="margin-top:0">Quote <span id="qid"></span></h2><p id="qsum"></p>
+  <input id="qurl" readonly><p><button type="button" id="copy">Copy link</button><a id="wa" class="wa" target="_blank" rel="noopener">Send on WhatsApp</a></p>
+</section>
+<h2>Recent quotes</h2><div id="recent" class="mute">Loading&hellip;</div>
+</main><script src="/admin-quote.js"></script></body></html>
