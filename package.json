@@ -19,7 +19,8 @@
     "image:audit": "node scripts/image-audit.js",
     "fonts": "node scripts/self-host-fonts.js",
     "test:wa": "node scripts/wa-flow.js",
-    "optimize:hero": "node scripts/optimize-hero.js"
+    "optimize:hero": "node scripts/optimize-hero.js",
+    "availability": "node scripts/availability.js"
   },
   "dependencies": {
     "compression": "^1.8.2",

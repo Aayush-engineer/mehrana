@@ -1,0 +1,5 @@
+[Unit]
+Description=Check the public Mehrana site and restart the tunnel if it is unreachable
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/mehrana-tunnel-watch.sh
