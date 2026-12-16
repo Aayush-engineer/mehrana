@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), os = require('os'), { spawn } 
 const root = path.resolve(__dirname, '..'), PORT = 3995, base = 'http://127.0.0.1:' + PORT;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mehrana-wa-'));
 fs.cpSync(root, tmp, { recursive: true, filter: s => { const r = path.relative(root, s).split(path.sep).join('/');
-  return !/^(node_modules|\.git|_archive|backups|public\/img)(\/|$)/.test(r) && !/^\.env/.test(r) && !/^data\/(orders|users|admins|invites|audit|enquiries|bulk|session)/.test(r); } });
+  return !/^(node_modules|\.git|_archive|backups|public\/img)(\/|$)/.test(r) && !/^\.env/.test(r) && !/^data\/(orders|users|admins|invites|audit|enquiries|quotes|bulk\.json|session)/.test(r); } });
 fs.symlinkSync(path.join(root, 'node_modules'), path.join(tmp, 'node_modules'), 'dir');
 const sleep = ms => new Promise(r => setTimeout(r, ms)), J = { 'Content-Type': 'application/json' };
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok    ' : 'FAIL  ') + m); if (!c) fails++; };
