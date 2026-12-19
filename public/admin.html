@@ -100,8 +100,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const dt=s=>s?new Date(s).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const send=(m,b)=>({method:m,body:JSON.stringify(b||{})});
 const CATS={'wall-clocks':'Wall Clocks','table-clocks':'Table Clocks',furniture:'Furniture',handicrafts:'Handicrafts','home-decor':'Home Décor',bajots:'Traditional Bajots'};
-const STAT={pending_payment:'New order',confirmed:'Confirmed',paid:'Paid',confirmed_cod:'COD confirmed',packed:'Packed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
-const SC={pending_payment:'warn',confirmed:'ok',paid:'ok',confirmed_cod:'ok',packed:'info',shipped:'info',delivered:'ok',cancelled:'bad'};
+const STAT={pending_payment:'New order',awaiting_payment:'Awaiting payment',payment_expired:'Payment not completed',confirmed:'Confirmed',paid:'Paid',confirmed_cod:'COD confirmed',packed:'Packed',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
+const SC={pending_payment:'warn',awaiting_payment:'info',payment_expired:'bad',confirmed:'ok',paid:'ok',confirmed_cod:'ok',packed:'info',shipped:'info',delivered:'ok',cancelled:'bad'};
 const NEXT={pending_payment:'confirmed',confirmed:'packed',paid:'packed',confirmed_cod:'packed',packed:'shipped',shipped:'delivered'};
 const TITLES={dashboard:'Dashboard',orders:'Orders',products:'Products',enquiries:'Enquiries',customers:'Customers',coupons:'Coupons',activity:'Activity',team:'Team'};
 let me=null,tok=0,D={bust:0},up=false,oFilter='all',oQ='',openO=new Set(),eFilter='all',eType='all',openE=new Set(),pQ='',pCat='all';

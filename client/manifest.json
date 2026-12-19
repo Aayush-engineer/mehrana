@@ -54,6 +54,7 @@
     "motion.js",
     "experience.js",
     "nav.js",
+    "pay-online.js",
     "whatsapp-order.js",
     "deeplink.js"
   ]
