@@ -60,6 +60,18 @@ Every push runs on GitHub Actions: audit of production dependencies, build, unit
 
 The end-to-end tests run on a throwaway copy of the project, so real data is never touched.
 
+## Beyond ordering
+
+| Feature | What it does | Where |
+|---|---|---|
+| Shareable quotes | The owner builds a quote on an admin page. The customer opens a private link signed with an HMAC, so it cannot be guessed or edited. Prices come from the product list and the bulk tiers, never from the request. The owner gets a Telegram message the first time it is opened. | `src/routes/quotes.js`, `src/lib/quote.js`, `src/lib/signing.js` |
+| Help me choose | A chat helper that reads a budget and a kind of piece from a sentence and suggests real products with real prices. Rule-based, rate limited, and it falls back to WhatsApp. | `src/routes/assist.js` |
+| Operations alerts | Telegram alerts for restarts, crashes and server errors (rate limited, production only), a `/healthz` that checks the data files and free disk space, and an hourly disk and backup check. | `src/lib/notify.js`, `src/lib/health.js`, `src/lib/watch.js` |
+| Tunnel watchdog | A systemd timer checks the public site every 2 minutes, restarts the tunnel after 3 failures in a row, and logs availability. | `deploy/home/`, `scripts/availability.js` |
+| One canonical address | `www` and plain `http` redirect to `https://mehrana.in`, written so it cannot loop. | `src/lib/canonical.js` |
+
+See [docs/postmortems.md](docs/postmortems.md) for what went wrong while running this on a laptop and how each problem was found and handled.
+
 ## Run it locally
 
 ```bash
@@ -73,90 +85,11 @@ npm start                # http://localhost:3000
 
 - Data lives in JSON files on one machine. If order volume grows or a second server is needed, the next step is SQLite with a migration script, keeping the same backup routine.
 - Rate limits are held in memory, so they reset when the server restarts.
+- Hosting is a single laptop behind a Cloudflare Tunnel, so availability is only as good as that machine's power and network. The alerts and the tunnel watchdog shorten recovery; they cannot prevent an outage. See the incident notes.
 - The content security policy is still in report-only mode.
 - Only the WhatsApp ordering mode is live. An online sign-in and payment mode exists in the code but is switched off, and no real payment provider is connected.
 
 ## Developer notes
-
-# Mehrana
-
-![CI](https://github.com/Aayush-engineer/mehrana/actions/workflows/ci.yml/badge.svg)
-
-An online catalogue and order system for **Mehrana**, a Jodhpur handicraft business selling hand-carved furniture, wall clocks and brass and leather crafts. Live at [mehrana.in](https://mehrana.in).
-
-I built it for a real shop, so every choice was made against real constraints: no hosting budget, one person to run it, customers who order over WhatsApp, and orders that must never be lost.
-
-### How it works
-
-```mermaid
-flowchart LR
-  C[Customer browser] -->|HTTPS| CF[Cloudflare Tunnel]
-  CF --> S[Express server]
-  S --> D[(JSON data files)]
-  S -->|order saved| T[Telegram alert to owner]
-  S -->|ready-made message| W[WhatsApp chat with the shop]
-  A[Admin panel] --> S
-  K[Cron: backup twice a day] --> D
-  K --> O[Cloud-synced second copy]
-```
-
-1. The customer fills the cart and sends details. **The server recalculates every price**, applies the coupon, and saves the order.
-2. The server returns a ready-to-send WhatsApp message, and the owner is **alerted on Telegram** at the same moment, even if the customer never presses Send.
-3. The owner confirms, packs, ships and delivers the order from the **admin panel**. The dashboard counts confirmed orders as sales.
-4. The customer can track the order with the order number and the phone number used.
-
-### What I built and the problem each part solves
-
-| Problem | What I did |
-|---|---|
-| Customers could place an order and never send it on WhatsApp, so the owner never heard of it | Telegram alert at the moment the order is saved. The alert is fire-and-forget, so a Telegram outage can never break an order. |
-| The admin screens and sales numbers were built for online payment and ignored WhatsApp orders | Added a `confirmed` status, a confirm step, correct sales and to-ship counts, and honest wording on the tracking page. |
-| Prices and discounts could be tampered with in the browser | The server owns all prices, discounts and coupons. Quantities are capped and inputs are cleaned. |
-| A crash during a write could corrupt order data | Writes go to a temp file and are then renamed, so a file is always complete. |
-| Losing the PC would lose every order | Backups twice a day, mirrored to a second, cloud-synced location. |
-| Placeholder text and wrong answers in the help chat | Rewrote the answers to match how the shop really takes orders. |
-| Slow pages on mobile | One minified CSS file, a built and minified JS bundle set, AVIF and WebP images in several sizes, self-hosted fonts, long-cache headers and compression. |
-
-### Engineering decisions
-
-- **Two runtime dependencies** (`express`, `compression`). Less to patch and less to break. `npm audit` runs in CI.
-- **JSON files instead of a database**, on purpose: one small shop, one machine, easy to back up and inspect. Writes are atomic, and the order-race test proves that concurrent orders are not lost. The known limit is below.
-- **Safe-by-default production**: the server refuses to start in production with the dummy payment or sign-in providers, or without an admin key.
-- **Admin security**: passwords hashed with scrypt and a per-user salt, constant-time comparison, a lockout after repeated failures, short sessions, and every admin route behind a login check.
-- **Abuse limits**: per-visitor and per-phone limits on orders and the newsletter, with correct visitor IPs behind the proxy.
-- **Content Security Policy** is shipped in report-only mode first, then enforced once the browser console is clean.
-- **Hosting**: runs as a systemd service behind a Cloudflare Tunnel, so the site has no open ports and no hosting cost.
-
-### Tests and CI
-
-Every push runs on GitHub Actions: audit of production dependencies, build, unit tests, a route self-check, and two end-to-end flows.
-
-| Command | What it proves |
-|---|---|
-| `npm test` | Pricing, discount rounding and order-number rules |
-| `npm run check` | The server starts, pages and assets load, admin routes are locked, rate limiting and 404s work |
-| `npm run test:race` | Orders are not lost when another order is placed during a payment, and a double payment is refused |
-| `npm run test:wa` | The WhatsApp flow: server-side prices, coupons, bad input refused, order limits, admin confirm, sales count, tracking |
-
-The end-to-end tests run on a throwaway copy of the project, so real data is never touched.
-
-### Run it locally
-
-```bash
-npm ci
-cp .env.example .env     # then set ADMIN_KEY to a long random value
-npm run build
-npm start                # http://localhost:3000
-```
-
-### Known limits and what I would do next
-
-- Data lives in JSON files on one machine. If order volume grows or a second server is needed, the next step is SQLite with a migration script, keeping the same backup routine.
-- Rate limits are held in memory, so they reset when the server restarts.
-- The content security policy is still in report-only mode.
-- Only the WhatsApp ordering mode is live. An online-payment mode exists, but only with a mock provider.
-
-### Developer notes
 
 ### Structure
 

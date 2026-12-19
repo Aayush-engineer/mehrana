@@ -128,9 +128,11 @@ app.use('/api', require('./src/routes/newsletter'));
 app.use('/api', require('./src/routes/assist'));
 app.use('/', require('./src/routes/quotes')); // shareable quote pages and the admin API that creates them
 app.use('/', require('./src/routes/pages'));
+app.use('/api', require('./src/routes/pay').router); // online payment, switched off unless PAY_ONLINE=1
 require('./src/lib/errors')(app);
 
 const server = app.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`Mehrana is live at http://localhost:${PORT} (payments: ${payments.name})`));
 require('./src/lib/lifecycle')(server);
 require('./src/lib/notify').ops('start', 'Server started at ' + new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }) + ' IST. If you did not just deploy, the PC or the service restarted.', 120e3);
 require('./src/lib/watch')();
+require('./src/routes/pay').startPoller();

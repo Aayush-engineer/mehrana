@@ -30,7 +30,7 @@ setInterval(() => { const n = Date.now(); for (const [k, v] of hits) if (!v.some
 
 const router = express.Router();
 
-router.get('/config', (req, res) => res.json({ orderMode: MODE }));
+router.get('/config', (req, res) => res.json({ orderMode: MODE, payOnline: require('../lib/razorpay').enabled() }));
 
 router.post('/orders/whatsapp', (req, res) => {
   if (MODE !== 'whatsapp') return res.status(404).json({ error: 'Not found.' });

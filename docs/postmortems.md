@@ -14,7 +14,7 @@ Problems found while running Mehrana from a single laptop behind a Cloudflare Tu
 - **Evidence:** The tunnel log repeated `failed to dial to edge with quic: timeout: no recent network activity`. The tunnel's own connectivity pre-check reported `QUIC connection failed` next to `HTTP/2 connection successful`.
 - **Cause:** The UDP path that QUIC needs was unreliable on this network. Plain TCP worked.
 - **Fix:** `protocol: http2` in the tunnel configuration. Afterwards all four tunnel connections registered over http2 and the public health check returned 200 in a row.
-- **Lesson:** The deploy script's health check only tests `localhost`, so it cannot see a tunnel failure. That led to the tunnel watchdog (incident 5) and an outside uptime monitor.
+- **Lesson:** The deploy script's health check only tests `localhost`, so it cannot see a tunnel failure. That led to the tunnel watchdog (incident 6) and an outside uptime monitor.
 
 ## 3. A rollback command ran by accident (2026-12-13)
 
@@ -46,6 +46,7 @@ Problems found while running Mehrana from a single laptop behind a Cloudflare Tu
 
 - **Symptom:** `policies.html` still contained `[EDIT]` placeholders and a draft banner, and the chat answers contained `EDIT THIS`. Both were visible to customers.
 - **Fix:** Wording that promises nothing the shop has not already said, and a test (`test/placeholders.test.js`) that fails the build if such text comes back.
+- **Caught by the test:** its first run found one more in the product page code (`client/js/catalog.js`), which none of the earlier manual checks had caught.
 
 ## 8. The hero image was heavier than needed (2026-12-13)
 

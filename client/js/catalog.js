@@ -2,7 +2,7 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // EDIT: this packaging line must describe how you really pack. You can also set "packaging" per product.
-  const PACK = 'EDIT THIS: describe how this piece is wrapped and boxed before it ships.';
+  const PACK = 'Every piece is packed to travel safely: clocks are padded and furniture is crated.';
   const T0 = document.title, meta = document.querySelector('meta[name=description]'), D0 = meta ? meta.content : '';
   let list = [];
   const byId = id => list.find(p => p.id === +id);
